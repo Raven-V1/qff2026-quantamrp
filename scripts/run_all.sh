@@ -21,13 +21,20 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo "== 0. environment and data checks"
   python scripts/check_repro.py
   echo
+  echo "== 0b. unit tests"
+  python -m unittest discover tests
+  echo
   echo "== 1. segments and frozen split"
   python scripts/build_segments.py
   echo
   echo "== 2. baseline predictors (validation only)"
   python scripts/run_baselines.py
-  # Later steps go here once they exist: frozen predictor, QUBO/QAOA planner,
-  # classical controls, evaluation on our scenario missions.
+  echo
+  echo "== 3. scenarios: validate, draw, export"
+  python scripts/validate_scenario.py
+  python scripts/draw_scenario.py
+  # Later steps go here once they exist: frozen predictor, evaluation on our
+  # scenario missions.
 } 2>&1 | tee "$log"
 
 echo "Log saved to $log"

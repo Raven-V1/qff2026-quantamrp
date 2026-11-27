@@ -24,7 +24,8 @@ bash scripts/setup_mint.sh   # venv, dependencies, BorealTC download, Qiskit smo
 |---|---|
 | `src/` | Pipeline code (data, predictor, QUBO/QAOA planner, classical controls, evaluation) |
 | `notebooks/` | Exploration and worked example |
-| `configs/` | Configurations and seeds |
+| `configs/` | Configurations and seeds; `configs/scenarios/` holds one YAML file per constructed route scenario |
+| `tests/` | Unit tests (tiny hand-checkable graphs, never used for results) |
 | `manifests/` | Dataset commit, split assignments, hashes |
 | `artifacts/` | Frozen model and fitted preprocessing |
 | `results/` | Metrics tables, routes, predictions |
@@ -50,7 +51,9 @@ This runs, in order, stopping at the first failure:
 | 0. Checks | `python scripts/check_repro.py` | nothing; exits 1 if seeds, pinned versions, BorealTC commit or file hashes differ |
 | 1. Segments and split | `python scripts/build_segments.py` | `manifests/borealtc_files.csv`, `manifests/split.csv`, `results/dev/segments.csv` |
 | 2. Baselines | `python scripts/run_baselines.py` | `results/dev/baselines_val.csv` |
-| 3+. Predictor, planner, evaluation | TBD | TBD |
+| 0b. Unit tests | `python -m unittest discover tests` | nothing |
+| 3. Scenarios | `python scripts/validate_scenario.py` then `python scripts/draw_scenario.py` | `report/figures/scenario_*.svg` and `.png`, `results/scenarios/*.graphml` |
+| 4+. Final predictor, evaluation | TBD | TBD |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
 

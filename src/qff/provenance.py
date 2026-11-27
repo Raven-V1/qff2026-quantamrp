@@ -27,7 +27,7 @@ from importlib import metadata
 from pathlib import Path
 
 # Packages whose versions can change our numbers. Missing ones are recorded as null.
-PACKAGES = ["numpy", "pandas", "scikit-learn", "pyyaml", "networkx",
+PACKAGES = ["numpy", "pandas", "scikit-learn", "pyyaml", "networkx", "matplotlib",
             "qiskit", "qiskit-aer", "qiskit-optimization", "qiskit-algorithms"]
 
 
