@@ -1,0 +1,82 @@
+== 0. environment and data checks
+[PASS] seeds [11, 23, 37]
+[PASS] qiskit 2.6.2
+[PASS] qiskit-aer 0.18.4
+[PASS] qiskit-optimization 0.7.0
+[PASS] qiskit-algorithms 0.4.0
+[PASS] python 3.12.16 (tested on 3.12)
+[PASS] BorealTC commit 0146dcd9fa08
+[PASS] 72 BorealTC pro_ files match their SHA-256
+[WARN] uncommitted changes on top of eac146ae2580
+
+9 checks: 0 FAIL, 1 WARN
+
+== 1. segments and provisional split
+72 recordings, 725 segments of 10.0 s
+
+Segments per terrain and split:
+split       test  train  val  All
+terrain                          
+ASPHALT       33     33   10   76
+FLOORING      51    133   29  213
+ICE           33    174   16  223
+SANDY_LOAM    13     37   11   61
+SNOW          44     82   26  152
+All          174    459   92  725 
+
+Recordings per terrain and split:
+split       test  train  val  All
+folder                           
+ASPHALT        2      2    3    7
+FLOORING       3      5    2   10
+ICE            4      6    3   13
+MIXED          1      0    0    1
+SANDY_LOAM     4      8    2   14
+SNOW           5     17    5   27
+All           19     38   15   72 
+
+Training segments only: share moving, median charge per metre (A*s/m):
+            segments  moving_share  median_charge_per_m
+terrain                                                
+ASPHALT           33          1.00                 7.93
+FLOORING         133          0.96                25.21
+ICE              174          0.85                17.83
+SANDY_LOAM        37          0.54                19.41
+SNOW              82          0.54                37.13 
+
+Input availability:
+  terrain          before the trip, from the map / graph edge label
+  distance_m       before the trip, from the planned edge length
+  mean_speed_mps   before the trip only as a planned speed (measured value used as stand-in)
+  mean_turn_mps    before the trip only as planned turning (measured value used as stand-in)
+  reverse_frac     before the trip only as a planned manoeuvre (measured value used as stand-in)
+  charge_As        TARGET: measured during the traversal, never an input
+  mean_current_A   measured during the traversal, never an input
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261127T202653Z_build_segments.json
+
+== 2. baseline predictors (validation only)
+Train 459 segments, validation 92 segments. Target: charge_As (A*s per 10 s)
+Validation target: mean 98.3, std 54.3
+
+All validation segments, mean and std over seeds [11, 23, 37] (std 0 = not random):
+           MAE       RMSE     
+          mean  std  mean  std
+model                         
+mean      40.3  0.0  55.3  0.0
+distance  38.5  0.0  48.6  0.0
+linear    31.6  0.0  40.4  0.0
+forest    13.8  0.2  20.6  0.2 
+
+MAE by terrain (mean over seeds):
+model       mean  distance  linear  forest   n
+terrain                                       
+ASPHALT     23.9      17.8    29.2    14.4  10
+FLOORING    31.5      32.0    17.6     6.8  29
+ICE         24.2      40.5    32.1     2.9  16
+SANDY_LOAM  70.6      54.0    51.3     7.5  11
+SNOW        53.6      45.8    39.3    30.9  26
+
+Saved results/dev/baselines_val.csv
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261127T202707Z_run_baselines.json

@@ -58,6 +58,8 @@ cover/
 
 # Django stuff:
 *.log
+# ...but keep our run_all logs: they are submission evidence
+!evidence/logs/*.log
 local_settings.py
 db.sqlite3
 db.sqlite3-journal
