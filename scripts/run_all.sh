@@ -30,7 +30,8 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo "== 2. baseline predictors (validation only)"
   python scripts/run_baselines.py
   echo
-  echo "== 3. scenarios: validate, draw, export"
+  echo "== 3. scenarios: generate grids, validate, draw, export"
+  python scripts/make_grid_scenarios.py
   python scripts/validate_scenario.py
   python scripts/draw_scenario.py
   # Later steps go here once they exist: frozen predictor, evaluation on our

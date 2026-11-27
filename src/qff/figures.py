@@ -103,16 +103,22 @@ def draw_scenario(scenario: Scenario, out_stem: Path,
                                         "mutation_scale": 15, "shrinkA": 0, "shrinkB": 0},
                             zorder=3)
 
-            if e.blocked:
-                ax.plot(*_point(p, q, 0.34), marker="X", markersize=15, color=BLOCKED_RED,
-                        markeredgecolor="white", markeredgewidth=1.2, zorder=4)
-
             # Text label in the middle of the edge. Shifted lines get it outside.
+            # A blocked edge has the red X in the middle instead, with its label
+            # beside the line (offset in points, further for steep edges because
+            # the text is wider than it is tall).
             mx, my = _point(p, q, 0.5)
             mx, my = mx + nx_ * shift * 1.6, my + ny_ * shift * 1.6
-            text = f"{code} {e.length_m:.1f} m" + ("\nblocked" if e.blocked else "")
-            ax.text(mx, my, text, fontsize=7, color=INK, ha="center", va="center", zorder=5,
-                    bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "none", "alpha": 0.92})
+            text = f"{code} {e.length_m:.1f} m"
+            offset = (0.0, 0.0)
+            if e.blocked:
+                ax.plot(*_point(p, q, 0.5), marker="X", markersize=15, color=BLOCKED_RED,
+                        markeredgecolor="white", markeredgewidth=1.2, zorder=4)
+                text += "\nblocked"
+                offset = (nx_ * 38, ny_ * 21)
+            ax.annotate(text, (mx, my), xytext=offset, textcoords="offset points", fontsize=7,
+                        color=INK, ha="center", va="center", zorder=5,
+                        bbox={"boxstyle": "round,pad=0.2", "fc": "white", "ec": "none", "alpha": 0.92})
 
         m = scenario.mission
         for name, node in scenario.nodes.items():

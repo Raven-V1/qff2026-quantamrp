@@ -1,0 +1,13 @@
+scenario,seed,nodes,edges,variables,start,end,waypoints,routes_within_time,valid_routes_interim,interim_optimal_route,interim_optimal_cost_As,interim_optimal_time_s,shortest_valid_route,shortest_differs_from_cheapest,usable_budget_As,time_limit_s
+grid3x3_s11_m0,11,9,15,13,I,B,D,3,2,I H E D A B,617.825,200.0,I H E D A B,False,810.0,260.0
+grid3x3_s11_m1,11,9,15,13,I,A,H,2,2,I H E D A,890.325,160.0,I H E B A,True,1161.0,208.0
+grid3x3_s11_m2,11,9,15,13,I,D,H,2,2,I H G D,784.733,120.0,I H E D,True,1026.0,156.0
+grid3x3_s11_m3,11,9,15,13,I,A,D,2,2,I H E D A,677.855,160.0,I H E D A,False,882.0,208.0
+grid3x3_s23_m0,23,9,15,13,D,I,A,2,2,D A B E F I,1103.733,200.0,D A B C F I,True,1440.0,260.0
+grid3x3_s23_m1,23,9,15,13,H,A,D,2,2,H E D A,459.254,120.0,H E D A,False,603.0,156.0
+grid3x3_s23_m2,23,9,15,13,C,D,H,2,2,C B E H G D,882.335,200.0,C B E H G D,False,1152.0,260.0
+grid3x3_s23_m3,23,9,15,13,D,C,B,2,2,D E B C,680.653,120.0,D A B C,True,891.0,156.0
+grid3x3_s37_m0,37,9,15,13,I,A,F,2,2,I F E D A,758.886,160.0,I F C B A,True,990.0,208.0
+grid3x3_s37_m1,37,9,15,13,H,A,I,2,2,H I F E B A,1289.897,200.0,H I F E B A,False,1683.0,260.0
+grid3x3_s37_m2,37,9,15,13,D,I,F,2,2,D A B E F I,882.335,200.0,D A B C F I,True,1152.0,260.0
+grid3x3_s37_m3,37,9,15,13,G,C,D,2,2,G D A B C,756.201,160.0,G D A B C,False,990.0,208.0

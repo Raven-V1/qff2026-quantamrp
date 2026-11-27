@@ -1,0 +1,325 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:y="http://www.yworks.com/xml/graphml">
+  <key id="g_note" for="graph" attr.name="note" attr.type="string" />
+  <key id="n_x" for="node" attr.name="x" attr.type="double" />
+  <key id="n_y" for="node" attr.name="y" attr.type="double" />
+  <key id="n_role" for="node" attr.name="role" attr.type="string" />
+  <key id="n_label" for="node" attr.name="label" attr.type="string" />
+  <key id="e_terrain" for="edge" attr.name="terrain" attr.type="string" />
+  <key id="e_length" for="edge" attr.name="length_m" attr.type="double" />
+  <key id="e_blocked" for="edge" attr.name="blocked" attr.type="boolean" />
+  <key id="n_graphics" for="node" yfiles.type="nodegraphics" />
+  <key id="e_graphics" for="edge" yfiles.type="edgegraphics" />
+  <graph id="grid3x3_s23_m0" edgedefault="directed">
+    <data key="g_note">Constructed scenario, not a real geographic path</data>
+    <node id="A">
+      <data key="n_x">0.0</data>
+      <data key="n_y">0.0</data>
+      <data key="n_role">waypoint</data>
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="-0.0" width="46" height="46" />
+          <y:Fill color="#FFE08A" transparent="false" />
+          <y:NodeLabel>A
+waypoint</y:NodeLabel>
+          <y:Shape type="diamond" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="B">
+      <data key="n_x">10.0</data>
+      <data key="n_y">0.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="150.0" y="-0.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>B</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="C">
+      <data key="n_x">20.0</data>
+      <data key="n_y">0.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="300.0" y="-0.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>C</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="D">
+      <data key="n_x">0.0</data>
+      <data key="n_y">10.0</data>
+      <data key="n_role">start</data>
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="-150.0" width="46" height="46" />
+          <y:Fill color="#FFE08A" transparent="false" />
+          <y:NodeLabel>D
+start</y:NodeLabel>
+          <y:Shape type="rectangle" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="E">
+      <data key="n_x">10.0</data>
+      <data key="n_y">10.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="150.0" y="-150.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>E</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="F">
+      <data key="n_x">20.0</data>
+      <data key="n_y">10.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="300.0" y="-150.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>F</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="G">
+      <data key="n_x">0.0</data>
+      <data key="n_y">20.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="0.0" y="-300.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>G</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="H">
+      <data key="n_x">10.0</data>
+      <data key="n_y">20.0</data>
+      <data key="n_role" />
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="150.0" y="-300.0" width="46" height="46" />
+          <y:Fill color="#FFFFFF" transparent="false" />
+          <y:NodeLabel>H</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <node id="I">
+      <data key="n_x">20.0</data>
+      <data key="n_y">20.0</data>
+      <data key="n_role">end</data>
+      <data key="n_label" />
+      <data key="n_graphics">
+        <y:ShapeNode>
+          <y:Geometry x="300.0" y="-300.0" width="46" height="46" />
+          <y:Fill color="#FFE08A" transparent="false" />
+          <y:NodeLabel>I
+end</y:NodeLabel>
+          <y:Shape type="ellipse" />
+        </y:ShapeNode>
+      </data>
+    </node>
+    <edge id="e0" source="A" target="B">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e1" source="B" target="A">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">true</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m BLOCKED</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e2" source="D" target="A">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e3" source="B" target="C">
+      <data key="e_terrain">ASPHALT</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#191919" type="line" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>ASP 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e4" source="C" target="B">
+      <data key="e_terrain">ASPHALT</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">true</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#191919" type="line" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>ASP 10.0 m BLOCKED</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e5" source="B" target="E">
+      <data key="e_terrain">ASPHALT</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#191919" type="line" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>ASP 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e6" source="C" target="F">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e7" source="F" target="C">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e8" source="D" target="E">
+      <data key="e_terrain">SNOW</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#00B894" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SNW 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e9" source="D" target="G">
+      <data key="e_terrain">FLOORING</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#A3286B" type="dashed" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>FLR 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e10" source="E" target="F">
+      <data key="e_terrain">FLOORING</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#A3286B" type="dashed" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>FLR 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e11" source="H" target="E">
+      <data key="e_terrain">SANDY_LOAM</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#F47230" type="dashed_dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>SND 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e12" source="F" target="I">
+      <data key="e_terrain">ICE</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#257DE0" type="dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>ICE 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e13" source="G" target="H">
+      <data key="e_terrain">ICE</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#257DE0" type="dotted" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>ICE 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+    <edge id="e14" source="H" target="I">
+      <data key="e_terrain">FLOORING</data>
+      <data key="e_length">10.000000</data>
+      <data key="e_blocked">false</data>
+      <data key="e_graphics">
+        <y:PolyLineEdge>
+          <y:LineStyle color="#A3286B" type="dashed" width="3.0" />
+          <y:Arrows source="none" target="standard" />
+          <y:EdgeLabel>FLR 10.0 m</y:EdgeLabel>
+        </y:PolyLineEdge>
+      </data>
+    </edge>
+  </graph>
+</graphml>

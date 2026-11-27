@@ -1376,7 +1376,7 @@ z
     </g>
    </g>
    <g id="line2d_28">
-    <path d="M 279.592829 144.913175 
+    <path d="M 328.84278 180.731322 
 " clip-path="url(#pbc6a30520c)" style="fill: none; stroke: #dc3c3d; stroke-width: 1.5; stroke-linecap: square"/>
     <defs>
      <path id="m3205121686" d="M -3.75 7.5 
@@ -1395,7 +1395,7 @@ z
 " style="stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
     </defs>
     <g clip-path="url(#pbc6a30520c)">
-     <use xlink:href="#m3205121686" x="279.592829" y="144.913175" style="fill: #dc3c3d; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
+     <use xlink:href="#m3205121686" x="328.84278" y="180.731322" style="fill: #dc3c3d; stroke: #ffffff; stroke-width: 1.2; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_19">
@@ -1680,20 +1680,20 @@ z
    </g>
    <g id="text_25">
     <g id="patch_24">
-     <path d="M 308.689343 190.532962 
-L 348.996218 190.532962 
-Q 350.396218 190.532962 350.396218 189.132962 
-L 350.396218 172.329681 
-Q 350.396218 170.929681 348.996218 170.929681 
-L 308.689343 170.929681 
-Q 307.289343 170.929681 307.289343 172.329681 
-L 307.289343 189.132962 
-Q 307.289343 190.532962 308.689343 190.532962 
+     <path d="M 331.039867 173.549504 
+L 371.346742 173.549504 
+Q 372.746742 173.549504 372.746742 172.149504 
+L 372.746742 155.346223 
+Q 372.746742 153.946223 371.346742 153.946223 
+L 331.039867 153.946223 
+Q 329.639867 153.946223 329.639867 155.346223 
+L 329.639867 172.149504 
+Q 329.639867 173.549504 331.039867 173.549504 
 z
 " style="fill: #ffffff; opacity: 0.92"/>
     </g>
     <!-- ASP 27.2 m -->
-    <g style="fill: #191919" transform="translate(308.689343 178.348724) scale(0.07 -0.07)">
+    <g style="fill: #191919" transform="translate(331.039867 161.365266) scale(0.07 -0.07)">
      <defs>
       <path id="DejaVuSans-1a" d="M 525 4666 
 L 3525 4666 
@@ -1718,7 +1718,7 @@ z
      <use xlink:href="#DejaVuSans-50" transform="translate(478.40625 0)"/>
     </g>
     <!-- blocked -->
-    <g style="fill: #191919" transform="translate(315.30489 186.750638) scale(0.07 -0.07)">
+    <g style="fill: #191919" transform="translate(337.655414 169.76718) scale(0.07 -0.07)">
      <defs>
       <path id="DejaVuSans-4e" d="M 581 4863 
 L 1159 4863 
