@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hackathon project
+# BorealTC and organizer benchmark live here, not in git (see README)
+data/
+*.ipynb_checkpoints
