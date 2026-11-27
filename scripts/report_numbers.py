@@ -6,7 +6,7 @@ Run from the repo root (with the venv active), after build_segments.py:
 Reads only files that are part of this repo:
     manifests/borealtc_commit.txt    which dataset version
     manifests/borealtc_files.csv     one row per recording file (size, rows, hash)
-    manifests/split_provisional.csv  recording -> train / val / test (PROVISIONAL)
+    manifests/split.csv              recording -> train / val / test (frozen)
     results/dev/segments.csv         one row per segment
     configs/data.yaml                the settings used to build the segments
 
@@ -66,7 +66,7 @@ def replace_block(text: str, name: str, body: str) -> str:
 def load() -> dict:
     cfg = yaml.safe_load((ROOT / "configs/data.yaml").read_text())
     files = pd.read_csv(ROOT / "manifests/borealtc_files.csv")
-    split = pd.read_csv(ROOT / "manifests/split_provisional.csv")
+    split = pd.read_csv(ROOT / "manifests/split.csv")
     seg = pd.read_csv(ROOT / "results/dev/segments.csv")
     commit = (ROOT / "manifests/borealtc_commit.txt").read_text().strip()
 
@@ -197,6 +197,11 @@ def table_shares(d: dict) -> str:
                  for s in SPLITS]
     rows.append(["Achieved share of segments (%)"]
                 + [f"{100 * (seg['split'] == s).mean():.1f}" for s in SPLITS])
+    # The balance inside each folder, which is what the split rule controls.
+    for folder, g in files[single].groupby("folder"):
+        rows.append([f"{folder}: share of the folder's samples (%)"]
+                    + [f"{100 * g.loc[part[g.index] == s, 'rows'].sum() / g['rows'].sum():.1f}"
+                       for s in SPLITS])
     table = md_table(["Quantity", "Train", "Validation", "Test"], rows)
     return table + f"\n\nShuffle seed: {cfg['seed']}. The MIXED folder is assigned wholly to: {cfg['mixed_split']}."
 

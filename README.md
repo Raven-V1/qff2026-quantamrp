@@ -48,7 +48,7 @@ This runs, in order, stopping at the first failure:
 | Step | Command | Writes |
 |---|---|---|
 | 0. Checks | `python scripts/check_repro.py` | nothing; exits 1 if seeds, pinned versions, BorealTC commit or file hashes differ |
-| 1. Segments and split | `python scripts/build_segments.py` | `manifests/borealtc_files.csv`, `manifests/split_provisional.csv`, `results/dev/segments.csv` |
+| 1. Segments and split | `python scripts/build_segments.py` | `manifests/borealtc_files.csv`, `manifests/split.csv`, `results/dev/segments.csv` |
 | 2. Baselines | `python scripts/run_baselines.py` | `results/dev/baselines_val.csv` |
 | 3+. Predictor, planner, evaluation | TBD | TBD |
 

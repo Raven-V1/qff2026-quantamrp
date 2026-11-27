@@ -4,8 +4,7 @@ Run from the repo root after build_segments.py:
     python scripts/run_baselines.py
 
 Writes results/dev/baselines_val.csv (every model, seed and terrain) and prints
-a summary. Development only: the split is provisional and the test part is
-not touched.
+a summary. Development only: the test part is not loaded.
 """
 
 import sys
@@ -19,11 +18,12 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from qff.baselines import CATEGORICAL, NUMERIC, TARGET, errors, make_models  # noqa: E402
 from qff.provenance import sha256_file, write_run_record  # noqa: E402
+from qff.splits import load_dev_segments  # noqa: E402
 
 
 def main() -> None:
     seeds = yaml.safe_load((ROOT / "configs/seeds.yaml").read_text())["seeds"]
-    seg = pd.read_csv(ROOT / "results/dev/segments.csv")
+    seg = load_dev_segments(ROOT / "results/dev/segments.csv")  # no test rows
     train = seg[seg["split"] == "train"]
     val = seg[seg["split"] == "val"]
     X_cols = CATEGORICAL + NUMERIC

@@ -126,29 +126,35 @@ The current used to build $q$ is measured while the robot drives. It is therefor
 | Terrain | Segments | Mean q (A·s) | Std q (A·s) | Min q (A·s) | Median q (A·s) | Max q (A·s) | Moving segments | Median q per metre, moving (A·s/m) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | ASPHALT | 33 | 71.5 | 46.8 | 36.9 | 43.4 | 201.9 | 33 | 7.9 |
-| FLOORING | 133 | 71.5 | 38.4 | 33.7 | 56.4 | 202.5 | 128 | 25.2 |
-| ICE | 174 | 59.1 | 10.9 | 36.8 | 58.9 | 79.8 | 148 | 17.8 |
-| SANDY_LOAM | 37 | 149.5 | 76.5 | 71.4 | 95.9 | 250.6 | 20 | 19.4 |
-| SNOW | 82 | 146.5 | 60.2 | 56.7 | 128.9 | 287.7 | 44 | 37.1 |
-| All | 459 | 86.5 | 55.3 | 33.7 | 67.6 | 287.7 | 373 | 21.1 |
+| FLOORING | 120 | 72.0 | 38.0 | 33.7 | 57.9 | 202.5 | 117 | 25.7 |
+| ICE | 147 | 56.9 | 10.2 | 36.8 | 56.9 | 79.8 | 146 | 16.7 |
+| SANDY_LOAM | 36 | 136.1 | 73.7 | 61.1 | 83.6 | 237.4 | 22 | 30.1 |
+| SNOW | 81 | 140.7 | 55.7 | 56.7 | 127.5 | 279.7 | 42 | 35.3 |
+| All | 417 | 85.5 | 53.3 | 33.7 | 65.8 | 279.7 | 360 | 21.1 |
 <!-- END NUMBERS target -->
 
 Table 3.7. The target on **training segments only**. "q per metre" divides $q$ by the distance travelled and is computed only for segments at or above the distance threshold.
 
 ## 3.6 Split
 
-Whole recordings are assigned to training, validation or test, so no recording contributes to two groups. Within each folder except `MIXED`, recordings are shuffled with a fixed seed and balanced by length. The split is our own design, documented. We use the training and validation groups for development, and no model has been scored on the test group.
+Whole recordings are assigned to training, validation or test, so no recording contributes to two groups. The split is our own design, documented, and is frozen in `manifests/split.csv` (November 27, 2026). It uses only folder names and recording lengths. Within each folder except `MIXED`:
+
+1. Recordings are shuffled with a fixed seed.
+2. A first pass gives each recording to the group that is furthest below its target length. This decides the **test** group.
+3. The remaining recordings are divided again: validation receives the group of recordings whose total length is closest to 20% of the folder, and training receives the rest.
+
+**History.** An earlier development split came from steps 1 and 2 alone and left validation well below its target (12.7% of segments). Step 3 corrected this before any final model was chosen. The test recordings are the same as in the earlier split, so no recording that we trained or validated on moved into test. No model has been scored on the test group, and from the freeze of the split onwards development code does not load test rows. One qualification: before any split existed, we computed exploratory summaries (mean current and charge per metre by terrain) over all recordings, including some that are now in test.
 
 <!-- BEGIN NUMBERS split -->
 | Folder or terrain | Recordings: train | Recordings: val | Recordings: test | Segments: train | Segments: val | Segments: test |
 |---|---:|---:|---:|---:|---:|---:|
 | ASPHALT | 2 | 3 | 2 | 33 | 10 | 33 |
-| FLOORING | 5 | 2 | 3 | 133 | 29 | 51 |
-| ICE | 6 | 3 | 4 | 174 | 16 | 33 |
+| FLOORING | 5 | 2 | 3 | 120 | 42 | 51 |
+| ICE | 3 | 6 | 4 | 147 | 43 | 33 |
 | MIXED | 0 | 0 | 1 | 0 | 0 | 0 |
-| SANDY_LOAM | 8 | 2 | 4 | 37 | 11 | 13 |
-| SNOW | 17 | 5 | 5 | 82 | 26 | 44 |
-| All | 38 | 15 | 19 | 459 | 92 | 174 |
+| SANDY_LOAM | 8 | 2 | 4 | 36 | 12 | 13 |
+| SNOW | 15 | 7 | 5 | 81 | 27 | 44 |
+| All | 33 | 20 | 19 | 417 | 134 | 174 |
 <!-- END NUMBERS split -->
 
 Table 3.8. Recordings and segments per group. Recording counts follow the folder; segment counts follow the terrain label.
@@ -157,9 +163,14 @@ Table 3.8. Recordings and segments per group. Recording counts follow the folder
 | Quantity | Train | Validation | Test |
 |---|---:|---:|---:|
 | Target share by length, within each non-MIXED folder (%) | 60 | 20 | 20 |
-| Achieved share of samples, all folders (%) | 57.4 | 11.7 | 31.0 |
-| Achieved share of samples, without MIXED (%) | 66.6 | 13.5 | 19.9 |
-| Achieved share of segments (%) | 63.3 | 12.7 | 24.0 |
+| Achieved share of samples, all folders (%) | 51.8 | 17.2 | 31.0 |
+| Achieved share of samples, without MIXED (%) | 60.1 | 20.0 | 19.9 |
+| Achieved share of segments (%) | 57.5 | 18.5 | 24.0 |
+| ASPHALT: share of the folder's samples (%) | 60.4 | 19.5 | 20.1 |
+| FLOORING: share of the folder's samples (%) | 56.7 | 20.0 | 23.2 |
+| ICE: share of the folder's samples (%) | 64.8 | 20.0 | 15.2 |
+| SANDY_LOAM: share of the folder's samples (%) | 59.2 | 20.0 | 20.8 |
+| SNOW: share of the folder's samples (%) | 58.2 | 20.0 | 21.8 |
 
 Shuffle seed: 11. The MIXED folder is assigned wholly to: test.
 <!-- END NUMBERS shares -->
@@ -178,7 +189,8 @@ The sensor recordings are real measurements. Route graphs, edge costs, missions,
 - Speed, turning and reversing would not be measured before a trip. Our development baselines use measured values as stand-ins for planned values, which may make prediction look easier than in real planning.
 - Segments below the distance threshold are unevenly spread across terrains (Table 3.6) and have no meaningful cost per metre.
 - `MIXED` cannot be balanced across groups, because it is assigned as a whole.
-- In the current split, validation receives less than its intended share (Table 3.9), so validation errors rest on few recordings of some terrains (Table 3.8).
+- Validation is close to 20% of each folder, but training and test cannot hit 60% and 20% exactly (Table 3.9), because recordings are not divided.
+- Most of the `ICE` training length comes from a single very long recording, so `ICE` training rests on only three recordings, and several terrains have few recordings in validation (Table 3.8). Several `ICE` validation recordings consist of turning in place, a behaviour that `ICE` training covers poorly.
 - Terrain groups differ in size (Table 3.6), so overall errors weigh some terrains more than others.
 
 ## 3.9 Open questions

@@ -21,7 +21,7 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo "== 0. environment and data checks"
   python scripts/check_repro.py
   echo
-  echo "== 1. segments and provisional split"
+  echo "== 1. segments and frozen split"
   python scripts/build_segments.py
   echo
   echo "== 2. baseline predictors (validation only)"

@@ -5,7 +5,7 @@ Run from the repo root (with the venv active):
 
 Writes:
     manifests/borealtc_files.csv      SHA-256 of every pro_ file used
-    manifests/split_provisional.csv   recording -> train / val / test (PROVISIONAL)
+    manifests/split.csv               recording -> train / val / test (frozen)
     results/dev/segments.csv          one row per segment, with its split
 and prints a short summary. Nothing here trains a model.
 """
@@ -24,6 +24,20 @@ from qff.provenance import write_run_record  # noqa: E402
 from qff.splits import assign_splits  # noqa: E402
 
 
+def save_frozen_split(splits: pd.DataFrame, path: Path) -> None:
+    """Write the split once. Later runs must produce exactly the same assignment.
+
+    If the code, the config or the data ever give a different split, stop instead
+    of silently replacing the frozen file (that could move test recordings).
+    """
+    if path.exists():
+        saved = pd.read_csv(path)
+        if not saved.equals(splits.reset_index(drop=True)):
+            sys.exit(f"{path.name} is frozen and this run computes a different split. Nothing written.")
+        return
+    splits.to_csv(path, index=False)
+
+
 def main() -> None:
     cfg = yaml.safe_load((ROOT / "configs/data.yaml").read_text())
     data_root = ROOT / cfg["dataset_root"]
@@ -36,7 +50,7 @@ def main() -> None:
     sp = cfg["split"]
     sizes = dict(zip(manifest["recording_id"], manifest["rows"]))
     splits = assign_splits(sizes, sp["fractions"], sp["seed"], sp["mixed_split"])
-    splits.to_csv(ROOT / "manifests/split_provisional.csv", index=False)
+    save_frozen_split(splits, ROOT / "manifests/split.csv")
     seg = seg.merge(splits[["recording_id", "split"]], on="recording_id", how="left")
 
     out = ROOT / "results/dev"
@@ -63,7 +77,7 @@ def main() -> None:
 
     write_run_record(ROOT, "scripts/build_segments.py",
                      configs=["configs/data.yaml"],
-                     outputs=["manifests/borealtc_files.csv", "manifests/split_provisional.csv",
+                     outputs=["manifests/borealtc_files.csv", "manifests/split.csv",
                               "results/dev/segments.csv"],
                      extra={"recordings": len(manifest), "segments": len(seg)})
 
