@@ -1,6 +1,6 @@
 # 2. Essential concepts
 
-> Draft. Written for a reader who knows basic programming but has not studied quantum computing. Descriptions of our pipeline are plans until the official package is released.
+> Draft. Written for a reader who knows basic programming but has not studied quantum computing. Descriptions of pipeline parts that are not yet run are plans.
 
 ## 2.1 Learning a cost
 

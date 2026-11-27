@@ -1,6 +1,6 @@
 # QuantaMRP: Rover Energy (Qiskit Fall Fest 2026, Challenge 1)
 
-Terrain traversal-cost prediction from the BorealTC robot dataset, connected to a Qiskit QAOA route optimizer, compared with classical references on the official missions.
+Terrain traversal-cost prediction from the BorealTC robot dataset, connected to a Qiskit QAOA route optimizer, compared with classical references on identical missions. The organizers confirmed on Nov 27, 2026 that there is no common benchmark package, so the route scenarios and the cost proxy are our own design, documented. The route graphs are constructed scenarios, not real geographic paths.
 
 > Status: work in progress. Sections marked TBD are filled before the submission deadline (Mon Nov 30, 2026, 8:00 AM CST).
 
@@ -33,7 +33,7 @@ bash scripts/setup_mint.sh   # venv, dependencies, BorealTC download, Qiskit smo
 
 ## Data
 
-BorealTC, https://github.com/norlab-ulaval/BorealTC, branch `python`, folder `data/borealtc` (commit recorded in `manifests/borealtc_commit.txt`). Not stored in this repository. Organizer benchmark files: TBD on release.
+BorealTC, https://github.com/norlab-ulaval/BorealTC, branch `python`, folder `data/borealtc` (commit recorded in `manifests/borealtc_commit.txt`). Not stored in this repository. There are no organizer benchmark files.
 
 ## Reproduction commands
 

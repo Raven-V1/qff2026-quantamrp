@@ -27,7 +27,7 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo "== 2. baseline predictors (validation only)"
   python scripts/run_baselines.py
   # Later steps go here once they exist: frozen predictor, QUBO/QAOA planner,
-  # classical controls, evaluation on the official missions.
+  # classical controls, evaluation on our scenario missions.
 } 2>&1 | tee "$log"
 
 echo "Log saved to $log"

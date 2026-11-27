@@ -9,8 +9,8 @@ taken every 1/6.5 s (about 0.154 s):
     velL   left wheel speed    (presumed m/s, negative = reversing)
     velR   right wheel speed   (presumed m/s)
 
-The units are not stated in the BorealTC files; "presumed" stays in the report
-until the organizers' data dictionary confirms them.
+The units are not stated in the BorealTC files and there is no organizer data
+dictionary, so "presumed" stays in the report.
 
 Terrain comes from the folder name (SNOW/pro_03.csv is snow), except in
 MIXED/pro_00.csv, which has its own per-row `terrain` column. About 59 % of
@@ -114,7 +114,7 @@ def _summarize(window: pd.DataFrame, dt: float) -> dict:
         "mean_speed_mps": float(forward.abs().mean()),
         "mean_turn_mps": float(side_gap.mean()),
         "reverse_frac": float((forward < 0).mean()),
-        # ---- provisional target (measured during the traversal) ----
+        # ---- target: our cost proxy (measured during the traversal) ----
         "charge_As": float(cur_total.sum() * dt),          # ampere-seconds
         "mean_current_A": float(cur_total.mean()),
     }
@@ -122,8 +122,8 @@ def _summarize(window: pd.DataFrame, dt: float) -> dict:
 
 # When could each input be known? The challenge PDF requires this for every
 # input (section "Availability of inputs"). Measured wheel speeds are a stand-in
-# for the planned speed and turning of a route; that assumption must be stated
-# in the report, or replaced by whatever the organizers' benchmark defines.
+# for the planned speed and turning of a route. That is our own assumption and
+# must be stated in the report.
 FEATURE_AVAILABILITY = {
     "terrain": "before the trip, from the map / graph edge label",
     "distance_m": "before the trip, from the planned edge length",

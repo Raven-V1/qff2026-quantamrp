@@ -1,6 +1,6 @@
 # 1. Problem and mission
 
-> Draft. Items marked **provisional** or **pending** depend on the official Challenge 1 package (cost definition, splits, route graphs, missions, evaluator, templates), which was not published when this draft was written.
+> Draft. The organizers confirmed on Discord (November 27, 2026) that there is no common Challenge 1 benchmark package; its mention in the challenge brief was an oversight. The cost proxy, data split, route scenarios, missions and checks described in this report are therefore **our own design, documented**.
 
 ## 1.1 The rover task
 
@@ -15,7 +15,7 @@ We then compare the chosen routes with classical (non-quantum) methods on identi
 
 ## 1.2 Practical motivation
 
-A planner that only minimizes distance ignores the ground the robot drives on. If terrain changes the effort needed per metre, a planner that predicts that effort can prefer a different route. Whether this helps on the official missions is a question for our experiments. This section does not assume the answer.
+A planner that only minimizes distance ignores the ground the robot drives on. If terrain changes the effort needed per metre, a planner that predicts that effort can prefer a different route. Whether this helps on our scenario missions is a question for our experiments. This section does not assume the answer.
 
 ## 1.3 What a mission contains
 
@@ -31,11 +31,11 @@ Each mission is posed on a **directed graph**: a set of places (nodes) joined by
 | Reserve | Part of the allowance that must be kept unused |
 | Time limit | Longest acceptable route duration |
 
-Table 1.1. Contents of a mission, as listed in the challenge brief. Values and units are **pending** the official missions.
+Table 1.1. Contents of a mission, as listed in the challenge brief. The values are our own design, written in one scenario file per mission; lengths are in metres, effort in ampere-seconds (presumed) and time in seconds.
 
 Charging stations and obstacles that change over time are outside the core challenge.
 
-The route graphs are scenarios created by the organizers. Their connections are not recorded geographical paths.
+The route graphs are **scenarios that we constructed**. Their connections are not recorded geographical paths, and BorealTC supplies only the terrain classes and the motor signals behind the costs.
 
 ## 1.4 Success conditions
 
@@ -48,11 +48,11 @@ A returned route is **valid** only if it:
 - contains no cycle (it never returns to a node it has already visited);
 - stays within the effort budget and the time limit, and satisfies any further published constraint.
 
-We understand the usable budget to be the allowance minus the reserve. This reading is an **open question** until the official cost definition and evaluator confirm it.
+We define the usable budget as the allowance minus the reserve.
 
 A route can satisfy the budget under our **predicted** costs and still break it under the **reference** costs used for evaluation. We report these two kinds of feasibility separately.
 
-Among valid routes, a lower reference cost is better. The challenge evaluator summarizes all missions with one score:
+Among valid routes, a lower reference cost is better. The challenge brief summarizes all missions with one score, which we compute ourselves because there is no common evaluator:
 
 $$
 R = \frac{100}{M} \sum_{i=1}^{M} r_i,
@@ -65,7 +65,7 @@ C^{\text{opt}}_i / C^{\text{route}}_i & \text{if the route for mission } i \text
 \tag{1.1}
 $$
 
-Here $M$ is the number of official missions, $C^{\text{opt}}_i$ is the positive reference cost of the best valid route for mission $i$, and $C^{\text{route}}_i$ is the reference cost of our route. A failed mission counts as zero, so it cannot disappear from the result.
+Here $M$ is the number of evaluation missions, $C^{\text{opt}}_i$ is the positive reference cost of the best valid route for mission $i$, and $C^{\text{route}}_i$ is the reference cost of our route. A failed mission counts as zero, so it cannot disappear from the result. How the reference cost of an edge is computed will be fixed before the test run.
 
 ## 1.5 The comparison
 
@@ -81,9 +81,9 @@ Because the classical control and the proposed solution receive identical predic
 
 ## 1.6 What the cost represents
 
-The official target will be a **nonnegative traversal-cost proxy derived from motor current**. "Proxy" means a stand-in: it is related to the effort of driving, but it is not a direct measurement of battery energy. Its definition, normalization, units and mapping to graph edges are **pending** the official package.
+The challenge brief asks for a **nonnegative traversal-cost proxy derived from motor current**. "Proxy" means a stand-in: it is related to the effort of driving, but it is not a direct measurement of battery energy.
 
-For development only, we use a **provisional** proxy: the sum of the two motor currents accumulated over a short time window (Section 3). Its unit is ampere-seconds, assuming the recorded currents are in amperes, which is not yet confirmed. The data used here include no voltage signal, so we do not convert this value into energy.
+Our proxy (our own design, documented) is the sum of the two motor currents accumulated over time (Section 3). Its unit is ampere-seconds, assuming the recorded currents are in amperes, which the dataset files do not state. The data used here include no voltage signal, so we do not convert this value into energy.
 
 ## 1.7 Scope and limits
 
@@ -91,14 +91,18 @@ For development only, we use a **provisional** proxy: the sum of the two motor c
 - We make no claim of measured battery savings. Any saving we report is a difference in a proxy cost.
 - We make no claim of quantum advantage. The challenge does not require it.
 
-## 1.8 Open questions
+## 1.8 Our mission rules and open design choices
 
-1. What is the official definition, normalization, unit and edge mapping of the cost proxy?
-2. Is the usable budget exactly the allowance minus the reserve?
-3. Are the budget and time limit checked against predicted costs, reference costs, or both?
-4. Can required waypoints be visited in any order?
-5. Can the start and the destination of a mission be the same node?
-6. Are there published constraints beyond those listed in the challenge brief?
+Rules we set, because no common package defines them:
+
+- Required waypoints may be visited in any order.
+- The start and the destination are different nodes.
+- There are no constraints beyond those listed in Section 1.4.
+
+Still to be fixed before the test run:
+
+1. How the reference cost of an edge is computed, so that routes can be evaluated.
+2. How predicted costs per time window become the final costs per edge.
 
 ## Sources
 

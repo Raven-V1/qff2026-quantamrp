@@ -1,7 +1,7 @@
 """Simple predictors for the segment cost, used as baselines.
 
-Target (provisional): charge_As, the current of both motors added up over one
-10 s segment. Every model below is fitted on the training part only and scored
+Target (our own design, documented): charge_As, the current of both motors added
+up over one 10 s segment (a stand-in for effort, not measured battery energy). Every model below is fitted on the training part only and scored
 on the validation part. The test part is never used here.
 
 Models, from simplest to most flexible:

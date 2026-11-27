@@ -1,6 +1,6 @@
 # 6. Routing formulation
 
-> Draft. This is the planned formulation. No route optimizer has been implemented or run on a mission. Everything that depends on the official graphs, missions or cost definition is marked **pending**.
+> Draft. This is the planned formulation. No route optimizer has been implemented or run on a mission. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
 
 ## 6.1 From predictions to a route
 
@@ -13,7 +13,7 @@ The pipeline connects learning to planning in this order:
 5. Measured bit strings are decoded, checked and ranked, giving one route or an invalid result.
 6. Only then are reference costs used, to evaluate the route.
 
-The exact classical control receives the same values $\hat{c}_e$. Which inputs exist for an edge, and how our provisional target converts into a cost per edge, are **pending**.
+The exact classical control receives the same values $\hat{c}_e$. On a scenario edge the inputs known before the trip are its terrain and its length.
 
 ## 6.2 Symbols
 
@@ -32,7 +32,7 @@ The exact classical control receives the same values $\hat{c}_e$. Which inputs e
 | $x_e$ | Binary variable: 1 if edge $e$ is selected |
 | $A$ | Penalty weight |
 
-Table 6.1. Symbols. Numerical values and units are **pending** the official graphs and missions.
+Table 6.1. Symbols. Numerical values come from each scenario file: lengths in metres, effort in ampere-seconds (presumed), time in seconds.
 
 ## 6.3 Objective
 
@@ -149,11 +149,11 @@ The decoder starts from the set of edges whose bit is 1. Beginning at $s$, it fo
 | Over budget | Total predicted cost exceeds $U$ |
 | Over time | Total travel time exceeds $T$ |
 
-Table 6.2. Planned violation types. The list will be aligned with the official evaluator, which is **pending**.
+Table 6.2. Planned violation types (our own list; there is no common evaluator).
 
 ## 6.10 Budget and time limits
 
-Both limits are inequalities. We take the usable budget to be the allowance minus the reserve, an assumption to be confirmed.
+Both limits are inequalities. We define the usable budget as the allowance minus the reserve.
 
 $$
 \sum_{e \in E_a} \hat{c}_e \, x_e \le U = \beta - \rho
@@ -165,11 +165,11 @@ $$
 \tag{6.9}
 $$
 
-**Budget.** The limit (6.8) uses the same quantity as the objective. If the cheapest route that obeys all other rules costs more than $U$, every other such route does too. So the budget never changes which route is cheapest under predictions: it only decides whether any route is feasible. We therefore plan to check it after decoding, with no extra qubits. This holds only if the official budget is expressed in the same predicted-cost units.
+**Budget.** The limit (6.8) uses the same quantity as the objective. If the cheapest route that obeys all other rules costs more than $U$, every other such route does too. So the budget never changes which route is cheapest under predictions: it only decides whether any route is feasible. We therefore plan to check it after decoding, with no extra qubits. This holds because our budgets are expressed in the same units as the predicted costs.
 
 An allowance in proxy units is a benchmark effort budget, not a battery-energy budget. A route within budget under predicted costs may exceed it under reference costs, and we report both.
 
-**Time.** The limit (6.9) uses a different quantity, so it can change which route is best. There are two options, to be chosen after seeing the graph sizes:
+**Time.** The limit (6.9) uses a different quantity, so it can change which route is best. There are two options:
 
 - **Check after decoding.** No extra qubits, but the circuit is not steered toward routes that are fast enough.
 - **Add slack bits to the QUBO.** Pick a time step $\delta$, round edge times up to $\tau'_e = \lceil \tau_e / \delta \rceil$ and the limit down to $T' = \lfloor T / \delta \rfloor \ge 1$. Add $A \, \Pi(x, z)$ to $H$, where
@@ -215,23 +215,24 @@ A classical repair step is optional and not yet defined. If used, we will report
 
 Table 6.3. How each mission rule enters the method.
 
-## 6.13 Pending the official graphs
+## 6.13 Scenarios (our own design, documented)
 
-- Nodes, edges, blocked edges and waypoints of each mission.
-- Terrain, length and other attributes of each edge, and the travel time $\tau_e$.
-- Cost units, edge-cost mapping, allowance, reserve and time limit.
-- Number of qubits per mission, and whether it can be simulated on our laptop.
-- The choice between the two time-limit options and whether to adopt (6.7).
+Each mission is a constructed scenario stored in one file under `configs/scenarios/`:
+
+- node positions in metres, and directed edges with a terrain class and a blocked flag;
+- edge lengths computed from the node positions;
+- start, destination, waypoints, effort allowance, reserve and time limit.
+
+The scenarios are not real geographic paths. Their size is limited so that the circuit can be simulated on our laptop (about 16 qubits, one per allowed directed edge).
 
 ## 6.14 Open questions
 
-1. How large are the official graphs, and how many allowed edges does the largest mission have?
-2. Does the official evaluator accept waypoints in any order, and can a valid mission require revisiting a node?
-3. Is the budget checked in predicted-cost units, and is it the allowance minus the reserve?
-4. In what units are edge travel times given, and are they known before planning?
-5. How should negative predicted costs be handled?
-6. Which tie-break rule and which repair method, if any, will we use?
-7. If detached cycles dominate the measured outputs, do we adopt a stronger formulation, and can the extra qubits be afforded?
+Our rules: waypoints in any order, no node visited twice, budget checked in predicted-cost units as allowance minus reserve.
+
+1. How should negative predicted costs be handled?
+2. Which tie-break rule and which repair method, if any, will we use?
+3. If detached cycles dominate the measured outputs, do we adopt a stronger formulation, and can the extra qubits be afforded?
+4. Do we add the time limit to the QUBO (6.10), or only check it after decoding?
 
 ## Sources
 

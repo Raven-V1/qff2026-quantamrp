@@ -1,5 +1,5 @@
-# Data preparation settings. Provisional until the organizer benchmark defines
-# the official cost proxy, segmentation and splits.
+# Data preparation settings: cost proxy, segmentation and split are our own
+# design, documented in the report (there is no common benchmark package).
 dataset_root: data/BorealTC/data/borealtc   # official subset, python branch
 
 segments:
