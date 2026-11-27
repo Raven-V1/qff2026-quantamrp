@@ -70,7 +70,7 @@ def draw_scenario(scenario: Scenario, out_stem: Path,
     span = max(span_x, span_y)
     shortest = min(e.length_m for e in scenario.edges)
     # Figure size in inches follows the shape of the map (with sensible limits).
-    inches_per_m = min(7.5 / span, 2.6 / shortest)
+    inches_per_m = min(9.0 / span, 2.6 / shortest)
     width = max(5.0, span_x * inches_per_m + 1.6)
     height = max(4.5, span_y * inches_per_m + 1.6)
 

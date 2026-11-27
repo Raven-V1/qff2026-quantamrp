@@ -1,0 +1,53 @@
+# CONSTRUCTED SCENARIO (our own design, documented). Not a real place and not a
+# real geographic path. Used for the worked example and the video.
+# Designed with Carlos on Nov 27, 2026: winter research station; a short snow
+# shortcut against a longer plowed road; one required stop; one blocked path.
+# Limits (approved by Carlos): the budget allows the snow routes, so the choice
+# rests on cost. Under interim costs neither limit excludes any simple route.
+#
+# Coordinates are in metres. Edge lengths are computed from them, never typed.
+# Each edge is one direction; the north road is two-way, so it appears twice.
+
+name: showcase
+description: >-
+  Winter research station. The robot leaves the lab, services the weather mast
+  and ends at the hangar. The snow shortcut is short; the plowed road is longer.
+  The direct service road is drifted shut.
+
+nodes:
+  L: {x: 0,  y: 10, label: Lab}
+  G: {x: 0,  y: 26, label: Garage}
+  D: {x: 8,  y: 10, label: East door}
+  R: {x: 8,  y: 26, label: Road corner}
+  S: {x: 30, y: 26, label: North bend}
+  M: {x: 30, y: 10, label: Weather mast}
+  P: {x: 40, y: 10, label: Pond}
+  H: {x: 40, y: 0,  label: Hangar}
+
+edges:
+  # indoors
+  - {from: L, to: D, terrain: FLOORING,   blocked: false}   # short corridor
+  - {from: L, to: G, terrain: FLOORING,   blocked: false}   # long hallway to the garage
+  # plowed roads
+  - {from: G, to: R, terrain: ASPHALT,    blocked: false}
+  - {from: D, to: R, terrain: ASPHALT,    blocked: false}
+  - {from: R, to: S, terrain: ASPHALT,    blocked: false}   # north road, eastbound
+  - {from: S, to: R, terrain: ASPHALT,    blocked: false}   # north road, westbound
+  - {from: S, to: M, terrain: ASPHALT,    blocked: false}
+  - {from: R, to: M, terrain: ASPHALT,    blocked: true}    # service road, drifted shut
+  # snow
+  - {from: D, to: M, terrain: SNOW,       blocked: false}   # the shortcut
+  - {from: S, to: P, terrain: SNOW,       blocked: false}   # field that bypasses the mast
+  # from the mast to the hangar
+  - {from: M, to: P, terrain: ICE,        blocked: false}   # icy path past the pond
+  - {from: P, to: H, terrain: ICE,        blocked: false}
+  - {from: M, to: H, terrain: SANDY_LOAM, blocked: false}   # sandy track, shorter
+
+mission:
+  start: L
+  end: H
+  waypoints: [M]
+  effort_budget_As: 1600      # allowance in the cost proxy's unit (presumed A·s)
+  reserve_As: 150             # usable budget = 1600 - 150 = 1450
+  time_limit_s: 430
+  planned_speed_mps: 0.25     # scenario assumption
