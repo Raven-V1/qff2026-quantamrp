@@ -1,0 +1,11 @@
+# Tested Nov 27, 2026 (clean venv). Exact versions frozen later in requirements-lock.txt
+qiskit==2.6.2
+qiskit-aer==0.18.4
+qiskit-optimization==0.7.0
+qiskit-algorithms==0.4.0
+numpy
+pandas
+scikit-learn
+matplotlib
+networkx
+jupyter
