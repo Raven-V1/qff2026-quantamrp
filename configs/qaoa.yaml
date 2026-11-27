@@ -1,0 +1,16 @@
+# QAOA settings, first development run. NOT tuned and NOT frozen.
+# Chosen before the first run; any change must be made on validation missions.
+
+# First seed-11 grid mission in which the shortest route is not the cheapest.
+# Because it is used for development, treat it as a validation mission.
+scenario: configs/scenarios/grid/grid3x3_s11_m1.yaml
+seed: 11
+
+reps: 2                     # number of cost + mixer layers (p)
+max_evaluations: 150        # COBYLA stops after at most this many circuit evaluations
+shots: 4096                 # measurements per circuit execution
+initial_angle_max: 1.0      # starting angles are drawn uniformly from [0, this]
+penalty_margin: 1.0         # A = sum of allowed edge costs + margin
+transpiler_level: 1
+basis_gates: [rz, sx, x, cx]
+exhaustive_check_max_qubits: 16   # try all 2^n strings as a check up to this size

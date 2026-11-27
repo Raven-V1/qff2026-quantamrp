@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -56,6 +57,22 @@ def git_state(repo: Path) -> dict:
     # --untracked-files=no: new untracked files (like fresh outputs) don't count.
     status = _git(["status", "--porcelain", "--untracked-files=no"], repo)
     return {"commit": commit, "dirty": None if status is None else bool(status)}
+
+
+def machine_specs() -> dict:
+    """Processor, core count and memory, needed to interpret run times."""
+    def first_value(path: str, key: str) -> str | None:
+        try:
+            for line in Path(path).read_text().splitlines():
+                if line.startswith(key):
+                    return line.split(":", 1)[1].strip()
+        except OSError:  # these files exist on Linux only
+            pass
+        return None
+
+    memory = first_value("/proc/meminfo", "MemTotal")
+    return {"cpu": first_value("/proc/cpuinfo", "model name"), "logical_cores": os.cpu_count(),
+            "memory_total_GB": round(int(memory.split()[0]) / 1024 ** 2, 1) if memory else None}
 
 
 def package_versions() -> dict:

@@ -37,6 +37,9 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo
   echo "== 4. INTERIM edge costs (training segments only)"
   python scripts/interim_costs.py
+  echo
+  echo "== 5. one development QAOA run (INTERIM costs) against the exact optimum"
+  python scripts/run_qaoa.py
   # Later steps go here once they exist: frozen predictor, evaluation on our
   # scenario missions.
 } 2>&1 | tee "$log"
