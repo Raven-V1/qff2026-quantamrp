@@ -1,0 +1,12 @@
+# Data preparation settings. Provisional until the organizer benchmark defines
+# the official cost proxy, segmentation and splits.
+dataset_root: data/BorealTC/data/borealtc   # official subset, python branch
+
+segments:
+  window_s: 10.0        # length of one segment in seconds (65 samples at 6.5 Hz), no overlap
+  min_distance_m: 0.5   # below this a segment is flagged as not moving (turning in place or stopped)
+
+split:                  # PROVISIONAL recording-level split, for development only
+  seed: 11              # first official seed
+  fractions: {train: 0.6, val: 0.2, test: 0.2}
+  mixed_split: test     # the single MIXED recording goes wholly to one part
