@@ -37,7 +37,24 @@ BorealTC, https://github.com/norlab-ulaval/BorealTC, branch `python`, folder `da
 
 ## Reproduction commands
 
-TBD: data preparation, training, planning, evaluation.
+From the repo root, after `scripts/setup_mint.sh`:
+
+```bash
+bash scripts/run_all.sh
+```
+
+This runs, in order, stopping at the first failure:
+
+| Step | Command | Writes |
+|---|---|---|
+| 0. Checks | `python scripts/check_repro.py` | nothing; exits 1 if seeds, pinned versions, BorealTC commit or file hashes differ |
+| 1. Segments and split | `python scripts/build_segments.py` | `manifests/borealtc_files.csv`, `manifests/split_provisional.csv`, `results/dev/segments.csv` |
+| 2. Baselines | `python scripts/run_baselines.py` | `results/dev/baselines_val.csv` |
+| 3+. Predictor, planner, evaluation | TBD | TBD |
+
+The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
+
+Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second machine (Python 3.13, newer numpy, pandas and scikit-learn) as on the development laptop (Python 3.12).
 
 ## Frozen version
 

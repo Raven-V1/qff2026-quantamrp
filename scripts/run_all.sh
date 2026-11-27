@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Run the whole pipeline in order and keep a log. From the repo root:
+#     bash scripts/run_all.sh
+#
+# Stops at the first failing step (set -e). Everything printed is also saved to
+# evidence/logs/run_all_<UTC time>.log, and each step writes its own run record
+# (commit, versions, file hashes) to evidence/runs/.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+if [ -f .venv/bin/activate ]; then
+  source .venv/bin/activate
+fi
+
+mkdir -p evidence/logs
+log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
+
+# The braces group the steps so one `tee` captures all of them.
+# pipefail makes a failure inside the group fail the whole script.
+{
+  echo "== 0. environment and data checks"
+  python scripts/check_repro.py
+  echo
+  echo "== 1. segments and provisional split"
+  python scripts/build_segments.py
+  echo
+  echo "== 2. baseline predictors (validation only)"
+  python scripts/run_baselines.py
+  # Later steps go here once they exist: frozen predictor, QUBO/QAOA planner,
+  # classical controls, evaluation on the official missions.
+} 2>&1 | tee "$log"
+
+echo "Log saved to $log"

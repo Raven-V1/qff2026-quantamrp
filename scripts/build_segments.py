@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from qff.data import FEATURE_AVAILABILITY, file_manifest, segment_recordings  # noqa: E402
+from qff.provenance import write_run_record  # noqa: E402
 from qff.splits import assign_splits  # noqa: E402
 
 
@@ -59,6 +60,12 @@ def main() -> None:
     print("Input availability:")
     for name, when in FEATURE_AVAILABILITY.items():
         print(f"  {name:16s} {when}")
+
+    write_run_record(ROOT, "scripts/build_segments.py",
+                     configs=["configs/data.yaml"],
+                     outputs=["manifests/borealtc_files.csv", "manifests/split_provisional.csv",
+                              "results/dev/segments.csv"],
+                     extra={"recordings": len(manifest), "segments": len(seg)})
 
 
 if __name__ == "__main__":

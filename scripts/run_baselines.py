@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from qff.baselines import CATEGORICAL, NUMERIC, TARGET, errors, make_models  # noqa: E402
+from qff.provenance import sha256_file, write_run_record  # noqa: E402
 
 
 def main() -> None:
@@ -53,6 +54,14 @@ def main() -> None:
     print("MAE by terrain (mean over seeds):")
     print(by_t[["mean", "distance", "linear", "forest"]].assign(n=n).round(1))
     print(f"\nSaved {out.relative_to(ROOT)}")
+
+    write_run_record(ROOT, "scripts/run_baselines.py",
+                     configs=["configs/seeds.yaml"],
+                     outputs=["results/dev/baselines_val.csv"],
+                     extra={"seeds": seeds,
+                            # the segment table this run read, so it can be matched to its build run
+                            "input_sha256": {"results/dev/segments.csv":
+                                             sha256_file(ROOT / "results/dev/segments.csv")}})
 
 
 if __name__ == "__main__":
