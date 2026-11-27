@@ -34,6 +34,9 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   python scripts/make_grid_scenarios.py
   python scripts/validate_scenario.py
   python scripts/draw_scenario.py
+  echo
+  echo "== 4. INTERIM edge costs (training segments only)"
+  python scripts/interim_costs.py
   # Later steps go here once they exist: frozen predictor, evaluation on our
   # scenario missions.
 } 2>&1 | tee "$log"

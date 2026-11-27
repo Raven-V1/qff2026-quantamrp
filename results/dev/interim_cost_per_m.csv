@@ -1,0 +1,6 @@
+terrain,charge_per_m_As,train_segments,train_recordings,cost_label
+ASPHALT,7.928525,33,2,interim
+FLOORING,25.652,117,5,interim
+ICE,16.656034,146,2,interim
+SANDY_LOAM,30.06839,22,5,interim
+SNOW,35.272372,42,10,interim
