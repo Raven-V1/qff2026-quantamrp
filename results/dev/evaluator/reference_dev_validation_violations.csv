@@ -1,7 +1,7 @@
-reference,configuration,seed,missions,returned,no_feasible_route,no_valid_sample,valid_under_planner_costs,valid_under_reference,not_scorable,mission_set
-primary,simple_reference,deterministic,4,1,3,0,1,0,4,validation
-primary,classical_control,deterministic,4,2,2,0,2,0,4,validation
-median_band,simple_reference,deterministic,4,1,3,0,1,0,4,validation
-median_band,classical_control,deterministic,4,2,2,0,2,0,4,validation
-median_all_moving,simple_reference,deterministic,4,1,3,0,1,1,0,validation
-median_all_moving,classical_control,deterministic,4,2,2,0,2,2,0,validation
+reference,configuration,seed,missions,returned,no_feasible_route,no_valid_sample,valid_under_planner_costs,valid_under_forest_td,valid_under_reference,not_scorable,mission_set
+primary,simple_reference,deterministic,4,1,3,0,1,1,0,4,validation
+primary,classical_control,deterministic,4,2,2,0,2,2,0,4,validation
+median_band,simple_reference,deterministic,4,1,3,0,1,1,0,4,validation
+median_band,classical_control,deterministic,4,2,2,0,2,2,0,4,validation
+median_all_moving,simple_reference,deterministic,4,1,3,0,1,1,1,0,validation
+median_all_moving,classical_control,deterministic,4,2,2,0,2,2,2,0,validation
