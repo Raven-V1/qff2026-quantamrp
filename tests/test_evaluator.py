@@ -41,6 +41,7 @@ from qff.evaluator import (CONTROL, FEASIBLE, INFEASIBLE, NOT_SCORABLE,  # noqa:
                            require_frozen, savings_percent, weak_terrains)
 from qff.planning import BESIDE, ROUTE_COLUMNS, plan_all, plan_exact  # noqa: E402
 from qff.planning import planner_costs  # noqa: E402
+from qff.plots import draw_route_plot, draw_segment_plot  # noqa: E402
 from qff.qubo import decode, penalty_weight, variable_edges  # noqa: E402
 from qff.report_tables import check_complete, evaluate  # noqa: E402
 from qff.routes import NO_FEASIBLE_ROUTE, best_route  # noqa: E402
@@ -393,6 +394,20 @@ class ScoreTests(unittest.TestCase):
         self.assertIn(CONTROL, returned_by)  # the random control may list it too
         self.assertNotIn(SIMPLE, returned_by)
         self.assertNotIn(PROPOSED, returned_by)
+
+    def test_both_figures_can_be_drawn(self):
+        """Also with a segment that did not move (hollow marker, test data only)."""
+        predictions = reference_segments().assign(predicted_forest_td=50.0)
+        predictions.loc[0, "moving"] = False
+        summary = pd.DataFrame([{"model": "forest_td", "subset": "all", "terrain": "ALL",
+                                 "MAE_mean": 1.0, "RMSE_mean": 2.0, "n": 10}])
+        with tempfile.TemporaryDirectory() as folder:
+            paths = draw_segment_plot(predictions, summary, "forest_td", ["all"], "made up",
+                                      Path(folder) / "segments")
+            paths += draw_route_plot(self.tables["route_points"], "made up",
+                                     Path(folder) / "routes")
+            self.assertTrue(all(p.stat().st_size > 1000 for p in paths))
+            self.assertEqual(len(paths), 4)
 
     def test_runs_were_saved_with_the_predicted_label(self):
         self.assertEqual(self.run_files, ["circuit.qasm", "history.csv", "metrics.json",

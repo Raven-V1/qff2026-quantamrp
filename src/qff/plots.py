@@ -103,11 +103,11 @@ def draw_segment_plot(predictions: pd.DataFrame, summary: pd.DataFrame, model: s
         handles = [Line2D([], [], marker="o", linestyle="none", ms=7, mfc=STYLES[t][1],
                           mec=STYLES[t][1], label=t) for t in TERRAINS]
         if predictions["moving"].any():
-            handles.append(Line2D([], [], marker="o", linestyle="none", ms=7, mfc=INK, mec=INK,
-                                  label="filled: moving segment"))
+            handles.append(Line2D([], [], marker="o", linestyle="none", ms=7, mfc=MUTED,
+                                  mec=MUTED, label="filled: moving segment"))
         if not predictions["moving"].all():
             handles.append(Line2D([], [], marker="o", linestyle="none", ms=7, mfc="none",
-                                  mec=INK, label="hollow: not moving"))
+                                  mec=MUTED, label="hollow: not moving"))
         handles.append(Line2D([], [], color=MUTED, linestyle=(0, (4, 3)),
                               label="predicted = measured"))
         legend.legend(handles=handles, loc="upper left", frameon=False, fontsize=8.5)

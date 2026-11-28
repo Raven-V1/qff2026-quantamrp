@@ -18,6 +18,8 @@ from qff.routes import (TOLERANCE, best_route, feasible_routes, route_cost)
 from qff.scenarios import SCENARIO_NOTE, Scenario
 
 STATUSES = (FEASIBLE, INFEASIBLE, NOT_SCORABLE)
+POINT_COLUMNS = ["reference", "reference_label", "mission", "node_sequence", "predicted_cost_As",
+                 "reference_cost_As", "usable_budget_As", "returned_by", "note"]
 
 
 def check_complete(routes: pd.DataFrame, split: dict, config: dict, stage9: bool) -> None:
@@ -157,7 +159,7 @@ def route_points(judged: pd.DataFrame, scenarios: dict, costs: dict, rates: pd.D
                 "usable_budget_As": scenario.mission.usable_budget_As,
                 "returned_by": " ".join(sorted(set(by["configuration"]))),
                 "note": SCENARIO_NOTE})
-    return pd.DataFrame(rows)
+    return pd.DataFrame(rows, columns=POINT_COLUMNS)  # columns kept when empty
 
 
 def evaluate(routes: pd.DataFrame, scenarios: dict[str, Scenario], split: dict, config: dict,
