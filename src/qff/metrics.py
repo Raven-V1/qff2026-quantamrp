@@ -12,6 +12,10 @@ even random guessing finds it. Route B depends on WHERE the shots concentrate.
 
 A "valid" sample selects exactly the edges of one valid route (any extra edge
 makes it invalid), so each valid route corresponds to exactly one bit string.
+
+"Optimum" means ANY valid route whose cost is within TOLERANCE of the cheapest
+cost. Two different routes with the same cost are both optimal: P(optimum) counts
+the shots on all of them, and "is_optimum" and the optimum rank use the same rule.
 """
 
 from __future__ import annotations
@@ -21,7 +25,7 @@ from statistics import mean, stdev
 import pandas as pd
 
 from qff.qubo import bits_from_label, decode, variable_edges
-from qff.routes import best_route, feasible_routes, route_cost, route_time_s
+from qff.routes import TOLERANCE, best_route, feasible_routes, route_cost, route_time_s
 from qff.scenarios import Scenario
 
 EdgeCost = dict[tuple[str, str], float]
@@ -51,7 +55,18 @@ def decode_counts(scenario: Scenario, counts: dict[str, int], edge_cost: EdgeCos
     return pd.DataFrame(rows, columns=["bitstring", "shots", "valid", "walk", "cost_As", "time_s"])
 
 
-def _chosen(ordered: pd.DataFrame, optimum_walk: str, optimum_cost: float) -> dict:
+def routes_differ_in_cost(metrics: dict) -> bool:
+    """Do the valid routes of this mission have different costs?
+
+    If they all cost the same, "preferring the cheaper route" has no meaning: the
+    cost preference is 1.0 whatever was measured. Such a mission is left out of
+    averages of the cost preference.
+    """
+    costs = [r["cost_As"] for r in metrics["routes"]]
+    return max(costs) - min(costs) > TOLERANCE
+
+
+def _chosen(ordered: pd.DataFrame, optimal: set[str], optimum_cost: float) -> dict:
     """Describe the first row of an already sorted table of valid samples."""
     if ordered.empty:  # no valid sample: the mission is invalid, nothing is repaired
         return {"found": False, "route": None, "cost_As": None, "shots": 0,
@@ -61,7 +76,7 @@ def _chosen(ordered: pd.DataFrame, optimum_walk: str, optimum_cost: float) -> di
     return {"found": True, "route": first["walk"], "cost_As": cost, "shots": int(first["shots"]),
             # how much more expensive than the exact optimum, in percent
             "gap_percent": 100 * (cost - optimum_cost) / optimum_cost,
-            "is_optimum": first["walk"] == optimum_walk}
+            "is_optimum": first["walk"] in optimal}
 
 
 def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) -> dict:
@@ -82,7 +97,10 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
     if unknown:
         raise ValueError(f"samples contain valid routes the route search does not know: {unknown}")
     valid_shots = int(sum(shots_of.values()))
-    optimum_shots = int(shots_of.get(optimum_walk, 0))
+    # every route that costs as little as the optimum (usually just that one)
+    optimal = {" ".join(r) for r in routes
+               if route_cost(r, edge_cost) <= optimum_cost + TOLERANCE}
+    optimum_shots = int(sum(shots_of.get(walk, 0) for walk in optimal))
 
     # Round before sorting so that tiny floating point differences do not break ties.
     ranked = valid.assign(c=valid["cost_As"].astype(float).round(9),
@@ -92,10 +110,12 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
                                         ascending=[False, True, True, True])
 
     # Rank of the optimum by shot count among valid routes: 1 means no valid
-    # route was measured more often. Equal counts share the better rank.
+    # route was measured more often. Equal counts share the better rank. With
+    # several optimal routes, the most measured one of them sets the rank.
     rank = None
     if optimum_shots:
-        rank = 1 + sum(1 for s in shots_of.values() if s > optimum_shots)
+        best_count = max(shots_of.get(walk, 0) for walk in optimal)
+        rank = 1 + sum(1 for s in shots_of.values() if s > best_count)
 
     # Cost preference = (average cost of a valid SHOT) / (average cost of a valid ROUTE).
     # If every valid route is equally likely the two averages agree and the ratio
@@ -116,8 +136,8 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
         "optimum_cost_As": optimum_cost,
         "optimum_shots": optimum_shots,
         "p_optimum": optimum_shots / total,
-        "route_a": _chosen(cheapest_first, optimum_walk, optimum_cost),
-        "route_b": _chosen(frequent_first, optimum_walk, optimum_cost),
+        "route_a": _chosen(cheapest_first, optimal, optimum_cost),
+        "route_b": _chosen(frequent_first, optimal, optimum_cost),
         "valid_routes_total": len(routes),
         "valid_routes_sampled": sum(1 for s in shots_of.values() if s > 0),
         "optimum_rank": rank,
@@ -144,11 +164,13 @@ def summarize(results: list[dict]) -> dict:
     valid route was sampled). Those seeds are left out of that mean, and "n"
     says how many seeds the mean rests on, so that nothing disappears silently.
     "std" is the sample standard deviation and needs at least two values.
+    The cost preference only counts results whose valid routes differ in cost.
     """
     flat = [flatten(r) for r in results]
     summary = {}
     for name in SCALARS:
-        values = [f[name] for f in flat if f[name] is not None]
+        values = [f[name] for f, result in zip(flat, results) if f[name] is not None
+                  and (name != "cost_preference" or routes_differ_in_cost(result))]
         summary[name] = {"mean": mean(values) if values else None,
                          "std": stdev(values) if len(values) > 1 else None,
                          "n": len(values)}

@@ -11,7 +11,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from qff.metrics import decode_counts, run_metrics, summarize  # noqa: E402
+from qff.metrics import (decode_counts, routes_differ_in_cost, run_metrics,  # noqa: E402
+                         summarize)
 from qff.qubo import variable_edges  # noqa: E402
 from qff.random_control import random_counts, uniform_theory  # noqa: E402
 from qff.routes import feasible_routes  # noqa: E402
@@ -85,7 +86,45 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(m["optimum_route"], "S B T")
         self.assertEqual(m["route_b"]["route"], "S A T")  # more shots still win for B
         self.assertEqual(m["route_b"]["gap_percent"], 0.0)
-        self.assertFalse(m["route_b"]["is_optimum"])      # same cost, different route
+        self.assertTrue(m["route_b"]["is_optimum"])       # same cost: also an optimum
+
+    def test_two_equal_cost_routes_are_both_optimal(self):
+        tie = {**COST, ("S", "B"): 2.0, ("B", "T"): 2.0}  # S A T = S B T = 4, S T = 10
+        m = metrics({VIA_A: 6, VIA_B: 2, DIRECT: 4, NOTHING: 8}, tie)
+        # the exact search names one route (S B T, shorter), but both count
+        self.assertEqual(m["optimum_route"], "S B T")
+        self.assertEqual((m["optimum_shots"], m["p_optimum"]), (8, 0.4))
+        self.assertEqual(m["route_b"]["route"], "S A T")
+        self.assertTrue(m["route_b"]["is_optimum"])
+        self.assertEqual(m["optimum_rank"], 1)  # set by the most measured optimal route
+        # per shot (8x4 + 4x10) / 12 = 6; per route (4 + 4 + 10) / 3 = 6
+        self.assertAlmostEqual(m["cost_preference"], 1.0)
+        self.assertTrue(routes_differ_in_cost(m))
+
+    def test_rank_when_a_dearer_route_beats_both_optimal_routes(self):
+        tie = {**COST, ("S", "B"): 2.0, ("B", "T"): 2.0}
+        m = metrics({VIA_A: 3, VIA_B: 3, DIRECT: 5}, tie)
+        self.assertEqual(m["optimum_shots"], 6)  # together more than the dearer one
+        self.assertEqual(m["optimum_rank"], 2)   # but each alone has fewer shots
+        self.assertFalse(m["route_b"]["is_optimum"])
+
+    def test_tolerance_decides_what_counts_as_equal(self):
+        noise = {**COST, ("S", "B"): 2.0, ("B", "T"): 2.0 + 1e-12}
+        self.assertTrue(metrics({VIA_B: 1}, noise)["route_b"]["is_optimum"])
+        real = {**COST, ("S", "B"): 2.0, ("B", "T"): 2.001}
+        self.assertFalse(metrics({VIA_B: 1}, real)["route_b"]["is_optimum"])
+
+    def test_equal_cost_mission_is_left_out_of_the_preference_average(self):
+        same = {("S", "A"): 2.0, ("A", "T"): 2.0, ("S", "B"): 2.0, ("B", "T"): 2.0,
+                ("S", "T"): 4.0}
+        flat_mission = metrics({VIA_A: 1}, same)
+        self.assertFalse(routes_differ_in_cost(flat_mission))
+        self.assertEqual(flat_mission["cost_preference"], 1.0)  # still reported
+        self.assertEqual(flat_mission["p_optimum"], 1.0)
+        s = summarize([flat_mission, metrics({VIA_A: 1})])
+        self.assertEqual(s["cost_preference"]["n"], 1)
+        self.assertAlmostEqual(s["cost_preference"]["mean"], 0.6)
+        self.assertEqual(s["p_optimum"]["n"], 2)  # other numbers keep every result
 
     def test_cost_preference_values(self):
         # every route equally often: no preference
@@ -154,6 +193,10 @@ class RandomControlTests(unittest.TestCase):
         self.assertEqual((t["valid_fraction"], t["p_optimum"]), (0.75, 0.25))
         # chance to see it at least once in 2 shots: 1 - (3/4)^2
         self.assertAlmostEqual(t["chance_to_sample_the_optimum_at_least_once"]["two"], 0.4375)
+        # two routes of optimal cost: two of the four strings count
+        two = uniform_theory(2, 3, {"two": 2}, optimal_routes=2)
+        self.assertEqual((two["valid_fraction"], two["p_optimum"]), (0.75, 0.5))
+        self.assertAlmostEqual(two["chance_to_sample_the_optimum_at_least_once"]["two"], 0.75)
 
 
 if __name__ == "__main__":

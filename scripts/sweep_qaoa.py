@@ -7,6 +7,9 @@
 Settings and missions come from configs/sweep_validation.yaml. All costs are
 INTERIM and all route graphs are constructed scenarios. Nothing is frozen.
 
+    python scripts/sweep_qaoa.py --rescore                # no QAOA: score the saved
+                                                          # samples again, new summary
+
 The sweep can be stopped and started again: a run whose folder already holds a
 complete summary.json is skipped, so a crash only loses the run in progress.
 
@@ -25,6 +28,7 @@ import json
 import resource
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import pandas as pd
@@ -34,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import COST_LABEL, interim_cost_per_m, interim_edge_costs  # noqa: E402
-from qff.metrics import decode_counts, run_metrics  # noqa: E402
+from qff.metrics import decode_counts, routes_differ_in_cost, run_metrics  # noqa: E402
 from qff.provenance import git_state, sha256_file, write_run_record  # noqa: E402
 from qff.qaoa import exhaustive_check  # noqa: E402
 from qff.qubo import penalty_weight, variable_edges  # noqa: E402
@@ -53,7 +57,7 @@ SEGMENTS = ROOT / "results/dev/segments.csv"
 NOT_SETTINGS = ("scenario", "seed", "exhaustive_check_max_qubits")
 # Quantities averaged in the summary table.
 AVERAGED = ("route_b_optimum", "p_optimum", "cost_preference", "valid_fraction",
-            "route_a_optimum", "runtime_s", "route_b_exact_walk")
+            "route_a_optimum", "runtime_s", "route_b_exact_walk", "optimum_share_of_valid")
 
 
 def rel(path: Path) -> str:
@@ -78,6 +82,44 @@ def cached_check(mission: str, scenario, cost: dict, weight: float, scale: float
     return check
 
 
+def write_metrics(folder: Path, metrics: dict) -> None:
+    (folder / "metrics.json").write_text(json.dumps(
+        {"note": SCENARIO_NOTE, "cost_label": COST_LABEL, **metrics}, indent=2) + "\n")
+
+
+def rescore(folder: Path, scenario, cost: dict) -> bool:
+    """Score a saved run again from its bit strings. True if metrics.json changed.
+
+    Runs no QAOA. The costs are recomputed in full precision from the same
+    segments file the run used (its hash was checked by is_complete).
+    """
+    summary = json.loads((folder / "summary.json").read_text())
+    saved = pd.read_csv(folder / "samples.csv", dtype={"bitstring": str})  # keep leading zeros
+    samples = decode_counts(scenario, dict(zip(saved["bitstring"], saved["shots"])), cost)
+    if (list(samples["valid"]) != list(saved["valid"])
+            or int(samples["shots"].sum()) != summary["samples"]["shots"]):
+        sys.exit(f"{rel(folder)}: decoding the saved bit strings disagrees with the saved run")
+    metrics = run_metrics(samples, scenario, cost)
+    route = summary["qaoa"]["route"]
+    if metrics["route_a"]["route"] != (" ".join(route) if route else None):
+        sys.exit(f"{rel(folder)}: route A differs from the route in summary.json")
+    before = (folder / "metrics.json").read_bytes()
+    write_metrics(folder, metrics)
+    return (folder / "metrics.json").read_bytes() != before
+
+
+def counted(metrics: dict) -> dict:
+    """Cost preference and optimum share, only where route costs differ (else empty)."""
+    differ = routes_differ_in_cost(metrics)
+    valid = metrics["valid_shots"]
+    return {"routes_differ_in_cost": differ,
+            "cost_preference": metrics["cost_preference"] if differ else None,
+            "cost_preference_this_mission": metrics["cost_preference"],
+            # share of the VALID shots that fall on an optimal route
+            "optimum_share_of_valid":
+                metrics["optimum_shots"] / valid if differ and valid else None}
+
+
 def one_run(folder: Path, scenario, cost: dict, settings: dict, seed: int,
             expected: dict) -> None:
     """Run QAOA once and save it. summary.json goes last (see qff.runs)."""
@@ -89,8 +131,7 @@ def one_run(folder: Path, scenario, cost: dict, settings: dict, seed: int,
     summary["provenance"] = git_state(ROOT)
     metrics = run_metrics(planned["run"]["samples"], scenario, cost)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "metrics.json").write_text(json.dumps(
-        {"note": SCENARIO_NOTE, "cost_label": COST_LABEL, **metrics}, indent=2) + "\n")
+    write_metrics(folder, metrics)
     save_run(folder, planned, summary, timing_record(planned))
 
 
@@ -109,7 +150,7 @@ def read_run(folder: Path) -> dict:
         "valid_fraction": metrics["valid_fraction"], **optimum_scores(metrics),
         "route_a_gap_percent": metrics["route_a"]["gap_percent"],
         "route_b_gap_percent": metrics["route_b"]["gap_percent"],
-        "cost_preference": metrics["cost_preference"],
+        **counted(metrics),
         "evaluations": r["optimizer_evaluations"],
         "total_shots": r["circuit_executions"] * r["shots_per_execution"],
         "depth": r["depth"], "two_qubit_gates": r["two_qubit_gates"],
@@ -137,7 +178,7 @@ def random_runs(missions: dict, seeds: list[int], final_shots: int,
                 m = run_metrics(samples, scenario, cost)
                 rows.append({"setting": method, "mission": mission, "seed": seed, "shots": shots,
                              "valid_fraction": m["valid_fraction"], **optimum_scores(m),
-                             "cost_preference": m["cost_preference"],
+                             **counted(m),
                              "route_a_gap_percent": m["route_a"]["gap_percent"],
                              "route_b_gap_percent": m["route_b"]["gap_percent"],
                              "runtime_s": None})
@@ -150,6 +191,14 @@ def summary_row(runs: pd.DataFrame) -> dict:
     for name in AVERAGED:
         values = [None if pd.isna(v) else float(v) for v in runs[name]]
         row[f"{name}_mean"], row[f"{name}_std"], row[f"{name}_n"] = mean_std(values)
+    # Per mission (all four, also the one whose routes cost the same).
+    for mission, own in runs.groupby("mission"):
+        values = [None if pd.isna(v) else float(v) for v in own["cost_preference_this_mission"]]
+        row[f"cost_preference_{mission}"] = mean_std(values)[0]
+    # The average as first written, including equal-cost missions, to compare.
+    everything = [None if pd.isna(v) else float(v) for v in runs["cost_preference_this_mission"]]
+    row["cost_preference_all_missions_mean"] = mean_std(everything)[0]
+    row["runs_cheaper_favoured"] = int((runs["cost_preference"] < 1).sum())
     return row
 
 
@@ -169,8 +218,12 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
                      "total_shots_mean": own["total_shots"].mean(),
                      "runs_without_valid_sample": int((own["valid_fraction"] == 0).sum())})
     rank_of = {r["setting"]: r["rank"] for r in rank_settings(rows)}
+    # Does the correction of tie break 2 change the order? Rank again the old way.
+    old_way = {r["setting"]: r["rank"] for r in rank_settings(
+        [{**r, "cost_preference_mean": r["cost_preference_all_missions_mean"]} for r in rows])}
     for row in rows:
         row["rank"] = rank_of.get(row["setting"])  # empty for rejected settings
+        row["rank_if_equal_cost_missions_counted"] = old_way.get(row["setting"])
     rows.sort(key=lambda r: (r["rank"] is None, r["rank"] or 0, r["setting"]))
 
     control = pd.DataFrame(random_runs(missions, seeds, final_shots,
@@ -184,7 +237,8 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     table = pd.DataFrame(rows)
     table.insert(1, "cost_label", COST_LABEL)
     table.insert(2, "note", SCENARIO_NOTE)
-    for column in ("rank", "reps", "qubo_min_valid_missions", "missions"):
+    for column in ("rank", "rank_if_equal_cost_missions_counted", "reps",
+                   "qubo_min_valid_missions", "missions"):
         table[column] = table[column].astype("Int64")  # whole numbers that may be empty
     paths = [ROOT / "results/dev/sweep_runs.csv", ROOT / "results/dev/sweep_summary.csv",
              SWEEP / "random_control.json"]
@@ -196,14 +250,17 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
 
     print(f"\nVALIDATION missions, constructed scenarios, {COST_LABEL.upper()} costs. "
           f"Means over {len(missions) * len(seeds)} runs per row.")
+    equal = sorted(set(runs.loc[~runs["routes_differ_in_cost"], "mission"]))
+    print(f"Cost pref and optimum share leave out missions whose valid routes cost the same: "
+          f"{', '.join(equal) or 'none'}.")
     shown = ["rank", "setting", "qubo_min_valid_missions", "route_b_optimum_mean",
-             "p_optimum_mean", "cost_preference_mean", "valid_fraction_mean",
-             "route_a_optimum_mean", "runtime_s_mean"]
+             "p_optimum_mean", "cost_preference_mean", "optimum_share_of_valid_mean",
+             "valid_fraction_mean", "route_a_optimum_mean", "runtime_s_mean"]
     top = table[table["rank"].notna()].head(5)
     reference = table[(table["setting"] == current) | (table["method"] != "qaoa")]
     pd.set_option("display.width", 220)
-    headings = ["rank", "setting", "QUBO ok", "B opt", "P(opt)", "cost pref", "valid",
-                "A opt", "time s"]
+    headings = ["rank", "setting", "QUBO ok", "B opt", "P(opt)", "cost pref", "opt share",
+                "valid", "A opt", "time s"]
     for title, part in (("Top 5 by the pre-registered rule:", top),
                         ("Current setting and random control:", reference)):
         printed = part[shown].round(4)
@@ -214,6 +271,10 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     print("\nRejected (QUBO minimum invalid on some mission): "
           + (", ".join(f"{r.setting} ({r.qubo_min_valid_missions}/{r.missions} valid)"
                        for r in rejected.itertuples()) if len(rejected) else "none"))
+    moved = [r for r in rows if r.get("rank") != r.get("rank_if_equal_cost_missions_counted")]
+    print("Order if the equal-cost mission were counted in tie break 2: "
+          + (", ".join(f"{r['setting']} {r['rank']} -> {r['rank_if_equal_cost_missions_counted']}"
+                       for r in moved) if moved else "unchanged"))
     return paths
 
 
@@ -223,7 +284,11 @@ def main() -> None:
     parser.add_argument("--setting", help="run only this setting")
     parser.add_argument("--mission", help="run only this mission")
     parser.add_argument("--seed", type=int, help="run only this seed")
+    parser.add_argument("--rescore", action="store_true",
+                        help="no QAOA: score every saved run again and rewrite the summary")
     args = parser.parse_args()
+    if args.rescore and (args.setting or args.mission or args.seed is not None):
+        parser.error("--rescore always covers every run; do not combine it with filters")
 
     config, split = read_yaml(CONFIG), read_yaml(SPLIT)
     seeds = read_yaml("configs/seeds.yaml")["seeds"]
@@ -266,6 +331,7 @@ def main() -> None:
     print(f"commit {state['commit'][:7]}, dirty {state['dirty']}, {len(todo)} runs requested")
 
     started, ran, skipped, folders = time.perf_counter(), 0, 0, []
+    changed = Counter()  # rescoring: how many metrics.json files changed, per mission
     for count, (setting, mission, seed) in enumerate(todo, start=1):
         name = setting_name(setting)
         scenario, cost = missions[mission]
@@ -275,6 +341,11 @@ def main() -> None:
         expected = {"setting": name, "mission": mission, "seed": seed, "settings": run_settings,
                     "segments_sha256": segments_hash}
         label = f"[{count:3d}/{len(todo)}] {name:22s} {mission} seed {seed}:"
+        if args.rescore:
+            if not is_complete(folder, expected):
+                sys.exit(f"{rel(folder)} is not a finished run; nothing can be rescored")
+            changed[mission] += rescore(folder, scenario, cost)
+            continue
         if is_complete(folder, expected):
             skipped += 1
             print(f"{label} already complete, skipped", flush=True)
@@ -291,8 +362,16 @@ def main() -> None:
         print(f"{label} {time.perf_counter() - run_started - check_s:5.1f} s{extra}, route B "
               f"optimum {'yes' if row['route_b_optimum'] else 'no'}", flush=True)
 
-    outputs = [f / n for f in folders for n in (*RUN_FILES, "metrics.json")]
-    outputs += sorted((SWEEP / "exhaustive").glob("*.json"))
+    inputs = {rel(SEGMENTS): segments_hash}
+    if args.rescore:
+        print(f"Rescored {len(folders)} saved runs (no QAOA). metrics.json changed: "
+              + ", ".join(f"{m} {changed[m]}" for m in config["missions"]))
+        outputs = [f / "metrics.json" for f in folders]
+        inputs.update({rel(f / n): sha256_file(f / n) for f in folders
+                       for n in ("summary.json", "samples.csv", "timing.json")})
+    else:
+        outputs = [f / n for f in folders for n in (*RUN_FILES, "metrics.json")]
+        outputs += sorted((SWEEP / "exhaustive").glob("*.json"))
     rows = [read_run(f) for f in folders]
     if full:
         outputs += summarize(pd.DataFrame(rows), settings, current, missions, seeds, base["shots"])
@@ -308,10 +387,11 @@ def main() -> None:
         ROOT, "scripts/sweep_qaoa.py",
         configs=[CONFIG, SPLIT, config["base"], "configs/seeds.yaml", *scenario_files],
         outputs=[rel(p) for p in outputs],
-        extra={"complete_sweep": full, "runs_made": ran, "runs_skipped": skipped,
+        extra={"mode": "rescore, no QAOA runs" if args.rescore else "sweep",
+               "complete_sweep": full, "runs_made": ran, "runs_skipped": skipped,
                "wall_s": wall, "peak_rss_GiB": peak, "run_commits": commits, "seeds": seeds,
                "cost_label": COST_LABEL,
-               "input_sha256": {rel(SEGMENTS): segments_hash}})
+               "input_sha256": inputs})
 
 
 if __name__ == "__main__":

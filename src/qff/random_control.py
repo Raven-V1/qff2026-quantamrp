@@ -42,13 +42,16 @@ def random_control(scenario: Scenario, edge_cost: dict, qubits: int, shots: int,
             "per_seed": per_seed, "summary": summarize(list(per_seed.values()))}
 
 
-def uniform_theory(qubits: int, valid_routes: int, shot_budgets: dict[str, int]) -> dict:
+def uniform_theory(qubits: int, valid_routes: int, shot_budgets: dict[str, int],
+                   optimal_routes: int = 1) -> dict:
     """What coin flips give on average, worked out exactly (no random numbers).
 
-    Each valid route is exactly one of the 2^n strings. The chance to see one
-    given string at least once in N shots is 1 - (chance to miss it N times).
+    Each valid route is exactly one of the 2^n strings, so with several routes of
+    optimal cost, several strings count as the optimum. The chance to see at least
+    one of them in N shots is 1 - (chance to miss all of them N times).
     """
-    p = 1 / 2 ** qubits
-    return {"valid_fraction": valid_routes * p, "p_optimum": p,
+    one = 1 / 2 ** qubits  # chance of one given string in one shot
+    p = optimal_routes * one
+    return {"valid_fraction": valid_routes * one, "p_optimum": p,
             "chance_to_sample_the_optimum_at_least_once":
                 {name: 1 - (1 - p) ** shots for name, shots in shot_budgets.items()}}

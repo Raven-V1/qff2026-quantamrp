@@ -9,7 +9,9 @@ The ranking rule was written into the action plan BEFORE any sweep run:
     3.         lower mean cost preference (over runs with a valid sample)
     4.         lower mean planning time (exhaustive check not included)
 "Optimum" here means ANY valid route with the smallest predicted cost, so two
-routes with equal cost both count.
+routes with equal cost both count (qff.metrics).
+Correction recorded Nov 27, 18:57 CST, before any sweep summary was read: the cost
+preference is averaged only over missions whose valid routes differ in cost.
 """
 
 from __future__ import annotations
@@ -21,7 +23,6 @@ from statistics import mean, stdev
 
 from qff.runs import RUN_FILES
 
-SAME_COST = 1e-6  # costs closer than this (A·s) are treated as equal
 # The three settings the sweep varies, in the order used for names and tables.
 VARIED = ("penalty_scale", "aggregation", "reps")
 
@@ -66,18 +67,11 @@ def is_complete(folder: Path, expected: dict) -> bool:
 
 def optimum_scores(metrics: dict) -> dict:
     """The pre-registered yes/no answers and P(optimum) from one metrics result."""
-    routes = metrics["routes"]  # every valid route, cheapest first
-    best = routes[0]["cost_As"]
-
-    def hits(chosen: dict) -> int:
-        return int(chosen["found"] and chosen["cost_As"] <= best + SAME_COST)
-
-    optimal_shots = sum(r["shots"] for r in routes if r["cost_As"] <= best + SAME_COST)
-    return {"route_a_optimum": hits(metrics["route_a"]),
-            "route_b_optimum": hits(metrics["route_b"]),
+    return {"route_a_optimum": int(metrics["route_a"]["is_optimum"]),
+            "route_b_optimum": int(metrics["route_b"]["is_optimum"]),
             # stricter: the very same route as the exact search returns
-            "route_b_exact_walk": int(metrics["route_b"]["is_optimum"]),
-            "p_optimum": optimal_shots / metrics["shots"]}
+            "route_b_exact_walk": int(metrics["route_b"]["route"] == metrics["optimum_route"]),
+            "p_optimum": metrics["p_optimum"]}
 
 
 def mean_std(values: list) -> tuple[float | None, float | None, int]:

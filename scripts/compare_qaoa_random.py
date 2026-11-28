@@ -30,6 +30,7 @@ from qff.metrics import FLAGS, SCALARS, decode_counts, flatten, run_metrics, sum
 from qff.provenance import sha256_file, write_run_record  # noqa: E402
 from qff.qubo import variable_edges  # noqa: E402
 from qff.random_control import CONTROL_NOTE, random_control, uniform_theory  # noqa: E402
+from qff.routes import TOLERANCE  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario  # noqa: E402
 
 RUNS = ROOT / "results/dev/qaoa"
@@ -85,7 +86,9 @@ def score_run(folder: Path, scenario_files: dict, seeds: list[int]) -> tuple[dic
         "qaoa": {"seed": summary["seed"], **qaoa},
         "random_control": {name: random_control(scenario, cost, qubits, shots, seeds)
                            for name, shots in budgets.items()},
-        "uniform_random_theory": uniform_theory(qubits, qaoa["valid_routes_total"], budgets),
+        "uniform_random_theory": uniform_theory(
+            qubits, qaoa["valid_routes_total"], budgets,
+            sum(r["cost_As"] <= qaoa["optimum_cost_As"] + TOLERANCE for r in qaoa["routes"])),
     }, path
 
 

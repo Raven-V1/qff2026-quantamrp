@@ -65,22 +65,21 @@ class ResumeTests(unittest.TestCase):
             self.assertFalse(is_complete(folder, expected))           # a file is missing
 
 
-def metrics(shots_by_cost: list[tuple[float, int]], b_cost, b_found=True) -> dict:
-    return {"shots": 100,
-            "routes": [{"cost_As": c, "shots": n} for c, n in shots_by_cost],
-            "route_a": {"found": b_found, "cost_As": shots_by_cost[0][0] if b_found else None},
-            "route_b": {"found": b_found, "cost_As": b_cost, "is_optimum": False}}
+def metrics(a_optimal: bool, b_route: str | None, b_optimal: bool) -> dict:
+    return {"optimum_route": "S B T", "p_optimum": 0.1,
+            "route_a": {"is_optimum": a_optimal},
+            "route_b": {"route": b_route, "is_optimum": b_optimal}}
 
 
 class ScoreTests(unittest.TestCase):
-    def test_two_routes_of_equal_cost_both_count_as_optimum(self):
-        s = optimum_scores(metrics([(5.0, 3), (5.0, 7), (9.0, 1)], b_cost=5.0))
+    def test_another_route_of_optimal_cost_counts(self):
+        s = optimum_scores(metrics(True, "S A T", True))
         self.assertEqual((s["route_b_optimum"], s["route_b_exact_walk"]), (1, 0))
-        self.assertAlmostEqual(s["p_optimum"], 0.10)
+        self.assertEqual(s["p_optimum"], 0.1)
 
     def test_dearer_route_and_invalid_mission_count_as_no(self):
-        self.assertEqual(optimum_scores(metrics([(5.0, 3), (9.0, 7)], 9.0))["route_b_optimum"], 0)
-        empty = optimum_scores(metrics([(5.0, 0), (9.0, 0)], None, b_found=False))
+        self.assertEqual(optimum_scores(metrics(True, "S T", False))["route_b_optimum"], 0)
+        empty = optimum_scores(metrics(False, None, False))
         self.assertEqual((empty["route_a_optimum"], empty["route_b_optimum"]), (0, 0))
 
     def test_mean_std_ignores_missing_values(self):
