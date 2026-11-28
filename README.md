@@ -60,7 +60,10 @@ This runs, in order, stopping at the first failure:
 | Optional: validation sweep (long) | `python scripts/sweep_qaoa.py` | `results/dev/sweep/`, `results/dev/sweep_runs.csv`, `results/dev/sweep_summary.csv` (18 QAOA settings on the validation missions of `configs/mission_split.yaml` only; resumable; not part of run_all) |
 | Optional: exhaustive check | `python scripts/check_exhaustive.py` | `results/dev/frozen_validation/exhaustive_check.json` (all bit strings on the validation missions, with the two-node-loop penalty; runs no QAOA) |
 | Optional: frozen planner on validation | `python scripts/run_frozen_validation.py` | `results/dev/frozen_validation/` (12 QAOA runs with the frozen settings in `configs/qaoa.yaml`, validation missions only, with the random control) |
-| 7+. Final predictor, evaluation | TBD | TBD |
+| 7. Final predictor selection (validation only) | `python scripts/select_predictor.py`, `python scripts/predictor_diagnostics.py` | `results/dev/predictor_*.csv` (rule pre-registered in `configs/predictor_selection.yaml`; chosen rates frozen in `configs/predictor.yaml`; diagnostics added after seeing the scores) |
+| 8. Predicted edge costs (validation missions) | `python scripts/predicted_costs.py` | `results/dev/predicted_edge_costs.csv`, `results/dev/predicted_routes_validation.csv`, `results/dev/cost_sensitivity_validation.csv` |
+| 9. Exhaustive check, predicted costs | `python scripts/check_exhaustive.py --costs predicted` | `results/dev/frozen_validation/exhaustive_check_predicted.json` (runs no QAOA) |
+| 10+. Evaluation on test missions | TBD | TBD |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
 

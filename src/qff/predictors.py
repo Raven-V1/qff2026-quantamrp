@@ -264,3 +264,69 @@ def distance_range(segments_path, speed_mps: float, window_s: float) -> pd.DataF
                      "share_of_training_below_planning_distance": (distances < asked).mean(),
                      "extrapolation": bool(asked < p5 or asked > p95)})
     return pd.DataFrame(rows)
+
+
+# ------------------------------------------------------------------ diagnostics
+# Added AFTER seeing the validation scores. They describe weaknesses of the chosen
+# model for the report and play no part in any choice.
+NEAR_M = (2.0, 3.0)  # "near the planning distance": segments between 2 and 3 m
+
+
+def distance_diagnostics(segments_path) -> pd.DataFrame:
+    """What the MOVING TRAINING data holds per terrain, around the planning distance."""
+    seg = load_dev_segments(segments_path)
+    train = seg[(seg["split"] == "train") & seg["moving"]]
+    rows = []
+    for terrain in TERRAINS:
+        own = train[train["terrain"] == terrain]
+        near = own[own["distance_m"].between(*NEAR_M)]
+        rows.append({
+            "terrain": terrain, "moving_train_segments": len(own),
+            "moving_train_recordings": own["recording_id"].nunique(),
+            "near_from_m": NEAR_M[0], "near_to_m": NEAR_M[1],
+            "near_segments": len(near), "near_recordings": near["recording_id"].nunique(),
+            "max_distance_m": own["distance_m"].max(),
+            # correlation: -1 = charge falls steadily with distance, 0 = no straight trend
+            "correlation_distance_charge": own["distance_m"].corr(own["charge_As"]),
+        })
+    return pd.DataFrame(rows)
+
+
+def distance_sensitivity(segments_path, spec: dict, seeds: list[int], distances_m: list[float],
+                         window_s: float) -> pd.DataFrame:
+    """The candidate's edge rate (mean over seeds) if the planning distance changed."""
+    seg = load_dev_segments(segments_path)
+    train = seg[(seg["split"] == "train") & seg["moving"]]
+    models = [make_candidate(spec, seed).fit(train, train[TARGET]) for seed in seeds]
+    rows = []
+    for distance in distances_m:
+        speed = distance / window_s
+        for terrain in TERRAINS:
+            rates = [edge_rate_per_m(m, terrain, speed, window_s) for m in models]
+            rows.append({"model": spec["name"], "distance_m": distance, "speed_mps": speed,
+                         "terrain": terrain, "rate_As_per_m": float(np.mean(rates))})
+    return pd.DataFrame(rows)
+
+
+def signed_errors(segments_path, specs: list[dict], seeds: list[int]) -> pd.DataFrame:
+    """Does a model predict too LOW or too HIGH on moving VALIDATION segments?
+
+    MAE ignores the direction of an error. Here error = predicted - measured, so a
+    negative mean means too low, and the ratio of totals says by how much.
+    """
+    seg = load_dev_segments(segments_path)
+    train = seg[(seg["split"] == "train") & seg["moving"]]
+    val = seg[(seg["split"] == "val") & seg["moving"]]
+    rows = []
+    for spec in specs:
+        predicted = np.mean([make_candidate(spec, s).fit(train, train[TARGET]).predict(val)
+                             for s in seeds], axis=0)  # mean over seeds, segment by segment
+        scored = val.assign(predicted=predicted)
+        for terrain, group in [("ALL", scored)] + list(scored.groupby("terrain")):
+            measured = group[TARGET].sum()
+            rows.append({
+                "model": spec["name"], "terrain": terrain, "n": len(group),
+                "mean_signed_error": (group["predicted"] - group[TARGET]).mean(),
+                "predicted_total_over_measured_total": group["predicted"].sum() / measured,
+                "share_predicted_too_low": (group["predicted"] < group[TARGET]).mean()})
+    return pd.DataFrame(rows)

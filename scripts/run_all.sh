@@ -43,8 +43,17 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo
   echo "== 6. saved QAOA runs against a uniform random control (no new QAOA runs)"
   python scripts/compare_qaoa_random.py
-  # Later steps go here once they exist: frozen predictor, evaluation on our
-  # scenario missions.
+  echo
+  echo "== 7. final predictor selection (validation only)"
+  python scripts/select_predictor.py
+  python scripts/predictor_diagnostics.py
+  echo
+  echo "== 8. predicted edge costs (validation missions)"
+  python scripts/predicted_costs.py
+  echo
+  echo "== 9. exhaustive check with predicted costs"
+  python scripts/check_exhaustive.py --costs predicted
+  # Later steps go here once they exist: evaluation on the test missions.
 } 2>&1 | tee "$log"
 
 echo "Log saved to $log"
