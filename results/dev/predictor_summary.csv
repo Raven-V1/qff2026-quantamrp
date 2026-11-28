@@ -1,0 +1,10 @@
+model,role,primary_MAE_mean,primary_MAE_std,moving_n,moving_RMSE_mean,all_n,all_MAE_mean,all_MAE_std,all_RMSE_mean,eligible,within_tolerance,chosen,rate_ASPHALT,rate_FLOORING,rate_ICE,rate_SANDY_LOAM,rate_SNOW,terrain_order
+mean,eligible candidate,24.777238,0.0,74,30.073824,134,40.053857,0.0,66.29347,True,False,False,27.689583,27.689583,27.689583,27.689583,27.689583,ASPH = FLOOR = ICE = SANDY = SNOW
+distance,eligible candidate,27.513673,0.0,74,32.352153,134,41.073618,0.0,59.504054,True,False,False,29.576124,29.576124,29.576124,29.576124,29.576124,ASPH = FLOOR = ICE = SANDY = SNOW
+terrain_mean,eligible candidate,17.17718,0.0,74,23.284848,134,34.636877,0.0,57.28938,True,False,False,28.597147,27.891819,22.735435,31.344559,41.720176,ICE < FLOOR < ASPH < SANDY < SNOW
+terrain_rate,eligible candidate,37.167202,0.0,74,50.389145,134,77.693038,0.0,105.046292,True,False,False,7.928525,25.652003,16.656035,30.068386,35.272369,ASPH < ICE < FLOOR < SANDY < SNOW
+linear_td,eligible candidate,18.82918,0.0,74,22.520234,134,31.825109,0.0,47.105292,True,False,False,41.073904,25.880361,27.011346,34.683066,43.802987,FLOOR < ICE < SANDY < ASPH < SNOW
+linear_txd,eligible candidate,10.609131,0.0,74,15.34328,134,25.225219,0.0,51.646182,True,False,False,50.238771,14.545083,24.173064,31.563388,42.191525,FLOOR < ICE < SANDY < SNOW < ASPH
+forest_td,eligible candidate,8.376118,0.046771,74,12.101502,134,16.905344,0.291759,32.43451,True,True,True,31.421808,24.30757,26.485002,30.772977,44.558164,FLOOR < ICE < SANDY < ASPH < SNOW
+linear,"measured stand-ins, not available at planning time",17.574784,0.0,74,21.361611,134,28.129093,0.0,45.764835,False,False,False,,,,,,
+forest,"measured stand-ins, not available at planning time",7.526138,0.015823,74,11.247199,134,16.898325,0.232446,34.81428,False,False,False,,,,,,

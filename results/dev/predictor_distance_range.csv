@@ -1,0 +1,6 @@
+terrain,moving_train_segments,p5_m,p50_m,p95_m,planning_distance_m,share_of_training_below_planning_distance,extrapolation
+ASPHALT,33,1.434646,6.92126,7.874016,2.5,0.212121,False
+FLOORING,117,0.763053,2.225924,2.345366,2.5,1.0,True
+ICE,146,1.351454,3.549061,6.017111,2.5,0.287671,False
+SANDY_LOAM,22,2.324319,2.362205,5.511811,2.5,0.590909,False
+SNOW,42,1.182859,2.386736,6.293943,2.5,0.52381,False

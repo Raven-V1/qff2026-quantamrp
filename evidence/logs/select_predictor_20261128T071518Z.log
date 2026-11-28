@@ -1,0 +1,41 @@
+Target charge_As (A·s per 10 s, presumed units; a cost proxy, not energy). Fit: training. Score: VALIDATION (74 moving, 134 all). Seeds [11, 23, 37].
+Planned speed 0.25 m/s x window 10.0 s = 2.5 m per window.
+
+Distance (m) of MOVING TRAINING segments against the planning distance:
+   terrain  moving_train_segments  p5_m  p50_m  p95_m  planning_distance_m  share_of_training_below_planning_distance  extrapolation
+   ASPHALT                     33 1.435  6.921  7.874                  2.5                                      0.212          False
+  FLOORING                    117 0.763  2.226  2.345                  2.5                                      1.000           True
+       ICE                    146 1.351  3.549  6.017                  2.5                                      0.288          False
+SANDY_LOAM                     22 2.324  2.362  5.512                  2.5                                      0.591          False
+      SNOW                     42 1.183  2.387  6.294                  2.5                                      0.524          False
+Extrapolation (planning distance outside the 5th to 95th percentile): FLOORING
+
+Summary (rates in A·s per metre, mean over seeds):
+       model   moving MAE  moving RMSE  all MAE  all RMSE eligible within 5 %  ASPH  FLOOR   ICE  SANDY  SNOW
+        mean 24.78 ± 0.00        30.07    40.05     66.29      yes            27.69  27.69 27.69  27.69 27.69
+    distance 27.51 ± 0.00        32.35    41.07     59.50      yes            29.58  29.58 29.58  29.58 29.58
+terrain_mean 17.18 ± 0.00        23.28    34.64     57.29      yes            28.60  27.89 22.74  31.34 41.72
+terrain_rate 37.17 ± 0.00        50.39    77.69    105.05      yes             7.93  25.65 16.66  30.07 35.27
+   linear_td 18.83 ± 0.00        22.52    31.83     47.11      yes            41.07  25.88 27.01  34.68 43.80
+  linear_txd 10.61 ± 0.00        15.34    25.23     51.65      yes            50.24  14.55 24.17  31.56 42.19
+   forest_td  8.38 ± 0.05        12.10    16.91     32.43      yes        yes 31.42  24.31 26.49  30.77 44.56
+      linear 17.57 ± 0.00        21.36    28.13     45.76       no                -      -     -      -     -
+      forest  7.53 ± 0.02        11.25    16.90     34.81       no                -      -     -      -     -
+
+'measured stand-ins, not available at planning time': linear, forest (reference only, never chosen)
+
+Terrain cost order, cheapest first. Interim: ASPH < ICE < FLOOR < SANDY < SNOW
+Interim rates: ASPH 7.93, FLOOR 25.65, ICE 16.66, SANDY 30.07, SNOW 35.27
+  mean          ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  distance      ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  terrain_mean  ICE < FLOOR < ASPH < SANDY < SNOW        differs
+  terrain_rate  ASPH < ICE < FLOOR < SANDY < SNOW        same as interim
+  linear_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+  linear_txd    FLOOR < ICE < SANDY < SNOW < ASPH        differs
+  forest_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+
+RULE: best eligible primary MAE 8.3761 (forest_td); limit 8.7949; within the limit, simplest first: forest_td.
+RULE PICKS: forest_td   (nothing is frozen yet)
+
+Run record: evidence/runs/20261128T071518Z_select_predictor.json
+[watchdog] exit code 0, wall 14.5 s, peak process memory 0.18 GiB, peak session memory 1.11 GiB, stopped: no

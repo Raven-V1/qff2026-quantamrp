@@ -1,0 +1,325 @@
+model,role,seed,subset,terrain,n,MAE,RMSE
+mean,eligible candidate,11,moving,ALL,74,24.777238,30.073824
+mean,eligible candidate,11,moving,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,11,moving,FLOORING,39,21.126295,24.097216
+mean,eligible candidate,11,moving,ICE,9,19.962248,20.310899
+mean,eligible candidate,11,moving,SANDY_LOAM,4,10.18412,10.682956
+mean,eligible candidate,11,moving,SNOW,12,44.537838,45.799009
+mean,eligible candidate,11,all,ALL,134,40.053857,66.29347
+mean,eligible candidate,11,all,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,11,all,FLOORING,42,26.778383,35.623179
+mean,eligible candidate,11,all,ICE,43,7.083572,9.985109
+mean,eligible candidate,11,all,SANDY_LOAM,12,113.683094,135.330506
+mean,eligible candidate,11,all,SNOW,27,85.888692,104.811416
+distance,eligible candidate,11,moving,ALL,74,27.513673,32.352153
+distance,eligible candidate,11,moving,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,11,moving,FLOORING,39,23.405147,25.977932
+distance,eligible candidate,11,moving,ICE,9,21.973334,23.587569
+distance,eligible candidate,11,moving,SANDY_LOAM,4,31.474678,31.631595
+distance,eligible candidate,11,moving,SNOW,12,48.045902,50.243124
+distance,eligible candidate,11,all,ALL,134,41.073618,59.504054
+distance,eligible candidate,11,all,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,11,all,FLOORING,42,27.485582,33.160941
+distance,eligible candidate,11,all,ICE,43,19.065918,19.60105
+distance,eligible candidate,11,all,SANDY_LOAM,12,106.17657,118.734841
+distance,eligible candidate,11,all,SNOW,27,75.278351,92.445194
+terrain_mean,eligible candidate,11,moving,ALL,74,17.17718,23.284848
+terrain_mean,eligible candidate,11,moving,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,11,moving,FLOORING,39,21.320753,24.279704
+terrain_mean,eligible candidate,11,moving,ICE,9,7.576878,8.452831
+terrain_mean,eligible candidate,11,moving,SANDY_LOAM,4,3.125769,3.39187
+terrain_mean,eligible candidate,11,moving,SNOW,12,9.815092,14.263502
+terrain_mean,eligible candidate,11,all,ALL,134,34.636877,57.28938
+terrain_mean,eligible candidate,11,all,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,11,all,FLOORING,42,26.922837,35.636858
+terrain_mean,eligible candidate,11,all,ICE,43,14.232377,14.842027
+terrain_mean,eligible candidate,11,all,SANDY_LOAM,12,105.238683,127.750904
+terrain_mean,eligible candidate,11,all,SNOW,27,51.651852,78.679389
+terrain_rate,eligible candidate,11,moving,ALL,74,37.167202,50.389145
+terrain_rate,eligible candidate,11,moving,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,11,moving,FLOORING,39,23.503615,31.504588
+terrain_rate,eligible candidate,11,moving,ICE,9,13.793747,14.776538
+terrain_rate,eligible candidate,11,moving,SANDY_LOAM,4,109.498251,109.560107
+terrain_rate,eligible candidate,11,moving,SNOW,12,50.678911,57.763726
+terrain_rate,eligible candidate,11,all,ALL,134,77.693038,105.046292
+terrain_rate,eligible candidate,11,all,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,11,all,FLOORING,42,33.349296,52.941987
+terrain_rate,eligible candidate,11,all,ICE,43,60.475722,65.139079
+terrain_rate,eligible candidate,11,all,SANDY_LOAM,12,192.937109,201.844687
+terrain_rate,eligible candidate,11,all,SNOW,27,127.075812,152.803572
+linear_td,eligible candidate,11,moving,ALL,74,18.82918,22.520234
+linear_td,eligible candidate,11,moving,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,11,moving,FLOORING,39,18.527684,21.12376
+linear_td,eligible candidate,11,moving,ICE,9,14.546349,18.203474
+linear_td,eligible candidate,11,moving,SANDY_LOAM,4,29.523039,29.687114
+linear_td,eligible candidate,11,moving,SNOW,12,18.226562,24.003172
+linear_td,eligible candidate,11,all,ALL,134,31.825109,47.105292
+linear_td,eligible candidate,11,all,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,11,all,FLOORING,42,23.170647,30.358927
+linear_td,eligible candidate,11,all,ICE,43,18.09376,18.94319
+linear_td,eligible candidate,11,all,SANDY_LOAM,12,92.248841,102.524931
+linear_td,eligible candidate,11,all,SNOW,27,44.567708,63.930233
+linear_txd,eligible candidate,11,moving,ALL,74,10.609131,15.34328
+linear_txd,eligible candidate,11,moving,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,11,moving,FLOORING,39,6.198152,7.535456
+linear_txd,eligible candidate,11,moving,ICE,9,9.883133,11.384017
+linear_txd,eligible candidate,11,moving,SANDY_LOAM,4,3.440716,4.341166
+linear_txd,eligible candidate,11,moving,SNOW,12,11.105823,15.550044
+linear_txd,eligible candidate,11,all,ALL,134,25.225219,51.646182
+linear_txd,eligible candidate,11,all,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,11,all,FLOORING,42,6.318332,7.65061
+linear_txd,eligible candidate,11,all,ICE,43,5.427028,6.652088
+linear_txd,eligible candidate,11,all,SANDY_LOAM,12,103.915469,126.013332
+linear_txd,eligible candidate,11,all,SNOW,27,49.151655,74.893921
+forest_td,eligible candidate,11,moving,ALL,74,8.413615,12.1163
+forest_td,eligible candidate,11,moving,ASPHALT,10,15.293069,20.233801
+forest_td,eligible candidate,11,moving,FLOORING,39,6.587319,9.12601
+forest_td,eligible candidate,11,moving,ICE,9,11.3083,13.259264
+forest_td,eligible candidate,11,moving,SANDY_LOAM,4,3.56162,4.505159
+forest_td,eligible candidate,11,moving,SNOW,12,8.062516,12.443025
+forest_td,eligible candidate,11,all,ALL,134,16.637665,32.506532
+forest_td,eligible candidate,11,all,ASPHALT,10,15.293069,20.233801
+forest_td,eligible candidate,11,all,FLOORING,42,7.179606,10.019481
+forest_td,eligible candidate,11,all,ICE,43,4.883893,6.860515
+forest_td,eligible candidate,11,all,SANDY_LOAM,12,54.179218,65.192076
+forest_td,eligible candidate,11,all,SNOW,27,33.882034,54.521488
+linear,"measured stand-ins, not available at planning time",11,moving,ALL,74,17.574784,21.361611
+linear,"measured stand-ins, not available at planning time",11,moving,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",11,moving,FLOORING,39,17.307326,19.884094
+linear,"measured stand-ins, not available at planning time",11,moving,ICE,9,10.834349,12.419675
+linear,"measured stand-ins, not available at planning time",11,moving,SANDY_LOAM,4,26.956697,27.137615
+linear,"measured stand-ins, not available at planning time",11,moving,SNOW,12,18.624536,24.953606
+linear,"measured stand-ins, not available at planning time",11,all,ALL,134,28.129093,45.764835
+linear,"measured stand-ins, not available at planning time",11,all,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",11,all,FLOORING,42,21.944941,29.305178
+linear,"measured stand-ins, not available at planning time",11,all,ICE,43,7.928754,9.411685
+linear,"measured stand-ins, not available at planning time",11,all,SANDY_LOAM,12,89.402487,99.883984
+linear,"measured stand-ins, not available at planning time",11,all,SNOW,27,45.819508,65.12401
+forest,"measured stand-ins, not available at planning time",11,moving,ALL,74,7.518912,11.241045
+forest,"measured stand-ins, not available at planning time",11,moving,ASPHALT,10,14.36824,19.96518
+forest,"measured stand-ins, not available at planning time",11,moving,FLOORING,39,5.462741,7.162114
+forest,"measured stand-ins, not available at planning time",11,moving,ICE,9,9.659515,12.342009
+forest,"measured stand-ins, not available at planning time",11,moving,SANDY_LOAM,4,3.540362,4.475588
+forest,"measured stand-ins, not available at planning time",11,moving,SNOW,12,8.214426,12.626185
+forest,"measured stand-ins, not available at planning time",11,all,ALL,134,17.13513,35.136747
+forest,"measured stand-ins, not available at planning time",11,all,ASPHALT,10,14.36824,19.96518
+forest,"measured stand-ins, not available at planning time",11,all,FLOORING,42,5.940426,7.866368
+forest,"measured stand-ins, not available at planning time",11,all,ICE,43,3.74822,6.083921
+forest,"measured stand-ins, not available at planning time",11,all,SANDY_LOAM,12,45.752884,54.934285
+forest,"measured stand-ins, not available at planning time",11,all,SNOW,27,44.174779,66.956384
+mean,eligible candidate,23,moving,ALL,74,24.777238,30.073824
+mean,eligible candidate,23,moving,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,23,moving,FLOORING,39,21.126295,24.097216
+mean,eligible candidate,23,moving,ICE,9,19.962248,20.310899
+mean,eligible candidate,23,moving,SANDY_LOAM,4,10.18412,10.682956
+mean,eligible candidate,23,moving,SNOW,12,44.537838,45.799009
+mean,eligible candidate,23,all,ALL,134,40.053857,66.29347
+mean,eligible candidate,23,all,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,23,all,FLOORING,42,26.778383,35.623179
+mean,eligible candidate,23,all,ICE,43,7.083572,9.985109
+mean,eligible candidate,23,all,SANDY_LOAM,12,113.683094,135.330506
+mean,eligible candidate,23,all,SNOW,27,85.888692,104.811416
+distance,eligible candidate,23,moving,ALL,74,27.513673,32.352153
+distance,eligible candidate,23,moving,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,23,moving,FLOORING,39,23.405147,25.977932
+distance,eligible candidate,23,moving,ICE,9,21.973334,23.587569
+distance,eligible candidate,23,moving,SANDY_LOAM,4,31.474678,31.631595
+distance,eligible candidate,23,moving,SNOW,12,48.045902,50.243124
+distance,eligible candidate,23,all,ALL,134,41.073618,59.504054
+distance,eligible candidate,23,all,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,23,all,FLOORING,42,27.485582,33.160941
+distance,eligible candidate,23,all,ICE,43,19.065918,19.60105
+distance,eligible candidate,23,all,SANDY_LOAM,12,106.17657,118.734841
+distance,eligible candidate,23,all,SNOW,27,75.278351,92.445194
+terrain_mean,eligible candidate,23,moving,ALL,74,17.17718,23.284848
+terrain_mean,eligible candidate,23,moving,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,23,moving,FLOORING,39,21.320753,24.279704
+terrain_mean,eligible candidate,23,moving,ICE,9,7.576878,8.452831
+terrain_mean,eligible candidate,23,moving,SANDY_LOAM,4,3.125769,3.39187
+terrain_mean,eligible candidate,23,moving,SNOW,12,9.815092,14.263502
+terrain_mean,eligible candidate,23,all,ALL,134,34.636877,57.28938
+terrain_mean,eligible candidate,23,all,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,23,all,FLOORING,42,26.922837,35.636858
+terrain_mean,eligible candidate,23,all,ICE,43,14.232377,14.842027
+terrain_mean,eligible candidate,23,all,SANDY_LOAM,12,105.238683,127.750904
+terrain_mean,eligible candidate,23,all,SNOW,27,51.651852,78.679389
+terrain_rate,eligible candidate,23,moving,ALL,74,37.167202,50.389145
+terrain_rate,eligible candidate,23,moving,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,23,moving,FLOORING,39,23.503615,31.504588
+terrain_rate,eligible candidate,23,moving,ICE,9,13.793747,14.776538
+terrain_rate,eligible candidate,23,moving,SANDY_LOAM,4,109.498251,109.560107
+terrain_rate,eligible candidate,23,moving,SNOW,12,50.678911,57.763726
+terrain_rate,eligible candidate,23,all,ALL,134,77.693038,105.046292
+terrain_rate,eligible candidate,23,all,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,23,all,FLOORING,42,33.349296,52.941987
+terrain_rate,eligible candidate,23,all,ICE,43,60.475722,65.139079
+terrain_rate,eligible candidate,23,all,SANDY_LOAM,12,192.937109,201.844687
+terrain_rate,eligible candidate,23,all,SNOW,27,127.075812,152.803572
+linear_td,eligible candidate,23,moving,ALL,74,18.82918,22.520234
+linear_td,eligible candidate,23,moving,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,23,moving,FLOORING,39,18.527684,21.12376
+linear_td,eligible candidate,23,moving,ICE,9,14.546349,18.203474
+linear_td,eligible candidate,23,moving,SANDY_LOAM,4,29.523039,29.687114
+linear_td,eligible candidate,23,moving,SNOW,12,18.226562,24.003172
+linear_td,eligible candidate,23,all,ALL,134,31.825109,47.105292
+linear_td,eligible candidate,23,all,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,23,all,FLOORING,42,23.170647,30.358927
+linear_td,eligible candidate,23,all,ICE,43,18.09376,18.94319
+linear_td,eligible candidate,23,all,SANDY_LOAM,12,92.248841,102.524931
+linear_td,eligible candidate,23,all,SNOW,27,44.567708,63.930233
+linear_txd,eligible candidate,23,moving,ALL,74,10.609131,15.34328
+linear_txd,eligible candidate,23,moving,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,23,moving,FLOORING,39,6.198152,7.535456
+linear_txd,eligible candidate,23,moving,ICE,9,9.883133,11.384017
+linear_txd,eligible candidate,23,moving,SANDY_LOAM,4,3.440716,4.341166
+linear_txd,eligible candidate,23,moving,SNOW,12,11.105823,15.550044
+linear_txd,eligible candidate,23,all,ALL,134,25.225219,51.646182
+linear_txd,eligible candidate,23,all,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,23,all,FLOORING,42,6.318332,7.65061
+linear_txd,eligible candidate,23,all,ICE,43,5.427028,6.652088
+linear_txd,eligible candidate,23,all,SANDY_LOAM,12,103.915469,126.013332
+linear_txd,eligible candidate,23,all,SNOW,27,49.151655,74.893921
+forest_td,eligible candidate,23,moving,ALL,74,8.32371,11.998968
+forest_td,eligible candidate,23,moving,ASPHALT,10,15.431747,20.088509
+forest_td,eligible candidate,23,moving,FLOORING,39,6.447191,8.94044
+forest_td,eligible candidate,23,moving,ICE,9,11.045613,13.233267
+forest_td,eligible candidate,23,moving,SANDY_LOAM,4,3.682453,4.677034
+forest_td,eligible candidate,23,moving,SNOW,12,8.004693,12.375332
+forest_td,eligible candidate,23,all,ALL,134,16.862028,32.19738
+forest_td,eligible candidate,23,all,ASPHALT,10,15.431747,20.088509
+forest_td,eligible candidate,23,all,FLOORING,42,7.005123,9.705371
+forest_td,eligible candidate,23,all,ICE,43,6.171331,7.651942
+forest_td,eligible candidate,23,all,SANDY_LOAM,12,52.984425,63.690456
+forest_td,eligible candidate,23,all,SNOW,27,33.69625,54.340108
+linear,"measured stand-ins, not available at planning time",23,moving,ALL,74,17.574784,21.361611
+linear,"measured stand-ins, not available at planning time",23,moving,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",23,moving,FLOORING,39,17.307326,19.884094
+linear,"measured stand-ins, not available at planning time",23,moving,ICE,9,10.834349,12.419675
+linear,"measured stand-ins, not available at planning time",23,moving,SANDY_LOAM,4,26.956697,27.137615
+linear,"measured stand-ins, not available at planning time",23,moving,SNOW,12,18.624536,24.953606
+linear,"measured stand-ins, not available at planning time",23,all,ALL,134,28.129093,45.764835
+linear,"measured stand-ins, not available at planning time",23,all,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",23,all,FLOORING,42,21.944941,29.305178
+linear,"measured stand-ins, not available at planning time",23,all,ICE,43,7.928754,9.411685
+linear,"measured stand-ins, not available at planning time",23,all,SANDY_LOAM,12,89.402487,99.883984
+linear,"measured stand-ins, not available at planning time",23,all,SNOW,27,45.819508,65.12401
+forest,"measured stand-ins, not available at planning time",23,moving,ALL,74,7.515217,11.224012
+forest,"measured stand-ins, not available at planning time",23,moving,ASPHALT,10,14.589953,20.157099
+forest,"measured stand-ins, not available at planning time",23,moving,FLOORING,39,5.547343,7.196934
+forest,"measured stand-ins, not available at planning time",23,moving,ICE,9,9.275437,11.889059
+forest,"measured stand-ins, not available at planning time",23,moving,SANDY_LOAM,4,3.669833,4.658793
+forest,"measured stand-ins, not available at planning time",23,moving,SNOW,12,7.976828,12.517705
+forest,"measured stand-ins, not available at planning time",23,all,ALL,134,16.670498,34.489862
+forest,"measured stand-ins, not available at planning time",23,all,ASPHALT,10,14.589953,20.157099
+forest,"measured stand-ins, not available at planning time",23,all,FLOORING,42,5.99802,7.857411
+forest,"measured stand-ins, not available at planning time",23,all,ICE,43,2.968206,5.674882
+forest,"measured stand-ins, not available at planning time",23,all,SANDY_LOAM,12,45.270711,54.300191
+forest,"measured stand-ins, not available at planning time",23,all,SNOW,27,43.153664,65.539567
+mean,eligible candidate,37,moving,ALL,74,24.777238,30.073824
+mean,eligible candidate,37,moving,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,37,moving,FLOORING,39,21.126295,24.097216
+mean,eligible candidate,37,moving,ICE,9,19.962248,20.310899
+mean,eligible candidate,37,moving,SANDY_LOAM,4,10.18412,10.682956
+mean,eligible candidate,37,moving,SNOW,12,44.537838,45.799009
+mean,eligible candidate,37,all,ALL,134,40.053857,66.29347
+mean,eligible candidate,37,all,ASPHALT,10,25.473933,38.654803
+mean,eligible candidate,37,all,FLOORING,42,26.778383,35.623179
+mean,eligible candidate,37,all,ICE,43,7.083572,9.985109
+mean,eligible candidate,37,all,SANDY_LOAM,12,113.683094,135.330506
+mean,eligible candidate,37,all,SNOW,27,85.888692,104.811416
+distance,eligible candidate,37,moving,ALL,74,27.513673,32.352153
+distance,eligible candidate,37,moving,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,37,moving,FLOORING,39,23.405147,25.977932
+distance,eligible candidate,37,moving,ICE,9,21.973334,23.587569
+distance,eligible candidate,37,moving,SANDY_LOAM,4,31.474678,31.631595
+distance,eligible candidate,37,moving,SNOW,12,48.045902,50.243124
+distance,eligible candidate,37,all,ALL,134,41.073618,59.504054
+distance,eligible candidate,37,all,ASPHALT,10,22.300155,34.397179
+distance,eligible candidate,37,all,FLOORING,42,27.485582,33.160941
+distance,eligible candidate,37,all,ICE,43,19.065918,19.60105
+distance,eligible candidate,37,all,SANDY_LOAM,12,106.17657,118.734841
+distance,eligible candidate,37,all,SNOW,27,75.278351,92.445194
+terrain_mean,eligible candidate,37,moving,ALL,74,17.17718,23.284848
+terrain_mean,eligible candidate,37,moving,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,37,moving,FLOORING,39,21.320753,24.279704
+terrain_mean,eligible candidate,37,moving,ICE,9,7.576878,8.452831
+terrain_mean,eligible candidate,37,moving,SANDY_LOAM,4,3.125769,3.39187
+terrain_mean,eligible candidate,37,moving,SNOW,12,9.815092,14.263502
+terrain_mean,eligible candidate,37,all,ALL,134,34.636877,57.28938
+terrain_mean,eligible candidate,37,all,ASPHALT,10,24.112587,37.417278
+terrain_mean,eligible candidate,37,all,FLOORING,42,26.922837,35.636858
+terrain_mean,eligible candidate,37,all,ICE,43,14.232377,14.842027
+terrain_mean,eligible candidate,37,all,SANDY_LOAM,12,105.238683,127.750904
+terrain_mean,eligible candidate,37,all,SNOW,27,51.651852,78.679389
+terrain_rate,eligible candidate,37,moving,ALL,74,37.167202,50.389145
+terrain_rate,eligible candidate,37,moving,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,37,moving,FLOORING,39,23.503615,31.504588
+terrain_rate,eligible candidate,37,moving,ICE,9,13.793747,14.776538
+terrain_rate,eligible candidate,37,moving,SANDY_LOAM,4,109.498251,109.560107
+terrain_rate,eligible candidate,37,moving,SNOW,12,50.678911,57.763726
+terrain_rate,eligible candidate,37,all,ALL,134,77.693038,105.046292
+terrain_rate,eligible candidate,37,all,ASPHALT,10,66.344832,76.917681
+terrain_rate,eligible candidate,37,all,FLOORING,42,33.349296,52.941987
+terrain_rate,eligible candidate,37,all,ICE,43,60.475722,65.139079
+terrain_rate,eligible candidate,37,all,SANDY_LOAM,12,192.937109,201.844687
+terrain_rate,eligible candidate,37,all,SNOW,27,127.075812,152.803572
+linear_td,eligible candidate,37,moving,ALL,74,18.82918,22.520234
+linear_td,eligible candidate,37,moving,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,37,moving,FLOORING,39,18.527684,21.12376
+linear_td,eligible candidate,37,moving,ICE,9,14.546349,18.203474
+linear_td,eligible candidate,37,moving,SANDY_LOAM,4,29.523039,29.687114
+linear_td,eligible candidate,37,moving,SNOW,12,18.226562,24.003172
+linear_td,eligible candidate,37,all,ALL,134,31.825109,47.105292
+linear_td,eligible candidate,37,all,ASPHALT,10,20.305161,25.896272
+linear_td,eligible candidate,37,all,FLOORING,42,23.170647,30.358927
+linear_td,eligible candidate,37,all,ICE,43,18.09376,18.94319
+linear_td,eligible candidate,37,all,SANDY_LOAM,12,92.248841,102.524931
+linear_td,eligible candidate,37,all,SNOW,27,44.567708,63.930233
+linear_txd,eligible candidate,37,moving,ALL,74,10.609131,15.34328
+linear_txd,eligible candidate,37,moving,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,37,moving,FLOORING,39,6.198152,7.535456
+linear_txd,eligible candidate,37,moving,ICE,9,9.883133,11.384017
+linear_txd,eligible candidate,37,moving,SANDY_LOAM,4,3.440716,4.341166
+linear_txd,eligible candidate,37,moving,SNOW,12,11.105823,15.550044
+linear_txd,eligible candidate,37,all,ALL,134,25.225219,51.646182
+linear_txd,eligible candidate,37,all,ASPHALT,10,30.736685,33.260892
+linear_txd,eligible candidate,37,all,FLOORING,42,6.318332,7.65061
+linear_txd,eligible candidate,37,all,ICE,43,5.427028,6.652088
+linear_txd,eligible candidate,37,all,SANDY_LOAM,12,103.915469,126.013332
+linear_txd,eligible candidate,37,all,SNOW,27,49.151655,74.893921
+forest_td,eligible candidate,37,moving,ALL,74,8.39103,12.189238
+forest_td,eligible candidate,37,moving,ASPHALT,10,15.698552,20.433259
+forest_td,eligible candidate,37,moving,FLOORING,39,6.438521,9.016561
+forest_td,eligible candidate,37,moving,ICE,9,11.453283,13.530717
+forest_td,eligible candidate,37,moving,SANDY_LOAM,4,3.626302,4.596383
+forest_td,eligible candidate,37,moving,SNOW,12,7.938633,12.638202
+forest_td,eligible candidate,37,all,ALL,134,17.21634,32.599618
+forest_td,eligible candidate,37,all,ASPHALT,10,15.698552,20.433259
+forest_td,eligible candidate,37,all,FLOORING,42,7.028837,9.880298
+forest_td,eligible candidate,37,all,ICE,43,6.709027,8.055642
+forest_td,eligible candidate,37,all,SANDY_LOAM,12,53.532383,64.379304
+forest_td,eligible candidate,37,all,SNOW,27,34.219114,54.976265
+linear,"measured stand-ins, not available at planning time",37,moving,ALL,74,17.574784,21.361611
+linear,"measured stand-ins, not available at planning time",37,moving,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",37,moving,FLOORING,39,17.307326,19.884094
+linear,"measured stand-ins, not available at planning time",37,moving,ICE,9,10.834349,12.419675
+linear,"measured stand-ins, not available at planning time",37,moving,SANDY_LOAM,4,26.956697,27.137615
+linear,"measured stand-ins, not available at planning time",37,moving,SNOW,12,18.624536,24.953606
+linear,"measured stand-ins, not available at planning time",37,all,ALL,134,28.129093,45.764835
+linear,"measured stand-ins, not available at planning time",37,all,ASPHALT,10,19.671799,25.576604
+linear,"measured stand-ins, not available at planning time",37,all,FLOORING,42,21.944941,29.305178
+linear,"measured stand-ins, not available at planning time",37,all,ICE,43,7.928754,9.411685
+linear,"measured stand-ins, not available at planning time",37,all,SANDY_LOAM,12,89.402487,99.883984
+linear,"measured stand-ins, not available at planning time",37,all,SNOW,27,45.819508,65.12401
+forest,"measured stand-ins, not available at planning time",37,moving,ALL,74,7.544284,11.276541
+forest,"measured stand-ins, not available at planning time",37,moving,ASPHALT,10,14.595006,20.038864
+forest,"measured stand-ins, not available at planning time",37,moving,FLOORING,39,5.568408,7.287282
+forest,"measured stand-ins, not available at planning time",37,moving,ICE,9,9.144149,11.809931
+forest,"measured stand-ins, not available at planning time",37,moving,SANDY_LOAM,4,3.628613,4.599675
+forest,"measured stand-ins, not available at planning time",37,moving,SNOW,12,8.195603,12.856044
+forest,"measured stand-ins, not available at planning time",37,all,ALL,134,16.889349,34.816232
+forest,"measured stand-ins, not available at planning time",37,all,ASPHALT,10,14.595006,20.038864
+forest,"measured stand-ins, not available at planning time",37,all,FLOORING,42,6.023626,7.944522
+forest,"measured stand-ins, not available at planning time",37,all,ICE,43,3.139077,5.662295
+forest,"measured stand-ins, not available at planning time",37,all,SANDY_LOAM,12,45.325583,54.382
+forest,"measured stand-ins, not available at planning time",37,all,SNOW,27,43.901595,66.359542
