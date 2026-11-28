@@ -1,6 +1,6 @@
 # 6. Routing formulation
 
-> Draft. The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The results quoted in this section come from **validation missions with interim edge costs**; the final cost predictor is not frozen yet, and no test result is given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
+> Draft. The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The planner results quoted in this section come from **validation missions with interim edge costs**, produced before the cost predictor was frozen (Section 5). The planner has not yet been run with the frozen predicted costs, and no test result is given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
 
 ## 6.1 From predictions to a route
 
@@ -191,6 +191,8 @@ $$
 
 An allowance in proxy units is a benchmark effort budget, not a battery-energy budget. A route within budget under predicted costs may exceed it under reference costs, and we report both.
 
+Because $H$ has no budget term, a mission with no route within budget still has a lowest value of $H$: a selection that breaks the budget, which the decoder rejects. The correct result is then "no feasible route". This happens on some validation missions with the frozen predicted costs (Section 5.9).
+
 **Time.** The limit (6.11) uses a different quantity, so it can change which route is best. There are two options:
 
 - **Check after decoding (used by the planner).** No extra qubits, but the circuit is not steered toward routes that are fast enough.
@@ -310,7 +312,7 @@ The scenarios are not real geographic paths. Their size is limited so that the c
 Our rules: waypoints in any order, no node visited twice, budget checked in predicted-cost units as allowance minus reserve.
 
 1. How should negative predicted costs be handled? The current code refuses them.
-2. The final predictor will change the edge costs, and therefore $A$ and possibly which bit string has the lowest value of $H_{\text{frozen}}$.
+2. The frozen predictor changed the edge costs, and therefore $A$. The exhaustive check with those costs passes on the validation missions (Table 5.17); it has not been run on test missions.
 3. A loop of three or more nodes can still be the minimum on some mission. The decoder records such selections as invalid. The planner is frozen, so such a case would be reported as it is.
 4. What causes the bias between equal routes (Section 6.14)?
 
