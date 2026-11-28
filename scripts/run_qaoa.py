@@ -2,10 +2,13 @@
 
     python scripts/run_qaoa.py                              # settings in configs/qaoa.yaml
     python scripts/run_qaoa.py --scenario FILE --seed 23    # override either one
+    python scripts/run_qaoa.py --config configs/qaoa_pre_freeze.yaml   # old settings
 
 Both planners get the same INTERIM edge costs (development only).
 
-Writes results/dev/qaoa/<scenario>_seed<seed>/ (src/qff/runs.py)
+Writes results/dev/qaoa/<scenario>_seed<seed>/ (src/qff/runs.py); with the
+two-node-loop penalty on, the folder name ends in _no2cycle, so that runs made
+without it are never overwritten.
     summary.json   mission, encoding, resources, chosen route, exact optimum, violations
     samples.csv    every measured bit string with its decoded result
     history.csv    energy and angles at every optimizer evaluation
@@ -36,9 +39,11 @@ def main() -> None:
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--scenario", type=Path)
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--config", type=Path, default=ROOT / "configs/qaoa.yaml")
     args = parser.parse_args()
 
-    settings = yaml.safe_load((ROOT / "configs/qaoa.yaml").read_text())
+    config = args.config.resolve()
+    settings = yaml.safe_load(config.read_text())
     seeds = yaml.safe_load((ROOT / "configs/seeds.yaml").read_text())["seeds"]
     path = (args.scenario or ROOT / settings["scenario"]).resolve()
     seed = args.seed if args.seed is not None else settings["seed"]
@@ -62,7 +67,8 @@ def main() -> None:
     check, extra_timing = None, {}
     if n <= settings["exhaustive_check_max_qubits"]:
         started = time.perf_counter()
-        check = exhaustive_check(scenario, cost, run["encoding"]["penalty_weight_A"])
+        check = exhaustive_check(scenario, cost, run["encoding"]["penalty_weight_A"],
+                                 settings.get("forbid_two_cycles", False))
         extra_timing["exhaustive_check_s"] = time.perf_counter() - started
 
     summary = build_summary(scenario, cost, seed, planned, check)
@@ -71,7 +77,8 @@ def main() -> None:
     if changed:  # say so in the results when the run does not use the plain formula
         summary["changed_settings"] = changed
     timing = timing_record(planned, extra_timing)
-    out = ROOT / "results/dev/qaoa" / f"{scenario.name}_seed{seed}"
+    suffix = "_no2cycle" if settings.get("forbid_two_cycles", False) else ""
+    out = ROOT / "results/dev/qaoa" / f"{scenario.name}_seed{seed}{suffix}"
     save_run(out, planned, summary, timing)
 
     shots = summary["samples"]["shots"]
@@ -102,7 +109,7 @@ def main() -> None:
     rel = lambda p: str(p.relative_to(ROOT))
     write_run_record(
         ROOT, "scripts/run_qaoa.py",
-        configs=["configs/qaoa.yaml", "configs/seeds.yaml", rel(path)],
+        configs=[rel(config), "configs/seeds.yaml", rel(path)],
         outputs=[rel(out / f) for f in RUN_FILES],
         extra={"seed": seed, "cost_label": COST_LABEL, "timing": timing,
                "input_sha256": {rel(segments): sha256_file(segments)}})

@@ -6,13 +6,25 @@ Formulation (report Section 6, our own design, documented):
   - H(x) = sum of edge costs x x_e                              (cost)
          + A x sum over nodes (edges out - edges in - b_v)^2    (flow conservation)
          + A x sum over waypoints (edges in - 1)^2              (waypoints)
-    with b_v = +1 at the start, -1 at the end, 0 elsewhere;
+         + A x sum over opposite pairs x_uv x x_vu              (two-node loops,
+                                                  only with forbid_two_cycles)
+    with b_v = +1 at the start, -1 at the end, 0 elsewhere. An "opposite pair" is
+    two nodes u, v where both edges u>v and v>u are allowed; each pair counts once;
   - by default A is larger than the sum of all edge costs, so that breaking
     either rule always costs more than any saving it could buy. The setting
     penalty_scale can make A smaller; see penalty_weight below.
 
-The penalties do NOT forbid every invalid selection (for example a loop that is
-separate from the route), so every bit string is decoded and checked.
+Why the two-node-loop term (added after the stage 4 validation sweep): going
+u>v and straight back v>u enters and leaves both nodes equally often, so flow
+conservation costs nothing, and if one of the two is a waypoint the loop also
+satisfies the waypoint rule. On validation mission grid3x3_s11_m0 the lowest
+value of H was such a selection: a route plus a loop through the waypoint. No
+route that visits each node once uses both directions of a pair, so the term adds
+exactly 0 to every valid route.
+
+The penalties still do NOT forbid every invalid selection (for example a loop of
+three or more nodes that is separate from the route), so every bit string is
+decoded and checked.
 """
 
 from __future__ import annotations
@@ -51,11 +63,24 @@ def penalty_weight(edge_cost: dict[EdgeKey, float], margin: float, scale: float 
     return scale * sum(edge_cost.values()) + margin
 
 
-def build_qubo(scenario: Scenario, edge_cost: dict[EdgeKey, float], weight: float) -> QuadraticProgram:
+def opposite_pairs(edges: list[EdgeKey]) -> list[tuple[EdgeKey, EdgeKey]]:
+    """Every (u>v, v>u) with BOTH edges in the list, each pair of nodes once."""
+    present = set(edges)
+    # "u < v" compares the node names; it keeps (A>B, B>A) and drops the mirror
+    # image (B>A, A>B), so no pair is counted twice.
+    return [((u, v), (v, u)) for u, v in edges if u < v and (v, u) in present]
+
+
+def build_qubo(scenario: Scenario, edge_cost: dict[EdgeKey, float], weight: float,
+               forbid_two_cycles: bool = False) -> QuadraticProgram:
     """Build H(x). Written as a program with equality rules, then turned into penalties.
 
     Qiskit's converter replaces each rule  "sum = b"  by  weight x (sum - b)^2,
     which is exactly the penalty in the formula above.
+
+    The two-node-loop term is already a product of two variables, so it goes
+    straight into the function to minimize. The default (False) is the formula
+    used before the freeze, so earlier runs can be reproduced exactly.
     """
     m = scenario.mission
     edges = variable_edges(scenario)
@@ -64,7 +89,10 @@ def build_qubo(scenario: Scenario, edge_cost: dict[EdgeKey, float], weight: floa
     program = QuadraticProgram(scenario.name)
     for e in edges:
         program.binary_var(name[e])
-    program.minimize(linear={name[e]: edge_cost[e] for e in edges})
+    # x_uv x x_vu is 1 only when BOTH directions are selected: then H grows by weight.
+    loops = ({(name[a], name[b]): weight for a, b in opposite_pairs(edges)}
+             if forbid_two_cycles else {})
+    program.minimize(linear={name[e]: edge_cost[e] for e in edges}, quadratic=loops)
 
     for v in scenario.nodes:
         # +1 for every edge leaving v, -1 for every edge entering it

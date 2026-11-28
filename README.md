@@ -54,10 +54,11 @@ This runs, in order, stopping at the first failure:
 | 0b. Unit tests | `python -m unittest discover tests` | nothing |
 | 3. Scenarios | `python scripts/make_grid_scenarios.py`, `python scripts/validate_scenario.py`, `python scripts/draw_scenario.py` | `configs/scenarios/grid/`, `results/dev/grid_scenarios.csv`, `report/figures/scenario_*.svg` and `.png`, `results/scenarios/*.graphml` |
 | 4. Interim edge costs | `python scripts/interim_costs.py` | `results/dev/interim_cost_per_m.csv`, `results/dev/interim_edge_costs.csv` |
-| 5. One QAOA run (development) | `python scripts/run_qaoa.py` | `results/dev/qaoa/<scenario>_seed<seed>/` (summary, every measured bit string, optimizer history, circuit) |
+| 5. One QAOA run (development, pre-freeze settings) | `python scripts/run_qaoa.py --config configs/qaoa_pre_freeze.yaml` | `results/dev/qaoa/<scenario>_seed<seed>/` (summary, every measured bit string, optimizer history, circuit) |
 | 6. Metrics and random control | `python scripts/compare_qaoa_random.py` | `results/dev/qaoa/<run>/metrics.json`, `results/dev/qaoa_vs_random.csv` (scores every saved run against uniform random bit strings; runs no QAOA) |
 | Optional: timing probe | `python scripts/qaoa_timing_probe.py` | `results/dev/qaoa_timing_probe.csv` |
 | Optional: validation sweep (long) | `python scripts/sweep_qaoa.py` | `results/dev/sweep/`, `results/dev/sweep_runs.csv`, `results/dev/sweep_summary.csv` (18 QAOA settings on the validation missions of `configs/mission_split.yaml` only; resumable; not part of run_all) |
+| Optional: exhaustive check | `python scripts/check_exhaustive.py` | `results/dev/frozen_validation/exhaustive_check.json` (all bit strings on the validation missions, with the two-node-loop penalty; runs no QAOA) |
 | 7+. Final predictor, evaluation | TBD | TBD |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.

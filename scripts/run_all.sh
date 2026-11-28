@@ -39,7 +39,7 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   python scripts/interim_costs.py
   echo
   echo "== 5. one development QAOA run (INTERIM costs) against the exact optimum"
-  python scripts/run_qaoa.py
+  python scripts/run_qaoa.py --config configs/qaoa_pre_freeze.yaml
   echo
   echo "== 6. saved QAOA runs against a uniform random control (no new QAOA runs)"
   python scripts/compare_qaoa_random.py

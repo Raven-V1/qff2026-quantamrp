@@ -32,13 +32,13 @@ def decode_bits(scenario: Scenario, bits: list[int], edge_cost: dict):
     return decode(scenario, {e for e, bit in zip(edges, bits) if bit}, edge_cost)
 
 
-def exhaustive_check(scenario: Scenario, edge_cost: dict, weight: float) -> dict:
-    """Try ALL 2^n bit strings (only possible because n is small).
+def try_all_bit_strings(scenario: Scenario, edge_cost: dict, weight: float,
+                        forbid_two_cycles: bool = False) -> tuple[int, float, list]:
+    """Evaluate H on ALL 2^n bit strings (only possible because n is small).
 
-    This is a check on the formulation, not part of the planner: it tells us how
-    many selections are valid and whether the lowest value of H is a valid route.
+    Returns (number of valid strings, lowest value of H, every string that has it).
     """
-    program = build_qubo(scenario, edge_cost, weight)
+    program = build_qubo(scenario, edge_cost, weight, forbid_two_cycles)
     n = len(variable_edges(scenario))
     valid, best_h, minima = 0, float("inf"), []
     for bits in product((0, 1), repeat=n):
@@ -48,6 +48,16 @@ def exhaustive_check(scenario: Scenario, edge_cost: dict, weight: float) -> dict
         elif h <= best_h + 1e-6:
             minima.append(list(bits))
         valid += decode_bits(scenario, list(bits), edge_cost).valid
+    return valid, best_h, minima
+
+
+def exhaustive_check(scenario: Scenario, edge_cost: dict, weight: float,
+                     forbid_two_cycles: bool = False) -> dict:
+    """A check on the formulation, not part of the planner: how many selections are
+    valid, and is the lowest value of H a valid route?
+    """
+    valid, best_h, minima = try_all_bit_strings(scenario, edge_cost, weight, forbid_two_cycles)
+    n = len(variable_edges(scenario))
     return {
         "bit_strings": 2 ** n,
         "valid_bit_strings": valid,
@@ -69,7 +79,8 @@ def run_qaoa(scenario: Scenario, edge_cost: dict, settings: dict, seed: int) -> 
     aggregation = settings.get("aggregation", 1.0)
     if not 0 < aggregation <= 1:
         raise ValueError(f"aggregation must be above 0 and at most 1, got {aggregation}")
-    program = build_qubo(scenario, edge_cost, weight)
+    forbid_two_cycles = settings.get("forbid_two_cycles", False)
+    program = build_qubo(scenario, edge_cost, weight, forbid_two_cycles)
     operator, offset = program.to_ising()
     # Divide by the largest coefficient so the circuit angles have a sensible size.
     # Multiplying a function by a positive number does not move its minimum.
@@ -171,5 +182,8 @@ def run_qaoa(scenario: Scenario, edge_cost: dict, settings: dict, seed: int) -> 
             "pauli_terms": len(operator),
             "initial_point": initial_point.tolist(),
             "optimal_point": np.asarray(result.optimal_point).tolist(),
+            # Written only when the term is on, so that files from runs without
+            # it stay byte for byte the same when reproduced.
+            **({"forbid_two_cycles": True} if forbid_two_cycles else {}),
         },
     }

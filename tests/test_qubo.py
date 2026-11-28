@@ -10,8 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from qff.qubo import (bits_from_label, build_qubo, decode, penalty_weight,  # noqa: E402
-                      variable_edges)
+from qff.qaoa import exhaustive_check  # noqa: E402
+from qff.qubo import (bits_from_label, build_qubo, decode, opposite_pairs,  # noqa: E402
+                      penalty_weight, variable_edges)
 from qff.scenarios import parse_scenario  # noqa: E402
 
 
@@ -33,8 +34,11 @@ COST = {("S", "A"): 2.0, ("A", "T"): 2.0, ("S", "B"): 3.0, ("B", "T"): 3.0,
         ("B", "C"): 1.0, ("C", "B"): 1.0}
 
 
-def hand_made_h(s, x: dict, weight: float) -> float:
-    """H(x) written out directly from report equation 6.5."""
+def hand_made_h(s, x: dict, weight: float, loop_pairs=()) -> float:
+    """H(x) written out directly from report equation 6.5.
+
+    `loop_pairs` lists by hand the two-node loops that get the extra penalty.
+    """
     m = s.mission
     total = sum(COST[e] * x[e] for e in x)
     for v in s.nodes:
@@ -44,6 +48,8 @@ def hand_made_h(s, x: dict, weight: float) -> float:
         total += weight * (out - into - b) ** 2
     for w in m.waypoints:
         total += weight * (sum(x[e] for e in x if e[1] == w) - 1) ** 2
+    for there, back in loop_pairs:
+        total += weight * x[there] * x[back]
     return total
 
 
@@ -103,6 +109,71 @@ class QuboTests(unittest.TestCase):
         self.assertAlmostEqual(h, 6.0)  # no penalty at all, only the cost
         self.assertEqual(decode(s, selection, COST).violations,
                          ("detached_cycle", "missed_waypoint"))
+
+
+class TwoCyclePenaltyTests(unittest.TestCase):
+    # In EDGES only B and C are joined in both directions.
+    PAIRS = ((("B", "C"), ("C", "B")),)
+    LOOP = {("S", "A"), ("A", "T"), ("B", "C"), ("C", "B")}  # route S A T plus B<->C
+
+    def test_each_opposite_pair_is_listed_once(self):
+        self.assertEqual(opposite_pairs(variable_edges(scenario(EDGES))), list(self.PAIRS))
+        two = [("S", "A"), ("A", "S"), ("A", "T"), ("T", "A")]
+        self.assertEqual(opposite_pairs(two),
+                         [(("A", "S"), ("S", "A")), (("A", "T"), ("T", "A"))])
+        self.assertEqual(opposite_pairs([("S", "A"), ("A", "T")]), [])
+
+    def test_energy_equals_the_formula_for_every_bit_string(self):
+        s = scenario(EDGES, waypoints=["C"])
+        edges = variable_edges(s)
+        program = build_qubo(s, COST, 13.0, forbid_two_cycles=True)
+        operator, offset = program.to_ising()
+        diagonal = operator.to_matrix().diagonal().real + offset
+        for index in range(2 ** len(edges)):
+            label = format(index, f"0{len(edges)}b")
+            bits = bits_from_label(label)
+            expected = hand_made_h(s, dict(zip(edges, bits)), 13.0, self.PAIRS)
+            self.assertAlmostEqual(program.objective.evaluate(bits), expected)
+            self.assertAlmostEqual(diagonal[index], expected)  # what the circuit sees
+
+    def test_two_node_loop_is_penalized(self):
+        s = scenario(EDGES, waypoints=["C"])
+        edges = variable_edges(s)
+        bits = [int(e in self.LOOP) for e in edges]
+        without = build_qubo(s, COST, 13.0).objective.evaluate(bits)
+        with_term = build_qubo(s, COST, 13.0, forbid_two_cycles=True).objective.evaluate(bits)
+        self.assertAlmostEqual(without, 6.0)           # only the cost, no penalty
+        self.assertAlmostEqual(with_term, 6.0 + 13.0)  # one loop, one penalty
+
+    def test_valid_routes_keep_their_energy(self):
+        s = scenario(EDGES)
+        edges = variable_edges(s)
+        program = build_qubo(s, COST, 13.0, forbid_two_cycles=True)
+        for route, cost in (({("S", "A"), ("A", "T")}, 4.0), ({("S", "B"), ("B", "T")}, 6.0)):
+            self.assertAlmostEqual(program.objective.evaluate([int(e in route) for e in edges]),
+                                   cost)
+
+    def test_the_loop_stops_being_the_minimum(self):
+        # Waypoint C. Without the term the minimum is route S A T plus the loop
+        # B<->C (H = 4 + 2 = 6), which never visits C on the way. With the term
+        # that selection costs A more, and the minimum is the valid route S B C T.
+        s = scenario(EDGES + [("C", "T")], waypoints=["C"])
+        cost = {**COST, ("C", "T"): 4.0}
+        weight = penalty_weight(cost, 1.0)
+        old = exhaustive_check(s, cost, weight)
+        new = exhaustive_check(s, cost, weight, forbid_two_cycles=True)
+        self.assertFalse(old["qubo_minimum_is_valid"])
+        self.assertTrue(new["qubo_minimum_is_valid"])
+        self.assertAlmostEqual(old["qubo_minimum"], 6.0)
+        self.assertAlmostEqual(new["qubo_minimum"], 8.0)  # S B C T = 3 + 1 + 4
+
+    def test_a_longer_detached_loop_is_still_not_penalized(self):
+        # Limit of the fix: a loop of THREE nodes uses no opposite pair.
+        s = scenario([("S", "T"), ("A", "B"), ("B", "C"), ("C", "A")], waypoints=["A"])
+        cost = {("S", "T"): 1.0, ("A", "B"): 1.0, ("B", "C"): 1.0, ("C", "A"): 1.0}
+        program = build_qubo(s, cost, 5.0, forbid_two_cycles=True)
+        self.assertAlmostEqual(program.objective.evaluate([1, 1, 1, 1]), 4.0)
+        self.assertIn("detached_cycle", decode(s, set(cost), cost).violations)
 
 
 class DecoderTests(unittest.TestCase):
