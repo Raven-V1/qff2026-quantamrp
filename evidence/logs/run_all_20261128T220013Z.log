@@ -1,0 +1,992 @@
+== 0. environment and data checks
+[PASS] seeds [11, 23, 37]
+[PASS] qiskit 2.6.2
+[PASS] qiskit-aer 0.18.4
+[PASS] qiskit-optimization 0.7.0
+[PASS] qiskit-algorithms 0.4.0
+[PASS] python 3.12.16 (tested on 3.12)
+[PASS] BorealTC commit 0146dcd9fa08
+[PASS] 72 BorealTC pro_ files match their SHA-256
+[PASS] clean checkout at d39e24a8e634
+
+9 checks: 0 FAIL, 0 WARN
+
+== 0b. unit tests
+..............................................................................................................................
+----------------------------------------------------------------------
+Ran 126 tests in 34.254s
+
+OK
+
+== 1. segments and frozen split
+72 recordings, 725 segments of 10.0 s
+
+Segments per terrain and split:
+split       test  train  val  All
+terrain                          
+ASPHALT       33     33   10   76
+FLOORING      51    120   42  213
+ICE           33    147   43  223
+SANDY_LOAM    13     36   12   61
+SNOW          44     81   27  152
+All          174    417  134  725 
+
+Recordings per terrain and split:
+split       test  train  val  All
+folder                           
+ASPHALT        2      2    3    7
+FLOORING       3      5    2   10
+ICE            4      3    6   13
+MIXED          1      0    0    1
+SANDY_LOAM     4      8    2   14
+SNOW           5     15    7   27
+All           19     33   20   72 
+
+Training segments only: share moving, median charge per metre (A*s/m):
+            segments  moving_share  median_charge_per_m
+terrain                                                
+ASPHALT           33          1.00                 7.93
+FLOORING         120          0.98                25.65
+ICE              147          0.99                16.66
+SANDY_LOAM        36          0.61                30.07
+SNOW              81          0.52                35.27 
+
+Input availability:
+  terrain          before the trip, from the map / graph edge label
+  distance_m       before the trip, from the planned edge length
+  mean_speed_mps   before the trip only as a planned speed (measured value used as stand-in)
+  mean_turn_mps    before the trip only as planned turning (measured value used as stand-in)
+  reverse_frac     before the trip only as a planned manoeuvre (measured value used as stand-in)
+  charge_As        TARGET: measured during the traversal, never an input
+  mean_current_A   measured during the traversal, never an input
+Run record: evidence/runs/20261128T220058Z_build_segments.json
+
+== 2. baseline predictors (validation only)
+Train 417 segments, validation 134 segments. Target: charge_As (A*s per 10 s)
+Validation target: mean 97.7, std 60.1
+
+All validation segments, mean and std over seeds [11, 23, 37] (std 0 = not random):
+           MAE       RMSE     
+          mean  std  mean  std
+model                         
+mean      41.3  0.0  61.1  0.0
+distance  49.0  0.0  57.3  0.0
+linear    28.6  0.0  37.1  0.0
+forest    31.4  0.5  48.6  0.7 
+
+MAE by terrain (mean over seeds):
+model        mean  distance  linear  forest   n
+terrain                                        
+ASPHALT      23.7      16.8    27.6    14.1  10
+FLOORING     34.3      36.7    19.9     5.7  42
+ICE          17.6      53.0    25.6    68.8  43
+SANDY_LOAM  101.5      86.6    47.5     6.4  12
+SNOW         69.6      56.9    38.8    29.1  27
+
+Saved results/dev/baselines_val.csv
+Run record: evidence/runs/20261128T220106Z_run_baselines.json
+
+== 3. scenarios: generate grids, validate, draw, export
+      scenario  variables start end waypoints  valid_routes_interim interim_optimal_route  interim_optimal_cost_As  shortest_differs_from_cheapest
+grid3x3_s11_m0         13     I   B         D                     2           I H E D A B                  617.825                           False
+grid3x3_s11_m1         13     I   A         H                     2             I H E D A                  890.325                            True
+grid3x3_s11_m2         13     I   D         H                     2               I H G D                  784.733                            True
+grid3x3_s11_m3         13     I   A         D                     2             I H E D A                  677.855                           False
+grid3x3_s23_m0         13     D   I         A                     2           D A B E F I                 1103.733                            True
+grid3x3_s23_m1         13     H   A         D                     2               H E D A                  459.254                           False
+grid3x3_s23_m2         13     C   D         H                     2           C B E H G D                  882.335                           False
+grid3x3_s23_m3         13     D   C         B                     2               D E B C                  680.653                            True
+grid3x3_s37_m0         13     I   A         F                     2             I F E D A                  758.886                            True
+grid3x3_s37_m1         13     H   A         I                     2           H I F E B A                 1289.897                           False
+grid3x3_s37_m2         13     D   I         F                     2           D A B E F I                  882.335                            True
+grid3x3_s37_m3         13     G   C         D                     2             G D A B C                  756.201                           False
+seed 11: rejected attempts: {'no route through the waypoints': 136, 'too few valid routes within the limits': 24}
+seed 23: rejected attempts: {'no route through the waypoints': 42, 'too few valid routes within the limits': 10}
+seed 37: rejected attempts: {'no route through the waypoints': 334, 'too few valid routes within the limits': 75}
+12 scenarios written to configs/scenarios/grid
+Run record: evidence/runs/20261128T220109Z_make_grid_scenarios.json
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s11_m0.yaml
+  grid3x3_s11_m0: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 11, attempt 5 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: I -> B, waypoints ['D'], budget 900 - reserve 90 = 810 A·s, time limit 260 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         SANDY_LOAM       10.00  no       0: x_A_B
+  B->A         SANDY_LOAM       10.00  no       1: x_B_A
+  D->A         ASPHALT          10.00  no       2: x_D_A
+  C->B         FLOORING         10.00  yes      -
+  E->B         ASPHALT          10.00  no       3: x_E_B
+  C->F         SNOW             10.00  no       4: x_C_F
+  D->E         ASPHALT          10.00  no       5: x_D_E
+  E->D         ASPHALT          10.00  no       6: x_E_D
+  D->G         FLOORING         10.00  yes      -
+  G->D         FLOORING         10.00  no       7: x_G_D
+  E->F         FLOORING         10.00  no       8: x_E_F
+  H->E         ASPHALT          10.00  no       9: x_H_E
+  F->I         SNOW             10.00  no       10: x_F_I
+  H->G         SANDY_LOAM       10.00  no       11: x_H_G
+  I->H         ASPHALT          10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: I
+  [PASS] end exists: B
+  [PASS] start differs from end: I and B
+  [PASS] waypoints listed correctly: D
+  [PASS] mission numbers: budget 900, reserve 90, time limit 260 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 3 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: I -> H -> E -> D -> A -> B (50.0 m, 200 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s11_m1.yaml
+  grid3x3_s11_m1: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 11, attempt 60 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: I -> A, waypoints ['H'], budget 1290 - reserve 129 = 1161 A·s, time limit 208 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  B->A         ICE              10.00  no       0: x_B_A
+  D->A         ICE              10.00  no       1: x_D_A
+  B->C         ASPHALT          10.00  yes      -
+  E->B         SANDY_LOAM       10.00  no       2: x_E_B
+  C->F         FLOORING         10.00  no       3: x_C_F
+  F->C         FLOORING         10.00  no       4: x_F_C
+  D->E         ICE              10.00  no       5: x_D_E
+  E->D         ICE              10.00  no       6: x_E_D
+  D->G         ASPHALT          10.00  yes      -
+  E->F         FLOORING         10.00  no       7: x_E_F
+  F->E         FLOORING         10.00  no       8: x_F_E
+  H->E         SANDY_LOAM       10.00  no       9: x_H_E
+  I->F         SANDY_LOAM       10.00  no       10: x_I_F
+  H->G         ICE              10.00  no       11: x_H_G
+  I->H         FLOORING         10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: I
+  [PASS] end exists: A
+  [PASS] start differs from end: I and A
+  [PASS] waypoints listed correctly: H
+  [PASS] mission numbers: budget 1290, reserve 129, time limit 208 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: I -> H -> E -> B -> A (40.0 m, 160 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s11_m2.yaml
+  grid3x3_s11_m2: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 11, attempt 134 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: I -> D, waypoints ['H'], budget 1140 - reserve 114 = 1026 A·s, time limit 156 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         SNOW             10.00  no       0: x_A_B
+  D->A         SANDY_LOAM       10.00  no       1: x_D_A
+  C->B         FLOORING         10.00  no       2: x_C_B
+  E->B         SANDY_LOAM       10.00  no       3: x_E_B
+  F->C         ASPHALT          10.00  no       4: x_F_C
+  E->D         SANDY_LOAM       10.00  no       5: x_E_D
+  D->G         SNOW             10.00  no       6: x_D_G
+  G->D         SNOW             10.00  no       7: x_G_D
+  E->F         ASPHALT          10.00  yes      -
+  F->E         ASPHALT          10.00  no       8: x_F_E
+  E->H         FLOORING         10.00  yes      -
+  H->E         FLOORING         10.00  no       9: x_H_E
+  F->I         FLOORING         10.00  no       10: x_F_I
+  H->G         ASPHALT          10.00  no       11: x_H_G
+  I->H         SNOW             10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: I
+  [PASS] end exists: D
+  [PASS] start differs from end: I and D
+  [PASS] waypoints listed correctly: H
+  [PASS] mission numbers: budget 1140, reserve 114, time limit 156 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: I -> H -> E -> D (30.0 m, 120 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s11_m3.yaml
+  grid3x3_s11_m3: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 11, attempt 164 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: I -> A, waypoints ['D'], budget 980 - reserve 98 = 882 A·s, time limit 208 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         SANDY_LOAM       10.00  no       0: x_A_B
+  B->A         SANDY_LOAM       10.00  yes      -
+  D->A         ASPHALT          10.00  no       1: x_D_A
+  B->C         FLOORING         10.00  no       2: x_B_C
+  B->E         SNOW             10.00  no       3: x_B_E
+  F->C         SANDY_LOAM       10.00  no       4: x_F_C
+  D->E         SNOW             10.00  no       5: x_D_E
+  E->D         SNOW             10.00  no       6: x_E_D
+  G->D         ASPHALT          10.00  no       7: x_G_D
+  F->E         ICE              10.00  yes      -
+  H->E         ASPHALT          10.00  no       8: x_H_E
+  I->F         SANDY_LOAM       10.00  no       9: x_I_F
+  G->H         SNOW             10.00  no       10: x_G_H
+  H->G         SNOW             10.00  no       11: x_H_G
+  I->H         ICE              10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: I
+  [PASS] end exists: A
+  [PASS] start differs from end: I and A
+  [PASS] waypoints listed correctly: D
+  [PASS] mission numbers: budget 980, reserve 98, time limit 208 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: I -> H -> E -> D -> A (40.0 m, 160 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s23_m0.yaml
+  grid3x3_s23_m0: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 23, attempt 1 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: D -> I, waypoints ['A'], budget 1600 - reserve 160 = 1440 A·s, time limit 260 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         SANDY_LOAM       10.00  no       0: x_A_B
+  B->A         SANDY_LOAM       10.00  yes      -
+  D->A         SANDY_LOAM       10.00  no       1: x_D_A
+  B->C         ASPHALT          10.00  no       2: x_B_C
+  C->B         ASPHALT          10.00  yes      -
+  B->E         ASPHALT          10.00  no       3: x_B_E
+  C->F         SANDY_LOAM       10.00  no       4: x_C_F
+  F->C         SANDY_LOAM       10.00  no       5: x_F_C
+  D->E         SNOW             10.00  no       6: x_D_E
+  D->G         FLOORING         10.00  no       7: x_D_G
+  E->F         FLOORING         10.00  no       8: x_E_F
+  H->E         SANDY_LOAM       10.00  no       9: x_H_E
+  F->I         ICE              10.00  no       10: x_F_I
+  G->H         ICE              10.00  no       11: x_G_H
+  H->I         FLOORING         10.00  no       12: x_H_I 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: D
+  [PASS] end exists: I
+  [PASS] start differs from end: D and I
+  [PASS] waypoints listed correctly: A
+  [PASS] mission numbers: budget 1600, reserve 160, time limit 260 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: D -> A -> B -> C -> F -> I (50.0 m, 200 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s23_m1.yaml
+  grid3x3_s23_m1: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 23, attempt 47 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: H -> A, waypoints ['D'], budget 670 - reserve 67 = 603 A·s, time limit 156 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         ICE              10.00  no       0: x_A_B
+  D->A         SANDY_LOAM       10.00  no       1: x_D_A
+  C->B         ASPHALT          10.00  no       2: x_C_B
+  B->E         SANDY_LOAM       10.00  no       3: x_B_E
+  E->B         SANDY_LOAM       10.00  no       4: x_E_B
+  C->F         SANDY_LOAM       10.00  no       5: x_C_F
+  F->C         SANDY_LOAM       10.00  no       6: x_F_C
+  E->D         ASPHALT          10.00  no       7: x_E_D
+  D->G         ASPHALT          10.00  no       8: x_D_G
+  G->D         ASPHALT          10.00  no       9: x_G_D
+  E->F         ASPHALT          10.00  yes      -
+  H->E         ASPHALT          10.00  no       10: x_H_E
+  F->I         FLOORING         10.00  no       11: x_F_I
+  H->G         ICE              10.00  no       12: x_H_G
+  H->I         FLOORING         10.00  yes      - 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: H
+  [PASS] end exists: A
+  [PASS] start differs from end: H and A
+  [PASS] waypoints listed correctly: D
+  [PASS] mission numbers: budget 670, reserve 67, time limit 156 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: H -> E -> D -> A (30.0 m, 120 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s23_m2.yaml
+  grid3x3_s23_m2: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 23, attempt 53 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: C -> D, waypoints ['H'], budget 1280 - reserve 128 = 1152 A·s, time limit 260 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  B->A         ICE              10.00  no       0: x_B_A
+  A->D         FLOORING         10.00  yes      -
+  B->C         ASPHALT          10.00  yes      -
+  C->B         ASPHALT          10.00  no       1: x_C_B
+  B->E         FLOORING         10.00  no       2: x_B_E
+  C->F         SANDY_LOAM       10.00  no       3: x_C_F
+  D->E         SNOW             10.00  no       4: x_D_E
+  D->G         ASPHALT          10.00  no       5: x_D_G
+  G->D         ASPHALT          10.00  no       6: x_G_D
+  F->E         ASPHALT          10.00  no       7: x_F_E
+  E->H         SANDY_LOAM       10.00  no       8: x_E_H
+  F->I         FLOORING         10.00  no       9: x_F_I
+  G->H         ICE              10.00  no       10: x_G_H
+  H->G         ICE              10.00  no       11: x_H_G
+  H->I         SANDY_LOAM       10.00  no       12: x_H_I 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: C
+  [PASS] end exists: D
+  [PASS] start differs from end: C and D
+  [PASS] waypoints listed correctly: H
+  [PASS] mission numbers: budget 1280, reserve 128, time limit 260 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: C -> B -> E -> H -> G -> D (50.0 m, 200 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s23_m3.yaml
+  grid3x3_s23_m3: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 23, attempt 56 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: D -> C, waypoints ['B'], budget 990 - reserve 99 = 891 A·s, time limit 156 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         ICE              10.00  no       0: x_A_B
+  A->D         SNOW             10.00  no       1: x_A_D
+  D->A         SNOW             10.00  no       2: x_D_A
+  B->C         SANDY_LOAM       10.00  no       3: x_B_C
+  B->E         SANDY_LOAM       10.00  yes      -
+  E->B         SANDY_LOAM       10.00  no       4: x_E_B
+  F->C         SNOW             10.00  no       5: x_F_C
+  D->E         ASPHALT          10.00  no       6: x_D_E
+  E->D         ASPHALT          10.00  no       7: x_E_D
+  D->G         SANDY_LOAM       10.00  no       8: x_D_G
+  F->E         ASPHALT          10.00  yes      -
+  H->E         FLOORING         10.00  no       9: x_H_E
+  I->F         ICE              10.00  no       10: x_I_F
+  G->H         SANDY_LOAM       10.00  no       11: x_G_H
+  I->H         ASPHALT          10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: D
+  [PASS] end exists: C
+  [PASS] start differs from end: D and C
+  [PASS] waypoints listed correctly: B
+  [PASS] mission numbers: budget 990, reserve 99, time limit 156 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: D -> A -> B -> C (30.0 m, 120 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s37_m0.yaml
+  grid3x3_s37_m0: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 37, attempt 131 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: I -> A, waypoints ['F'], budget 1100 - reserve 110 = 990 A·s, time limit 208 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         FLOORING         10.00  no       0: x_A_B
+  B->A         FLOORING         10.00  no       1: x_B_A
+  A->D         FLOORING         10.00  no       2: x_A_D
+  D->A         FLOORING         10.00  no       3: x_D_A
+  B->C         ASPHALT          10.00  no       4: x_B_C
+  C->B         ASPHALT          10.00  no       5: x_C_B
+  B->E         SNOW             10.00  yes      -
+  F->C         SNOW             10.00  no       6: x_F_C
+  E->D         FLOORING         10.00  no       7: x_E_D
+  D->G         ICE              10.00  no       8: x_D_G
+  F->E         ASPHALT          10.00  no       9: x_F_E
+  E->H         SANDY_LOAM       10.00  no       10: x_E_H
+  I->F         ICE              10.00  no       11: x_I_F
+  G->H         SANDY_LOAM       10.00  no       12: x_G_H
+  I->H         FLOORING         10.00  yes      - 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: I
+  [PASS] end exists: A
+  [PASS] start differs from end: I and A
+  [PASS] waypoints listed correctly: F
+  [PASS] mission numbers: budget 1100, reserve 110, time limit 208 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: I -> F -> C -> B -> A (40.0 m, 160 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s37_m1.yaml
+  grid3x3_s37_m1: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 37, attempt 202 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: H -> A, waypoints ['I'], budget 1870 - reserve 187 = 1683 A·s, time limit 260 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  B->A         SANDY_LOAM       10.00  no       0: x_B_A
+  D->A         SANDY_LOAM       10.00  no       1: x_D_A
+  B->C         SANDY_LOAM       10.00  no       2: x_B_C
+  B->E         ASPHALT          10.00  no       3: x_B_E
+  E->B         ASPHALT          10.00  no       4: x_E_B
+  C->F         SNOW             10.00  no       5: x_C_F
+  F->C         SNOW             10.00  no       6: x_F_C
+  E->D         SANDY_LOAM       10.00  no       7: x_E_D
+  D->G         ASPHALT          10.00  yes      -
+  F->E         SANDY_LOAM       10.00  no       8: x_F_E
+  H->E         SANDY_LOAM       10.00  no       9: x_H_E
+  F->I         SNOW             10.00  no       10: x_F_I
+  I->F         SNOW             10.00  no       11: x_I_F
+  H->G         FLOORING         10.00  yes      -
+  H->I         FLOORING         10.00  no       12: x_H_I 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: H
+  [PASS] end exists: A
+  [PASS] start differs from end: H and A
+  [PASS] waypoints listed correctly: I
+  [PASS] mission numbers: budget 1870, reserve 187, time limit 260 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: H -> I -> F -> E -> B -> A (50.0 m, 200 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s37_m2.yaml
+  grid3x3_s37_m2: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 37, attempt 306 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: D -> I, waypoints ['F'], budget 1280 - reserve 128 = 1152 A·s, time limit 260 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         ASPHALT          10.00  no       0: x_A_B
+  B->A         ASPHALT          10.00  no       1: x_B_A
+  D->A         ICE              10.00  no       2: x_D_A
+  B->C         SNOW             10.00  no       3: x_B_C
+  B->E         FLOORING         10.00  no       4: x_B_E
+  C->F         FLOORING         10.00  no       5: x_C_F
+  E->D         ASPHALT          10.00  yes      -
+  D->G         SANDY_LOAM       10.00  no       6: x_D_G
+  G->D         SANDY_LOAM       10.00  no       7: x_G_D
+  E->F         SANDY_LOAM       10.00  no       8: x_E_F
+  H->E         ICE              10.00  yes      -
+  F->I         ASPHALT          10.00  no       9: x_F_I
+  H->G         FLOORING         10.00  no       10: x_H_G
+  H->I         ASPHALT          10.00  no       11: x_H_I
+  I->H         ASPHALT          10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: D
+  [PASS] end exists: I
+  [PASS] start differs from end: D and I
+  [PASS] waypoints listed correctly: F
+  [PASS] mission numbers: budget 1280, reserve 128, time limit 260 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: D -> A -> B -> C -> F -> I (50.0 m, 200 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/grid/grid3x3_s37_m3.yaml
+  grid3x3_s37_m3: Constructed scenario, not a real geographic path
+  Constructed grid scenario, seed 37, attempt 413 (scripts/make_grid_scenarios.py, configs/grids.yaml).
+  mission: G -> C, waypoints ['D'], budget 1100 - reserve 110 = 990 A·s, time limit 208 s at 0.25 m/s
+  9 nodes, 15 directed edges, 2 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  A->B         FLOORING         10.00  no       0: x_A_B
+  D->A         ICE              10.00  no       1: x_D_A
+  B->C         ICE              10.00  no       2: x_B_C
+  E->B         FLOORING         10.00  no       3: x_E_B
+  F->C         ICE              10.00  yes      -
+  D->E         SNOW             10.00  no       4: x_D_E
+  E->D         SNOW             10.00  no       5: x_E_D
+  G->D         ICE              10.00  no       6: x_G_D
+  E->F         SANDY_LOAM       10.00  no       7: x_E_F
+  E->H         ICE              10.00  no       8: x_E_H
+  H->E         ICE              10.00  yes      -
+  F->I         ASPHALT          10.00  no       9: x_F_I
+  I->F         ASPHALT          10.00  no       10: x_I_F
+  G->H         ASPHALT          10.00  no       11: x_G_H
+  I->H         FLOORING         10.00  no       12: x_I_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: G
+  [PASS] end exists: C
+  [PASS] start differs from end: G and C
+  [PASS] waypoints listed correctly: D
+  [PASS] mission numbers: budget 1100, reserve 110, time limit 208 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 2 route(s)
+  [PASS] decision variables: 13 (one per allowed directed edge; limit 16)
+  shortest route within time: G -> D -> A -> B -> C (40.0 m, 160 s)
+  ACCEPTED
+
+=== /home/carlos/dev/qff2026-quantamrp/configs/scenarios/showcase.yaml
+  showcase: Constructed scenario, not a real geographic path
+  Winter research station. The robot leaves the lab, services the weather mast and ends at the hangar. The snow shortcut is short; the plowed road is longer. The direct service road is drifted shut.
+  mission: L -> H, waypoints ['M'], budget 1600 - reserve 150 = 1450 A·s, time limit 430 s at 0.25 m/s
+  8 nodes, 13 directed edges, 1 blocked
+
+  edge         terrain     length (m)  blocked  variable
+  L->D         FLOORING          8.00  no       0: x_L_D
+  L->G         FLOORING         16.00  no       1: x_L_G
+  G->R         ASPHALT           8.00  no       2: x_G_R
+  D->R         ASPHALT          16.00  no       3: x_D_R
+  R->S         ASPHALT          22.00  no       4: x_R_S
+  S->R         ASPHALT          22.00  no       5: x_S_R
+  S->M         ASPHALT          16.00  no       6: x_S_M
+  R->M         ASPHALT          27.20  yes      -
+  D->M         SNOW             22.00  no       7: x_D_M
+  S->P         SNOW             18.87  no       8: x_S_P
+  M->P         ICE              10.00  no       9: x_M_P
+  P->H         ICE              10.00  no       10: x_P_H
+  M->H         SANDY_LOAM       14.14  no       11: x_M_H 
+
+  [PASS] terrains: only the 5 measured classes
+  [PASS] start exists: L
+  [PASS] end exists: H
+  [PASS] start differs from end: L and H
+  [PASS] waypoints listed correctly: M
+  [PASS] mission numbers: budget 1600, reserve 150, time limit 430 s, speed 0.25 m/s
+  [PASS] waypoints reachable from start: all reachable
+  [PASS] end reachable from start: reachable
+  [PASS] a route exists (all waypoints, no repeats, within time): 6 route(s)
+  [PASS] decision variables: 12 (one per allowed directed edge; limit 16)
+  shortest route within time: L -> D -> M -> H (44.1 m, 177 s)
+  ACCEPTED
+
+13 of 13 scenario file(s) accepted.
+grid3x3_s11_m0: report/figures/scenario_grid3x3_s11_m0.svg, report/figures/scenario_grid3x3_s11_m0.png, results/scenarios/grid3x3_s11_m0.graphml
+grid3x3_s11_m1: report/figures/scenario_grid3x3_s11_m1.svg, report/figures/scenario_grid3x3_s11_m1.png, results/scenarios/grid3x3_s11_m1.graphml
+grid3x3_s11_m2: report/figures/scenario_grid3x3_s11_m2.svg, report/figures/scenario_grid3x3_s11_m2.png, results/scenarios/grid3x3_s11_m2.graphml
+grid3x3_s11_m3: report/figures/scenario_grid3x3_s11_m3.svg, report/figures/scenario_grid3x3_s11_m3.png, results/scenarios/grid3x3_s11_m3.graphml
+grid3x3_s23_m0: report/figures/scenario_grid3x3_s23_m0.svg, report/figures/scenario_grid3x3_s23_m0.png, results/scenarios/grid3x3_s23_m0.graphml
+grid3x3_s23_m1: report/figures/scenario_grid3x3_s23_m1.svg, report/figures/scenario_grid3x3_s23_m1.png, results/scenarios/grid3x3_s23_m1.graphml
+grid3x3_s23_m2: report/figures/scenario_grid3x3_s23_m2.svg, report/figures/scenario_grid3x3_s23_m2.png, results/scenarios/grid3x3_s23_m2.graphml
+grid3x3_s23_m3: report/figures/scenario_grid3x3_s23_m3.svg, report/figures/scenario_grid3x3_s23_m3.png, results/scenarios/grid3x3_s23_m3.graphml
+grid3x3_s37_m0: report/figures/scenario_grid3x3_s37_m0.svg, report/figures/scenario_grid3x3_s37_m0.png, results/scenarios/grid3x3_s37_m0.graphml
+grid3x3_s37_m1: report/figures/scenario_grid3x3_s37_m1.svg, report/figures/scenario_grid3x3_s37_m1.png, results/scenarios/grid3x3_s37_m1.graphml
+grid3x3_s37_m2: report/figures/scenario_grid3x3_s37_m2.svg, report/figures/scenario_grid3x3_s37_m2.png, results/scenarios/grid3x3_s37_m2.graphml
+grid3x3_s37_m3: report/figures/scenario_grid3x3_s37_m3.svg, report/figures/scenario_grid3x3_s37_m3.png, results/scenarios/grid3x3_s37_m3.graphml
+showcase: report/figures/scenario_showcase.svg, report/figures/scenario_showcase.png, results/scenarios/showcase.graphml
+Run record: evidence/runs/20261128T220130Z_draw_scenario.json
+
+== 4. INTERIM edge costs (training segments only)
+INTERIM cost per metre (A·s/m, presumed units), moving TRAINING segments only:
+            charge_per_m_As  train_segments  train_recordings
+terrain                                                      
+ASPHALT                7.93              33                 2
+FLOORING              25.65             117                 5
+ICE                   16.66             146                 2
+SANDY_LOAM            30.07              22                 5
+SNOW                  35.27              42                10 
+
+INTERIM routes within budget and time:
+      scenario  valid cheapest (interim)  cost A·s    shortest  shortest cost A·s
+grid3x3_s11_m0      2        I H E D A B     617.8 I H E D A B              617.8
+grid3x3_s11_m1      2          I H E D A     890.3   I H E B A             1024.4
+grid3x3_s11_m2      2            I H G D     784.7     I H E D              909.9
+grid3x3_s11_m3      2          I H E D A     677.9   I H E D A              677.9
+grid3x3_s23_m0      2        D A B E F I    1103.7 D A B C F I             1147.9
+grid3x3_s23_m1      2            H E D A     459.3     H E D A              459.3
+grid3x3_s23_m2      2        C B E H G D     882.3 C B E H G D              882.3
+grid3x3_s23_m3      2            D E B C     680.7     D A B C              820.0
+grid3x3_s37_m0      2          I F E D A     758.9   I F C B A              855.1
+grid3x3_s37_m1      2        H I F E B A    1289.9 H I F E B A             1289.9
+grid3x3_s37_m2      2        D A B E F I     882.3 D A B C F I              934.4
+grid3x3_s37_m3      2          G D A B C     756.2   G D A B C              756.2
+      showcase      6      L D R S M P H     966.5     L D M H             1406.4
+Run record: evidence/runs/20261128T220132Z_interim_costs.json
+
+== 5. one development QAOA run (INTERIM costs) against the exact optimum
+grid3x3_s11_m1, seed 11, INTERIM costs. Constructed scenario, not a real geographic path.
+qubits 13, reps 2, depth 94, two-qubit gates 128, evaluations 43, shots 4096
+A = 3018.5 (sum of edge costs 3017.5)
+exact : I H E D A   cost 890.3 A·s   (1.0 ms)
+QAOA  : I H E D A   cost 890.3 A·s   gap 0.00 %   VALID
+valid shots 22/4096, shots on a minimum-cost route 9 (uniform random would expect 0.50)
+violations (shots, a shot can have several): {'other_unused_edges': 3831, 'missed_waypoint': 2316, 'detached_cycle': 1973, 'branching': 1935, 'broken_route': 1887, 'cycle_on_route': 862}
+all 8192 strings: 2 valid; QUBO minimum is valid
+end-to-end planning 18.6 s (QAOA 15.1 s)
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220211Z_run_qaoa.json
+
+== 6. saved QAOA runs against a uniform random control (no new QAOA runs)
+CONTROL BASELINE: uniform random bit strings, not data
+
+grid3x3_s11_m1_seed11: constructed scenario, INTERIM costs. 13 qubits, 2 valid routes, optimum I H E D A (890.3 A·s)
+            method seed  shots valid frac P(optimum)    A gap %    B gap % opt rank    cost pref
+              qaoa   11   4096    0.00537    0.00220       0.00      15.06        2       1.0127
+random_final_shots   11   4096    0.00000    0.00000          -          -        -            -
+random_final_shots   23   4096    0.00024    0.00024       0.00       0.00        1       0.9300
+random_final_shots   37   4096    0.00000    0.00000          -          -        -            -
+random_final_shots mean   4096    0.00008    0.00008 0.00 (n=1) 0.00 (n=1)  1 (n=1) 0.9300 (n=1)
+random_final_shots  std   4096    0.00014    0.00014    - (n=1)    - (n=1)  - (n=1)      - (n=1)
+random_total_shots   11 180224    0.00023    0.00012       0.00       0.00        1       0.9949
+random_total_shots   23 180224    0.00029    0.00017       0.00       0.00        1       0.9907
+random_total_shots   37 180224    0.00023    0.00012       0.00       0.00        1       0.9967
+random_total_shots mean 180224    0.00025    0.00014       0.00       0.00        1       0.9941
+random_total_shots  std 180224    0.00004    0.00003       0.00       0.00        0       0.0030
+QAOA shots per valid route (cheapest first): 890.3: 9 | 1024.4: 13
+Exact chance that uniform random sampling sees the optimum at least once: random_final_shots 39.3 %, random_total_shots 100.0 %
+
+showcase_seed11: constructed scenario, INTERIM costs. 12 qubits, 6 valid routes, optimum L D R S M P H (966.5 A·s)
+            method seed  shots valid frac P(optimum) A gap % B gap % opt rank cost pref
+              qaoa   11   4096    0.04102    0.00537    0.00   35.99        6    1.0114
+random_final_shots   11   4096    0.00098    0.00000    9.53   45.52        -    1.1027
+random_final_shots   23   4096    0.00049    0.00024    0.00    0.00        1    0.9215
+random_final_shots   37   4096    0.00146    0.00000    9.53    9.53        -    1.0131
+random_final_shots mean   4096    0.00098    0.00008    6.35   18.35  1 (n=1)    1.0124
+random_final_shots  std   4096    0.00049    0.00014    5.50   24.01  - (n=1)    0.0906
+random_total_shots   11 184320    0.00150    0.00021    0.00   45.52        6    1.0157
+random_total_shots   23 184320    0.00141    0.00025    0.00   35.99        2    0.9966
+random_total_shots   37 184320    0.00150    0.00022    0.00   45.52        5    1.0134
+random_total_shots mean 184320    0.00147    0.00023    0.00   42.35     4.33    1.0086
+random_total_shots  std 184320    0.00005    0.00002    0.00    5.50     2.08    0.0104
+QAOA shots per valid route (cheapest first): 966.5: 22 | 1058.6: 26 | 1108.3: 30 | 1200.4: 29 | 1314.3: 31 | 1406.4: 30
+Exact chance that uniform random sampling sees the optimum at least once: random_final_shots 63.2 %, random_total_shots 100.0 %
+
+A gap: cheapest valid sample. B gap: most frequent valid sample. cost pref below 1 favours cheaper routes.
+Wrote results/dev/qaoa_vs_random.csv
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220221Z_compare_qaoa_random.json
+
+== 7. final predictor selection (validation only)
+Target charge_As (A·s per 10 s, presumed units; a cost proxy, not energy). Fit: training. Score: VALIDATION (74 moving, 134 all). Seeds [11, 23, 37].
+Planned speed 0.25 m/s x window 10.0 s = 2.5 m per window.
+
+Distance (m) of MOVING TRAINING segments against the planning distance:
+   terrain  moving_train_segments  p5_m  p50_m  p95_m  planning_distance_m  share_of_training_below_planning_distance  extrapolation
+   ASPHALT                     33 1.435  6.921  7.874                  2.5                                      0.212          False
+  FLOORING                    117 0.763  2.226  2.345                  2.5                                      1.000           True
+       ICE                    146 1.351  3.549  6.017                  2.5                                      0.288          False
+SANDY_LOAM                     22 2.324  2.362  5.512                  2.5                                      0.591          False
+      SNOW                     42 1.183  2.387  6.294                  2.5                                      0.524          False
+Extrapolation (planning distance outside the 5th to 95th percentile): FLOORING
+
+Summary (rates in A·s per metre, mean over seeds):
+       model   moving MAE  moving RMSE  all MAE  all RMSE eligible within 5 %  ASPH  FLOOR   ICE  SANDY  SNOW
+        mean 24.78 ± 0.00        30.07    40.05     66.29      yes            27.69  27.69 27.69  27.69 27.69
+    distance 27.51 ± 0.00        32.35    41.07     59.50      yes            29.58  29.58 29.58  29.58 29.58
+terrain_mean 17.18 ± 0.00        23.28    34.64     57.29      yes            28.60  27.89 22.74  31.34 41.72
+terrain_rate 37.17 ± 0.00        50.39    77.69    105.05      yes             7.93  25.65 16.66  30.07 35.27
+   linear_td 18.83 ± 0.00        22.52    31.83     47.11      yes            41.07  25.88 27.01  34.68 43.80
+  linear_txd 10.61 ± 0.00        15.34    25.23     51.65      yes            50.24  14.55 24.17  31.56 42.19
+   forest_td  8.38 ± 0.05        12.10    16.91     32.43      yes        yes 31.42  24.31 26.49  30.77 44.56
+      linear 17.57 ± 0.00        21.36    28.13     45.76       no                -      -     -      -     -
+      forest  7.53 ± 0.02        11.25    16.90     34.81       no                -      -     -      -     -
+
+'measured stand-ins, not available at planning time': linear, forest (reference only, never chosen)
+
+Terrain cost order, cheapest first. Interim: ASPH < ICE < FLOOR < SANDY < SNOW
+Interim rates: ASPH 7.93, FLOOR 25.65, ICE 16.66, SANDY 30.07, SNOW 35.27
+  mean          ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  distance      ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  terrain_mean  ICE < FLOOR < ASPH < SANDY < SNOW        differs
+  terrain_rate  ASPH < ICE < FLOOR < SANDY < SNOW        same as interim
+  linear_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+  linear_txd    FLOOR < ICE < SANDY < SNOW < ASPH        differs
+  forest_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+
+RULE: best eligible primary MAE 8.3761 (forest_td); limit 8.7949; within the limit, simplest first: forest_td.
+RULE PICKS: forest_td   (nothing is frozen yet)
+
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220238Z_select_predictor.json
+POST HOC diagnostics (added after seeing validation scores; used for no choice)
+
+Moving TRAINING segments per terrain:
+   terrain  moving_train_segments  moving_train_recordings  near_from_m  near_to_m  near_segments  near_recordings  max_distance_m  correlation_distance_charge
+   ASPHALT                     33                        2          2.0        3.0              2                1           7.874                       -0.922
+  FLOORING                    117                        5          2.0        3.0             83                5           2.362                       -0.919
+       ICE                    146                        2          2.0        3.0             39                1           7.874                       -0.483
+SANDY_LOAM                     22                        5          2.0        3.0             13                3           5.512                       -0.104
+      SNOW                     42                       10          2.0        3.0             17                5           6.299                       -0.103
+
+forest_td rate (A·s/m, mean over seeds) by planning distance (m):
+distance_m    2.0    2.2    2.3    2.4    2.5    2.6    2.7    3.0
+terrain                                                           
+ASPHALT     56.21  33.34  28.19  32.50  31.42  30.59  28.85  25.85
+FLOORING    39.44  28.50  19.25  24.87  24.31  23.68  22.01  19.51
+ICE         33.94  27.84  19.78  27.39  26.49  25.91  23.63  20.69
+SANDY_LOAM  52.95  37.28  35.74  32.06  30.77  29.59  28.49  25.64
+SNOW        59.49  41.47  37.11  47.09  44.56  42.84  41.38  37.41
+
+Signed error on moving VALIDATION segments (predicted - measured, A·s):
+       model    terrain  n  mean_signed_error  predicted_total_over_measured_total  share_predicted_too_low
+terrain_rate        ALL 74             -4.309                                0.941                    0.554
+terrain_rate    ASPHALT 10            -66.345                                0.272                    1.000
+terrain_rate   FLOORING 39             -7.260                                0.880                    0.487
+terrain_rate        ICE  9             -1.068                                0.978                    0.556
+terrain_rate SANDY_LOAM  4            109.498                                2.379                    0.000
+terrain_rate       SNOW 12             16.612                                1.146                    0.583
+terrain_mean        ALL 74              1.415                                1.019                    0.432
+terrain_mean    ASPHALT 10            -19.611                                0.785                    0.800
+terrain_mean   FLOORING 39              8.983                                1.148                    0.308
+terrain_mean        ICE  9              7.577                                1.154                    0.000
+terrain_mean SANDY_LOAM  4             -1.047                                0.987                    0.500
+terrain_mean       SNOW 12             -9.461                                0.917                    0.833
+  linear_txd        ALL 74              3.788                                1.052                    0.351
+  linear_txd    ASPHALT 10             23.976                                1.263                    0.100
+  linear_txd   FLOORING 39              2.418                                1.040                    0.282
+  linear_txd        ICE  9              9.883                                1.201                    0.000
+  linear_txd SANDY_LOAM  4             -2.913                                0.963                    0.750
+  linear_txd       SNOW 12            -10.918                                0.904                    0.917
+   forest_td        ALL 74              1.153                                1.016                    0.351
+   forest_td    ASPHALT 10             -6.352                                0.930                    0.500
+   forest_td   FLOORING 39              3.415                                1.056                    0.308
+   forest_td        ICE  9             11.269                                1.229                    0.000
+   forest_td SANDY_LOAM  4             -3.268                                0.959                    0.750
+   forest_td       SNOW 12             -6.059                                0.947                    0.500
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220312Z_predictor_diagnostics.json
+
+== 8. predicted edge costs (validation missions)
+VALIDATION missions, PREDICTED costs (forest_td, frozen), constructed scenario, not a real geographic path.
+Rates A·s/m  predicted: ASPHALT 31.42, FLOORING 24.31, ICE 26.49, SANDY_LOAM 30.77, SNOW 44.56
+             interim:   ASPHALT 7.93, FLOORING 25.65, ICE 16.66, SANDY_LOAM 30.07, SNOW 35.27
+
+grid3x3_s11_m0: usable budget 810 A·s, 3 route(s) through the waypoints within the time limit
+  I H G D A B    predicted  1487.0 (over budget by 677.0)   interim  1016.5 (over budget by 206.5)
+  I H G D E B    predicted  1493.5 (over budget by 683.5)   interim   795.1 (valid)
+  I H E D A B    predicted  1564.6 (over budget by 754.6)   interim   617.8 (valid)
+  valid routes: predicted 0, interim 2
+  cheapest valid, predicted: no feasible route
+  cheapest valid, interim:   I H E D A B
+  differ: yes
+
+grid3x3_s11_m1: usable budget 1161 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D A      predicted  1080.5 (valid)   interim   890.3 (valid)
+  I H E B A      predicted  1123.4 (valid)   interim  1024.4 (valid)
+  valid routes: predicted 2, interim 2
+  cheapest valid, predicted: I H E D A
+  cheapest valid, interim:   I H E D A
+  differ: no
+
+grid3x3_s11_m2: usable budget 1026 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D        predicted   996.4 (valid)   interim   909.9 (valid)
+  I H G D        predicted  1205.4 (over budget by 179.4)   interim   784.7 (valid)
+  valid routes: predicted 1, interim 2
+  cheapest valid, predicted: I H E D
+  cheapest valid, interim:   I H G D
+  differ: yes
+
+grid3x3_s11_m3: usable budget 882 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D A      predicted  1338.9 (over budget by 456.9)   interim   677.9 (valid)
+  I H G D A      predicted  1338.9 (over budget by 456.9)   interim   677.9 (valid)
+  valid routes: predicted 0, interim 2
+  cheapest valid, predicted: no feasible route
+  cheapest valid, interim:   I H E D A
+  differ: yes
+
+SENSITIVITY (same fixed budgets; exact solver; used for no choice):
+      scenario              rates  usable_budget_As  valid_routes cheapest_valid_route  cost_As
+grid3x3_s11_m0 forest_td (frozen)             810.0             0    no feasible route        -
+grid3x3_s11_m0         linear_txd             810.0             0    no feasible route        -
+grid3x3_s11_m0       terrain_mean             810.0             0    no feasible route        -
+grid3x3_s11_m0            interim             810.0             2          I H E D A B    617.8
+grid3x3_s11_m1 forest_td (frozen)            1161.0             2            I H E D A   1080.5
+grid3x3_s11_m1         linear_txd            1161.0             2            I H E D A    944.5
+grid3x3_s11_m1       terrain_mean            1161.0             2            I H E D A   1047.1
+grid3x3_s11_m1            interim            1161.0             2            I H E D A    890.3
+grid3x3_s11_m2 forest_td (frozen)            1026.0             1              I H E D    996.4
+grid3x3_s11_m2         linear_txd            1026.0             1              I H E D    883.0
+grid3x3_s11_m2       terrain_mean            1026.0             1              I H E D   1009.6
+grid3x3_s11_m2            interim            1026.0             2              I H G D    784.7
+grid3x3_s11_m3 forest_td (frozen)             882.0             0    no feasible route        -
+grid3x3_s11_m3         linear_txd             882.0             0    no feasible route        -
+grid3x3_s11_m3       terrain_mean             882.0             0    no feasible route        -
+grid3x3_s11_m3            interim             882.0             2            I H E D A    677.9
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220317Z_predicted_costs.json
+
+== 9. exhaustive check with predicted costs
+Exhaustive check, VALIDATION missions, PREDICTED costs, constructed scenario, not a real geographic path.
+penalty_scale 1.0, forbid_two_cycles True
+
+grid3x3_s11_m0: A = 4186.8, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1487.0: edges A>B D>A G>D H>G I>H   INVALID (over_budget)
+    walk I H G D A B: edge costs 1487.0 A·s, usable budget 810 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s11_m1: A = 3463.8, 2 of 8192 strings valid
+  valid routes: I H E D A = 1080.5 | I H E B A = 1123.4
+  QUBO minimum H = 1080.5: I H E D A   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s11_m2: A = 4378.4, 1 of 8192 strings valid
+  valid routes: I H E D = 996.4
+  QUBO minimum H = 996.4: I H E D   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s11_m3: A = 4602.7, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1338.9: edges D>A G>D H>G I>H   INVALID (over_budget)
+    walk I H G D A: edge costs 1338.9 A·s, usable budget 882 A·s
+  QUBO minimum H = 1338.9: edges D>A E>D H>E I>H   INVALID (over_budget)
+    walk I H E D A: edge costs 1338.9 A·s, usable budget 882 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+QUBO minimum valid on 2 of 4 validation missions; 2 have no feasible route. 4 of 4 pass: PASS
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220415Z_check_exhaustive.json
+
+== 10. evaluator pipeline check, VALIDATION only (no QAOA, dev stand-in reference)
+missions read: VALIDATION (grid3x3_s11_m0, grid3x3_s11_m1, grid3x3_s11_m2, grid3x3_s11_m3)
+Constructed scenario, not a real geographic path. QAOA: off. No reference cost is read.
+commit d39e24a, dirty True
+grid3x3_s11_m0 simple_reference: no feasible route
+grid3x3_s11_m0 classical_control: no feasible route
+grid3x3_s11_m1 simple_reference: no feasible route
+grid3x3_s11_m1 classical_control: I H E D A
+grid3x3_s11_m2 simple_reference: I H E D
+grid3x3_s11_m2 classical_control: I H E D
+grid3x3_s11_m3 simple_reference: no feasible route
+grid3x3_s11_m3 classical_control: no feasible route
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220421Z_plan_missions.json
+segment split read for reference costs: VAL (134 segments), label reference_dev_validation
+missions read: grid3x3_s11_m0, grid3x3_s11_m1, grid3x3_s11_m2, grid3x3_s11_m3
+DEVELOPMENT STAND-IN: reference rates from validation data. Not a result.
+Constructed scenario, not a real geographic path. commit d39e24a, dirty True
+
+
+Reference rates (A·s per metre), all variants
+        reference    terrain  segments  recordings  rate_As_per_m  weak
+          primary    ASPHALT         3           1         44.478  True
+          primary   FLOORING        27           2         21.170 False
+          primary        ICE         3           1         20.881  True
+          primary SANDY_LOAM         0           0              - False
+          primary       SNOW         7           2         47.404 False
+      median_band    ASPHALT         3           1         45.405  True
+      median_band   FLOORING        27           2         20.014 False
+      median_band        ICE         3           1         20.981  True
+      median_band SANDY_LOAM         0           0              - False
+      median_band       SNOW         7           2         45.902 False
+median_all_moving    ASPHALT        10           3         27.829 False
+median_all_moving   FLOORING        39           2         24.286 False
+median_all_moving        ICE         9           2         20.411 False
+median_all_moving SANDY_LOAM         4           1         12.684  True
+median_all_moving       SNOW        12           3         43.298 False
+
+Missions, primary reference
+       mission mission_status optimum_route  optimum_cost_As  usable_budget_As weak_terrains
+grid3x3_s11_m0   not_scorable             -                -             810.0       ASPHALT
+grid3x3_s11_m1   not_scorable             -                -            1161.0           ICE
+grid3x3_s11_m2   not_scorable             -                -            1026.0       ASPHALT
+grid3x3_s11_m3   not_scorable             -                -             882.0   ASPHALT ICE
+
+Routes on REFERENCE_FEASIBLE missions, primary reference
+  (none)
+
+Routes on REFERENCE_INFEASIBLE missions, primary reference
+  (none)
+
+Routes on NOT_SCORABLE missions, primary reference
+       mission     configuration          seed            status node_sequence  planner_allows_route  predicted_cost_As  reference_cost_As  distance_m  duration_s violations valid_reference
+grid3x3_s11_m0  simple_reference deterministic no feasible route             -                 False                  -                  -           -           -                      False
+grid3x3_s11_m0 classical_control deterministic no feasible route             -                 False                  -                  -           -           -                      False
+grid3x3_s11_m1  simple_reference deterministic no feasible route             -                 False                  -                  -           -           -                      False
+grid3x3_s11_m1 classical_control deterministic             route     I H E D A                  True           1080.506                  -        40.0       160.0                       None
+grid3x3_s11_m2  simple_reference deterministic             route       I H E D                  True            887.284                  -        30.0       120.0                       None
+grid3x3_s11_m2 classical_control deterministic             route       I H E D                  True            996.387                  -        30.0       120.0                       None
+grid3x3_s11_m3  simple_reference deterministic no feasible route             -                 False                  -                  -           -           -                      False
+grid3x3_s11_m3 classical_control deterministic no feasible route             -                 False                  -                  -           -           -                      False
+
+Planner scores on missions FEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+       mission     configuration          seed status optimum  gap_percent_positive_means_dearer_than_exact correct
+grid3x3_s11_m1 classical_control deterministic  route    True                                           0.0    None
+grid3x3_s11_m2 classical_control deterministic  route    True                                           0.0    None
+
+Planner scores on missions INFEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+       mission     configuration          seed            status optimum  gap_percent_positive_means_dearer_than_exact correct
+grid3x3_s11_m0 classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s11_m3 classical_control deterministic no feasible route    None                                             -    True
+
+Valid missions and violations, primary reference
+    configuration          seed  missions  returned  no_feasible_route  no_valid_sample  valid_under_planner_costs  valid_under_reference  not_scorable mission_set
+ simple_reference deterministic         4         1                  3                0                          1                      0             4  validation
+classical_control deterministic         4         2                  2                0                          2                      0             4  validation
+
+Mean and sample std over seeds (primary reference and planner scores; gap sign: positive = dearer than the exact route)
+  (none)
+
+Score R, formula (3)
+        reference                     rule     configuration          seed      R  M  feasible  infeasible  not_scorable
+          primary                  primary  simple_reference deterministic      -  0         0           0             4
+          primary       ours_infeasible_r0  simple_reference deterministic      -  0         0           0             4
+          primary ours_correct_no_route_r1  simple_reference deterministic      -  0         0           0             4
+          primary                  primary classical_control deterministic      -  0         0           0             4
+          primary       ours_infeasible_r0 classical_control deterministic      -  0         0           0             4
+          primary ours_correct_no_route_r1 classical_control deterministic      -  0         0           0             4
+      median_band                  primary  simple_reference deterministic      -  0         0           0             4
+      median_band       ours_infeasible_r0  simple_reference deterministic      -  0         0           0             4
+      median_band ours_correct_no_route_r1  simple_reference deterministic      -  0         0           0             4
+      median_band                  primary classical_control deterministic      -  0         0           0             4
+      median_band       ours_infeasible_r0 classical_control deterministic      -  0         0           0             4
+      median_band ours_correct_no_route_r1 classical_control deterministic      -  0         0           0             4
+median_all_moving                  primary  simple_reference deterministic 50.000  2         2           2             0
+median_all_moving       ours_infeasible_r0  simple_reference deterministic 25.000  4         2           2             0
+median_all_moving ours_correct_no_route_r1  simple_reference deterministic 75.000  4         2           2             0
+median_all_moving                  primary classical_control deterministic 95.034  2         2           2             0
+median_all_moving       ours_infeasible_r0 classical_control deterministic 47.517  4         2           2             0
+median_all_moving ours_correct_no_route_r1 classical_control deterministic 97.517  4         2           2             0
+
+Savings, formula (2). Sign: positive = the compared route is cheaper than the reference method's route; negative = it costs more
+        reference    kind            first            second          seed  missions  matched  mean_savings_percent_positive_means_compared_route_cheaper
+          primary savings simple_reference classical_control deterministic         4        0                                                           -
+      median_band savings simple_reference classical_control deterministic         4        0                                                           -
+median_all_moving savings simple_reference classical_control deterministic         4        1                                                         0.0
+
+Optimality gap, exact to QAOA (NOT savings). Sign: positive = QAOA dearer than the exact route
+  (none)
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220426Z_evaluate_routes.json
+segment splits read: TRAIN (fitting, 417 segments) and VAL (scoring, 74 segments, moving only)
+this output: validation (used for selection), not the test result
+no scorable mission: the per-route figure is not drawn
+
+MAE and RMSE in A·s (presumed), mean and sample std over seeds:
+    model subset    terrain  n  seeds  MAE_mean  MAE_std  RMSE_mean  RMSE_std
+     mean moving        ALL 74      3    24.777    0.000     30.074     0.000
+     mean moving    ASPHALT 10      3    25.474    0.000     38.655     0.000
+     mean moving   FLOORING 39      3    21.126    0.000     24.097     0.000
+     mean moving        ICE  9      3    19.962    0.000     20.311     0.000
+     mean moving SANDY_LOAM  4      3    10.184    0.000     10.683     0.000
+     mean moving       SNOW 12      3    44.538    0.000     45.799     0.000
+ distance moving        ALL 74      3    27.514    0.000     32.352     0.000
+ distance moving    ASPHALT 10      3    22.300    0.000     34.397     0.000
+ distance moving   FLOORING 39      3    23.405    0.000     25.978     0.000
+ distance moving        ICE  9      3    21.973    0.000     23.588     0.000
+ distance moving SANDY_LOAM  4      3    31.475    0.000     31.632     0.000
+ distance moving       SNOW 12      3    48.046    0.000     50.243     0.000
+forest_td moving        ALL 74      3     8.376    0.047     12.102     0.096
+forest_td moving    ASPHALT 10      3    15.474    0.206     20.252     0.173
+forest_td moving   FLOORING 39      3     6.491    0.084      9.028     0.093
+forest_td moving        ICE  9      3    11.269    0.207     13.341     0.165
+forest_td moving SANDY_LOAM  4      3     3.623    0.060      4.593     0.086
+forest_td moving       SNOW 12      3     8.002    0.062     12.486     0.136
+results/dev/evaluator/reference_dev_validation_prediction_errors.csv
+results/dev/evaluator/reference_dev_validation_prediction_errors_summary.csv
+results/dev/evaluator/reference_dev_validation_predictions.csv
+results/dev/evaluator/reference_dev_validation_pred_vs_ref_segments_validation_used_for_selection_not_test.svg
+results/dev/evaluator/reference_dev_validation_pred_vs_ref_segments_validation_used_for_selection_not_test.png
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T220439Z_plot_pred_vs_ref.json

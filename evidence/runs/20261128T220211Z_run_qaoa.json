@@ -1,0 +1,56 @@
+{
+  "script": "scripts/run_qaoa.py",
+  "finished_utc": "2026-11-28T22:02:11+00:00",
+  "repo": {
+    "commit": "d39e24a8e634c3b7f2b1cf3c85b10c9b35a0ddf7",
+    "dirty": true
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/qaoa_pre_freeze.yaml": "725dd72b1f76bc1d74204fffc75fe51b98d37c6d80fd223f51d686dcc07bebdf",
+    "configs/seeds.yaml": "9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d",
+    "configs/scenarios/grid/grid3x3_s11_m1.yaml": "cb60422f61631b8f6f0ae574e9b860d2897ba7cb4a099509cf7b129d7d4bb73a"
+  },
+  "outputs": {
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/summary.json": "fa4cf1f1fca7695ecc515b3f93571c9d476ec379b11d58b21ebbf0e5fbb42103",
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/samples.csv": "fd2ef081aa8a567a9dbc1c73fa8fea909ff2b085f997aebe85792a439fbdc377",
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/history.csv": "313050d718b0de6cd462e33971047a860377c4be6d337a52c97934972b80afad",
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/circuit.qasm": "3a12ef37aa9ea1361c2236ea2bcfba5f30cf565c29c015f72b9dd16bbf1060e5",
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/timing.json": "d8e6c4c90d733d32d2bd0daca6e34f0964f631747196a0fdae5d3853adbb17f0"
+  },
+  "extra": {
+    "seed": 11,
+    "cost_label": "interim",
+    "timing": {
+      "encoding_s": 0.03713954199338332,
+      "qaoa_s": 15.115303575003054,
+      "optimizer_s": 14.859889268875122,
+      "decoding_s": 3.451145088998601,
+      "exhaustive_check_s": 16.21132612299698,
+      "planning_end_to_end_s": 18.634940212010406,
+      "exact_classical_s": 0.00098454300314188,
+      "machine": {
+        "cpu": "Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz",
+        "logical_cores": 4,
+        "memory_total_GB": 7.7
+      }
+    },
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317"
+    }
+  }
+}
