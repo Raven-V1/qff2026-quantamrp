@@ -1,0 +1,44 @@
+{
+  "script": "scripts/predictor_diagnostics.py",
+  "finished_utc": "2026-11-28T21:50:04+00:00",
+  "repo": {
+    "commit": "fa7f5bedd73a16efb1da9492e02f801099009577",
+    "dirty": true
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/predictor_selection.yaml": "87e410668fefef23bc9a4d4f27c39e841ecfb4fbe1c5bea4ce18158591d250a1",
+    "configs/seeds.yaml": "9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d",
+    "configs/data.yaml": "00934fa5ff8f64e2eb62713bb7ae293c4a12e9aa9e4bfe328c365b62d9764d30"
+  },
+  "outputs": {
+    "results/dev/predictor_diagnostics.csv": "a3a19ee315c80a5c84b744ffc12dea129925332d330740de4b8888755ded1238",
+    "results/dev/predictor_distance_sensitivity.csv": "0d11ce343f227a4b74d6ae553ba588c0574d46eaa0c1e5df86784eb6b23d2431",
+    "results/dev/predictor_signed_error.csv": "02723f908b651b7efef1a98d7a10b697b1623dcaa7679c8e7c437a43a9588e4d"
+  },
+  "extra": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "post_hoc": true,
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317"
+    }
+  }
+}
