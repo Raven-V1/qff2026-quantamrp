@@ -1,4 +1,4 @@
-reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,percent,mission_set
+reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,savings_percent_positive_means_compared_route_cheaper,mission_set
 primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m0,not_scorable,,,False,,validation
 primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,not_scorable,,,False,,validation
 primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m2,not_scorable,,,False,,validation
