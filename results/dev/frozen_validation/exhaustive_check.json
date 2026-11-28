@@ -1,0 +1,173 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "cost_label": "interim",
+  "penalty_scale": 1.0,
+  "forbid_two_cycles": true,
+  "all_minima_valid": true,
+  "missions": [
+    {
+      "mission": "grid3x3_s11_m0",
+      "qubits": 13,
+      "penalty_weight_A": 2597.250615,
+      "opposite_pairs": [
+        "A<->B",
+        "D<->E"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 2,
+      "valid_routes": [
+        {
+          "route": "I H E D A B",
+          "cost_As": 617.824895
+        },
+        {
+          "route": "I H G D E B",
+          "cost_As": 795.0596449999999
+        }
+      ],
+      "qubo_minimum": 617.8248949999997,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "A>B",
+            "D>A",
+            "E>D",
+            "H>E",
+            "I>H"
+          ],
+          "sum_of_selected_costs_As": 617.824895,
+          "valid": true,
+          "violations": [],
+          "walk": "I H E D A B"
+        }
+      ]
+    },
+    {
+      "mission": "grid3x3_s11_m1",
+      "qubits": 13,
+      "penalty_weight_A": 3018.45341,
+      "opposite_pairs": [
+        "C<->F",
+        "D<->E",
+        "E<->F"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 2,
+      "valid_routes": [
+        {
+          "route": "I H E D A",
+          "cost_As": 890.3245850000001
+        },
+        {
+          "route": "I H E B A",
+          "cost_As": 1024.448135
+        }
+      ],
+      "qubo_minimum": 890.3245849999985,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "D>A",
+            "E>D",
+            "H>E",
+            "I>H"
+          ],
+          "sum_of_selected_costs_As": 890.3245850000001,
+          "valid": true,
+          "violations": [],
+          "walk": "I H E D A"
+        }
+      ]
+    },
+    {
+      "mission": "grid3x3_s11_m2",
+      "qubits": 13,
+      "penalty_weight_A": 3321.362295,
+      "opposite_pairs": [
+        "D<->G"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 2,
+      "valid_routes": [
+        {
+          "route": "I H G D",
+          "cost_As": 784.73268
+        },
+        {
+          "route": "I H E D",
+          "cost_As": 909.92761
+        }
+      ],
+      "qubo_minimum": 784.732680000001,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "G>D",
+            "H>G",
+            "I>H"
+          ],
+          "sum_of_selected_costs_As": 784.73268,
+          "valid": true,
+          "violations": [],
+          "walk": "I H G D"
+        }
+      ]
+    },
+    {
+      "mission": "grid3x3_s11_m3",
+      "qubits": 13,
+      "penalty_weight_A": 3327.606355,
+      "opposite_pairs": [
+        "D<->E",
+        "G<->H"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 2,
+      "valid_routes": [
+        {
+          "route": "I H E D A",
+          "cost_As": 677.85456
+        },
+        {
+          "route": "I H G D A",
+          "cost_As": 677.85456
+        }
+      ],
+      "qubo_minimum": 677.8545599999998,
+      "qubo_minimum_count": 2,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "D>A",
+            "G>D",
+            "H>G",
+            "I>H"
+          ],
+          "sum_of_selected_costs_As": 677.85456,
+          "valid": true,
+          "violations": [],
+          "walk": "I H G D A"
+        },
+        {
+          "selected_edges": [
+            "D>A",
+            "E>D",
+            "H>E",
+            "I>H"
+          ],
+          "sum_of_selected_costs_As": 677.85456,
+          "valid": true,
+          "violations": [],
+          "walk": "I H E D A"
+        }
+      ]
+    }
+  ]
+}
