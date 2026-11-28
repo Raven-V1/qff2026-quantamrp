@@ -154,7 +154,7 @@ class GuardTests(unittest.TestCase):
             routes = Path(folder) / "routes.csv"
             pd.DataFrame([{"mission": mission, "seed": "deterministic"}]).to_csv(routes, index=False)
             pd.DataFrame([{"mission": mission, "reference_label": "reference_test"}]).to_csv(
-                Path(folder) / "route_points.csv", index=False)
+                Path(folder) / "reference_dev_validation_route_points.csv", index=False)
             for command in (["plan_missions.py", "--missions", mission, "--out", folder],
                             ["evaluate_routes.py", "--routes", str(routes)],
                             ["plot_pred_vs_ref.py", "--out", folder]):
@@ -163,7 +163,8 @@ class GuardTests(unittest.TestCase):
                 self.assertNotEqual(done.returncode, 0, command[0])
                 self.assertIn("test missions need --stage9", done.stderr, command[0])
             self.assertEqual(sorted(p.name for p in Path(folder).iterdir()),
-                             ["route_points.csv", "routes.csv"])  # nothing was written
+                             ["reference_dev_validation_route_points.csv",
+                              "routes.csv"])  # nothing was written
 
     def test_stage9_needs_a_clean_tree_and_committed_routes(self):
         """In a throw-away git repository: the order "commit the routes, then

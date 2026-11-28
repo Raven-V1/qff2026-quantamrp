@@ -11,6 +11,7 @@ TEST segments, the routes file must be committed, and nothing is overwritten.
 No planner runs here. The route graphs are constructed scenarios.
 
 Writes CSV tables next to the routes file (or into --out) and a run record.
+Without --stage9 every file name starts with reference_dev_validation_.
 """
 
 import argparse
@@ -25,15 +26,15 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import load_predictor  # noqa: E402
 from qff.evaluator import (REFERENCE_LABELS, check_missions, evaluation_split,  # noqa: E402
-                           load_config, load_segments, mission_path, reference_rates,
-                           require_frozen)
+                           load_config, load_segments, mission_path, output_name,
+                           reference_rates, require_frozen)
 from qff.provenance import git_state, sha256_file, write_run_record  # noqa: E402
 from qff.report_tables import evaluate  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario  # noqa: E402
 
 CONFIGS = ["configs/evaluator.yaml", "configs/predictor.yaml", "configs/mission_split.yaml"]
 SEGMENTS = "results/dev/segments.csv"
-DEV_ROUTES = "results/dev/evaluator/routes.csv"
+DEV_ROUTES = "results/dev/evaluator/reference_dev_validation_routes.csv"
 TEST_ROUTES = "results/test/routes.csv"
 
 
@@ -78,7 +79,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     outputs = []
     for name, table in tables.items():
-        path = out / f"{name}.csv"
+        path = out / output_name(f"{name}.csv", args.stage9)
         table.round(6).to_csv(path, index=False)
         outputs.append(str(path.relative_to(ROOT)))
     show(tables, config)

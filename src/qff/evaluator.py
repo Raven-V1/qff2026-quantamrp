@@ -53,6 +53,16 @@ class Stage9Required(ValueError):
     """Someone asked for test data without the stage9 flag."""
 
 
+def output_name(name: str, stage9: bool) -> str:
+    """The file name of an output of the three evaluator scripts.
+
+    A development output starts with its label (reference_dev_validation_...), so
+    that no file made from validation data can pass for a test result. Stage 9
+    files keep the plain name.
+    """
+    return name if stage9 else f"{REFERENCE_LABELS[False]}_{name}"
+
+
 # ------------------------------------------------------------------ settings and guard
 def load_config(path: str | Path) -> dict:
     """configs/evaluator.yaml. Refuses a definition that was not approved."""

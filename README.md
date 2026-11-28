@@ -64,7 +64,7 @@ This runs, in order, stopping at the first failure:
 | 8. Predicted edge costs (validation missions) | `python scripts/predicted_costs.py` | `results/dev/predicted_edge_costs.csv`, `results/dev/predicted_routes_validation.csv`, `results/dev/cost_sensitivity_validation.csv` |
 | 9. Exhaustive check, predicted costs | `python scripts/check_exhaustive.py --costs predicted` | `results/dev/frozen_validation/exhaustive_check_predicted.json` (runs no QAOA) |
 | Optional: report numbers, section 5 | `python scripts/report_numbers_predictor.py` | tables inside `report/sections/05_predictive_model.md` |
-| 10. Evaluator pipeline check (validation only) | `python scripts/plan_missions.py`, `python scripts/evaluate_routes.py`, `python scripts/plot_pred_vs_ref.py` | `results/dev/evaluator/` (distance reference and exact classical control only, no QAOA; reference rates from validation segments, labelled `reference_dev_validation`; a check that the pipeline works, **not a result**) |
+| 10. Evaluator pipeline check (validation only) | `python scripts/plan_missions.py`, `python scripts/evaluate_routes.py`, `python scripts/plot_pred_vs_ref.py` | `results/dev/evaluator/reference_dev_validation_*` (distance reference and exact classical control only, no QAOA; reference rates from validation segments, labelled `reference_dev_validation`; a check that the pipeline works, **not a result**) |
 | Optional: counts behind the reference definition | `python scripts/count_reference_band.py` | `results/dev/reference_band_counts.csv` (segment counts only, reads no current or charge) |
 | Evaluation on test missions (stage 9) | run by hand, see below | `results/test/` (TBD) |
 

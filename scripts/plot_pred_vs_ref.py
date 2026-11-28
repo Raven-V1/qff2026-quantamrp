@@ -12,7 +12,8 @@ once per seed. The per-route figure reads route_points.csv, written by
 scripts/evaluate_routes.py, so run that first.
 
 Writes figures and CSV tables into --out and a run record in evidence/runs/.
-training_times.csv holds run times and differs between runs.
+training_times.csv holds run times and differs between runs. Without --stage9
+every file name starts with reference_dev_validation_.
 """
 
 import argparse
@@ -27,8 +28,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import load_predictor  # noqa: E402
 from qff.evaluator import (REFERENCE_LABELS, check_missions, evaluation_split,  # noqa: E402
-                           load_config, load_segments, prediction_errors, require_frozen,
-                           summarize_errors)
+                           load_config, load_segments, output_name, prediction_errors,
+                           require_frozen, summarize_errors)
 from qff.plots import draw_route_plot, draw_segment_plot  # noqa: E402
 from qff.provenance import git_state, machine_specs, sha256_file, write_run_record  # noqa: E402
 
@@ -58,7 +59,7 @@ def main() -> None:
     words = "TEST segments" if args.stage9 else DEV_WORDS
 
     # ---- guard and checks, before any segment value is used ----
-    points_path = out / "route_points.csv"
+    points_path = out / output_name("route_points.csv", args.stage9)
     if not points_path.exists():
         sys.exit(f"{points_path} is missing: run scripts/evaluate_routes.py first")
     points = pd.read_csv(points_path)
@@ -102,21 +103,22 @@ def main() -> None:
     written = []
     for name, table in (("prediction_errors", errors), ("prediction_errors_summary", summary),
                         ("predictions", predictions)):
-        path = out / f"{name}.csv"
+        path = out / output_name(f"{name}.csv", args.stage9)
         table.assign(**label).round(6).to_csv(path, index=False)
         written.append(path)
-    pd.DataFrame(times).assign(**machine_specs()).to_csv(out / "training_times.csv", index=False)
+    pd.DataFrame(times).assign(**machine_specs()).to_csv(
+        out / output_name("training_times.csv", args.stage9), index=False)
 
     written += draw_segment_plot(
         predictions, summary, frozen, subsets,
         f"Predicted ({frozen}) against measured charge per 10 s segment: {words}",
-        out / f"pred_vs_ref_segments_{tag}")
+        out / output_name(f"pred_vs_ref_segments_{tag}", args.stage9))
     if len(points):
         reference = ("reference rates from TEST segments" if args.stage9 else
                      "DEV stand-in reference rates from validation segments")
         written += draw_route_plot(
             points, f"Predicted against reference route cost: {words}\n{reference}",
-            out / f"pred_vs_ref_routes_{tag}")
+            out / output_name(f"pred_vs_ref_routes_{tag}", args.stage9))
     else:
         print("no scorable mission: the per-route figure is not drawn")
 

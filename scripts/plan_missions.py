@@ -14,6 +14,7 @@ constructed scenarios, not real geographic paths.
 
 Writes <out>/routes.csv, <out>/planning_times.csv (run times, not
 reproducible), <out>/runs/ (QAOA runs only) and a run record in evidence/runs/.
+Without --stage9 both file names start with reference_dev_validation_.
 """
 
 import argparse
@@ -27,7 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import load_predictor  # noqa: E402
-from qff.evaluator import check_missions, load_config, mission_path, require_frozen  # noqa: E402
+from qff.evaluator import (check_missions, load_config, mission_path, output_name,  # noqa: E402
+                           require_frozen)
 from qff.planning import ROUTE_COLUMNS, plan_all  # noqa: E402
 from qff.provenance import git_state, machine_specs, write_run_record  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
@@ -88,9 +90,11 @@ def main() -> None:
         scenarios, mission_set, config, predictor, settings, seeds, out,
         with_qaoa=args.stage9, state=state)
 
-    pd.DataFrame(routes, columns=ROUTE_COLUMNS).to_csv(out / "routes.csv", index=False)
-    pd.DataFrame(times).assign(**machine_specs()).to_csv(out / "planning_times.csv", index=False)
-    outputs = [str(p.relative_to(ROOT)) for p in [out / "routes.csv", *run_files]]
+    routes_path = out / output_name("routes.csv", args.stage9)
+    pd.DataFrame(routes, columns=ROUTE_COLUMNS).to_csv(routes_path, index=False)
+    pd.DataFrame(times).assign(**machine_specs()).to_csv(
+        out / output_name("planning_times.csv", args.stage9), index=False)
+    outputs = [str(p.relative_to(ROOT)) for p in [routes_path, *run_files]]
     write_run_record(ROOT, "scripts/plan_missions.py", configs=CONFIGS + scenario_files,
                      outputs=outputs, repo=state,
                      extra={"stage9": args.stage9, "mission_set": mission_set,
