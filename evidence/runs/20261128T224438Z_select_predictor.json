@@ -1,0 +1,54 @@
+{
+  "script": "scripts/select_predictor.py",
+  "finished_utc": "2026-11-28T22:44:38+00:00",
+  "repo": {
+    "commit": "f45791916137407717cc92b68c355fcdb2a79358",
+    "dirty": true
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/predictor_selection.yaml": "87e410668fefef23bc9a4d4f27c39e841ecfb4fbe1c5bea4ce18158591d250a1",
+    "configs/seeds.yaml": "9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d",
+    "configs/grids.yaml": "2b18f877559dccf1fad1b884ca7873965f2be780fdad14ba89d366ff51b457b1",
+    "configs/data.yaml": "00934fa5ff8f64e2eb62713bb7ae293c4a12e9aa9e4bfe328c365b62d9764d30"
+  },
+  "outputs": {
+    "results/dev/predictor_val.csv": "07735af6824d5fc8f94186ea143b0e97cfbd9c82e8adfef73742fa32d4920081",
+    "results/dev/predictor_edge_rates.csv": "15ca133ff71f692219843bc00ea477dd0ff44759f1b46f59077758ce91cbfa5a",
+    "results/dev/predictor_summary.csv": "992fd18149ea85c7f7b63c36c08c7b0affc7131b2e3176e82c4f3abbc4b10480",
+    "results/dev/predictor_distance_range.csv": "0d5c29ef38e26168178784ff566c3d1e37f8f8da16eea95a59c5319ed03e88a4"
+  },
+  "extra": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "outcome": {
+      "chosen": "forest_td",
+      "best_MAE": 8.376118328320747,
+      "limit_MAE": 8.794924244736784,
+      "best_model": "forest_td",
+      "within_tolerance": [
+        "forest_td"
+      ]
+    },
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317"
+    }
+  }
+}

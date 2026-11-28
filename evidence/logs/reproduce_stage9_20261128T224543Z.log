@@ -1,0 +1,27 @@
+run at HEAD f457919, freeze c0f3bd1, routes 92ed045
+clone made at commit 56147ad (the commit before the test routes)
+  $ python scripts/check_exhaustive.py --stage9
+  $ python scripts/plan_missions.py --stage9
+  $ python scripts/plan_missions.py --stage9 --missions grid3x3_s11_m1 --out results/test/worked_example
+  $ python scripts/evaluate_routes.py --stage9 --rates-only
+  $ python scripts/evaluate_routes.py --stage9
+  $ python scripts/evaluate_routes.py --stage9 --routes results/test/worked_example/routes.csv
+  $ python scripts/plot_pred_vs_ref.py --stage9
+
+Stage 9 outputs (results/test): 226 files
+   193  identical
+     0  identical except provenance commit or run time columns
+    33  run times, not compared
+     0  DIFFERENT
+  $ python scripts/run_frozen_validation.py
+
+Frozen validation QAOA runs (12 runs, interim costs): 74 files
+    48  identical
+    14  identical except provenance commit or run time columns
+    12  run times, not compared
+     0  DIFFERENT
+
+Result: everything reproduced
+peak memory of this session's cgroup (bytes): 1717821440
+oom_kill 0
+exit 0

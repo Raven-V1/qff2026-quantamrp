@@ -1,0 +1,47 @@
+{
+  "script": "scripts/compare_qaoa_random.py",
+  "finished_utc": "2026-11-28T22:44:29+00:00",
+  "repo": {
+    "commit": "f45791916137407717cc92b68c355fcdb2a79358",
+    "dirty": true
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/seeds.yaml": "9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d",
+    "configs/scenarios/grid/grid3x3_s11_m1.yaml": "cb60422f61631b8f6f0ae574e9b860d2897ba7cb4a099509cf7b129d7d4bb73a",
+    "configs/scenarios/showcase.yaml": "3243f46fc43db1eb376264132d64c2b20d095b537b6a6d8a0f26ca0a6d6a7a96"
+  },
+  "outputs": {
+    "results/dev/qaoa/grid3x3_s11_m1_seed11/metrics.json": "4448ac952edef6eff5c9f0be995ba42681d886a177859571f8efc8ebc9823bc7",
+    "results/dev/qaoa/showcase_seed11/metrics.json": "cae7c5e1555e2763c1642ea164a4b9fc19e67286e1bf175be7fa3758a034de60",
+    "results/dev/qaoa_vs_random.csv": "cbc75021bd30f3a6c65a1359413cd2a498ce0a4ca1096e63b236f882b1486254"
+  },
+  "extra": {
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "control": "CONTROL BASELINE: uniform random bit strings, not data",
+    "input_sha256": {
+      "results/dev/qaoa/grid3x3_s11_m1_seed11/summary.json": "fa4cf1f1fca7695ecc515b3f93571c9d476ec379b11d58b21ebbf0e5fbb42103",
+      "results/dev/qaoa/grid3x3_s11_m1_seed11/samples.csv": "fd2ef081aa8a567a9dbc1c73fa8fea909ff2b085f997aebe85792a439fbdc377",
+      "results/dev/qaoa/showcase_seed11/summary.json": "8fe78c1d2d284500158231a1cb65684ac02f0287cbba7fda07e5cb7b8f7b25d3",
+      "results/dev/qaoa/showcase_seed11/samples.csv": "bce868ac217bb1d9fc4ec24888be61525a6264102633ed0512e1baa075657e21"
+    }
+  }
+}
