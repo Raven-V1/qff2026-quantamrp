@@ -132,7 +132,24 @@ def planner_scores(routes: pd.DataFrame, scenarios: dict, costs: dict) -> pd.Dat
     return pd.DataFrame(rows)
 
 
-def seed_summary(violations: pd.DataFrame, planner: pd.DataFrame) -> pd.DataFrame:
+def signed_tables(pairs: pd.DataFrame, summary: pd.DataFrame, config: dict) -> dict:
+    """Savings and optimality gap as SEPARATE tables (a gap is not a saving).
+
+    The header of the percent column states the sign convention, as the yaml
+    names it, so the table cannot be read without it.
+    """
+    tables = {}
+    for name in ("savings", "optimality_gap"):
+        header = config[name]["column"]
+        own = pairs[pairs["kind"].str.startswith(name)]
+        tables[name] = own.rename(columns={"percent": header})
+        own = summary[summary["kind"].str.startswith(name)]
+        tables[f"{name}_summary"] = own.rename(columns={"mean_percent": f"mean_{header}"})
+    return tables
+
+
+def seed_summary(violations: pd.DataFrame, planner: pd.DataFrame,
+                 config: dict) -> pd.DataFrame:
     """Mean and sample std over the seeds of every count and planner score.
 
     Only configurations with seeds (the quantum planner and the random controls);
@@ -153,7 +170,9 @@ def seed_summary(violations: pd.DataFrame, planner: pd.DataFrame) -> pd.DataFram
         scores = {
             "feasible_predicted_missions": len(feasible),
             "feasible_optimum": int((feasible["optimum"] == True).sum()),  # noqa: E712
-            "feasible_mean_gap_percent": gaps.mean() if len(gaps) else None,
+            # the metric name carries the sign convention, like the table headers
+            f"feasible_mean_{config['optimality_gap']['planner_column']}":
+                gaps.mean() if len(gaps) else None,
             "infeasible_predicted_missions": len(infeasible),
             "infeasible_correct": int((infeasible["correct"] == True).sum()),  # noqa: E712
         }
@@ -219,19 +238,20 @@ def evaluate(routes: pd.DataFrame, scenarios: dict[str, Scenario], split: dict, 
     pairs = all_pairs(judged, config)
     planner = planner_scores(routes, scenarios, costs)
     violations = violation_counts(judged)
+    signed = planner.rename(
+        columns={"gap_percent": config["optimality_gap"]["planner_column"]})
     tables = {
         "reference_rates": rates.assign(reference_label=label),
         "missions": missions,
         "judged_routes": judged,
         **{f"routes_{status}": judged[judged["mission_status"] == status]
            for status in STATUSES},
-        "planner_feasible": planner[planner["feasible_predicted"]],
-        "planner_infeasible": planner[~planner["feasible_predicted"]],
+        "planner_feasible": signed[signed["feasible_predicted"]],
+        "planner_infeasible": signed[~signed["feasible_predicted"]],
         "violations": violations,
-        "seed_summary": seed_summary(violations, planner),
+        "seed_summary": seed_summary(violations, planner, config),
         "score_R": score_R(judged, config),
-        "pairs": pairs,
-        "pairs_summary": summarize_pairs(pairs),
+        **signed_tables(pairs, summarize_pairs(pairs), config),
         "route_points": route_points(judged, scenarios, costs, rates, config, label),
     }
     return {name: table.assign(mission_set=mission_set) for name, table in tables.items()}

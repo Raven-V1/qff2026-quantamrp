@@ -36,6 +36,12 @@ decisions:            # Carlos's answers to the choices of 6852e61
   C11: approved
   implementation_reading_of_C7: "gap = 100 x (C_QAOA - C_exact) / C_exact (positive = QAOA dearer), given twice: with predicted costs, where exact is the optimum and the gap cannot be negative, and with reference costs, where it can be negative"
 
+decisions_before_stage9:    # by Carlos, Nov 28, 2026, before any test route or test reference cost
+  worked_example: "grid3x3_s11_m1 (a VALIDATION mission). Chosen after the validation development tables had been seen"
+  gap_sign: "accepted: positive = QAOA dearer"
+  signs_shown: "every table and figure that shows savings or gap states its sign convention in the header or caption"
+  how_implemented: "savings and optimality gap are separate tables whose column header carries the sign (savings.column, optimality_gap.column and planner_column); printed titles repeat it. Neither figure shows savings or gap. Per-run JSON records and development files made before this stage are unchanged; any report table made from them needs the sign in its caption"
+
 # ------------------------------------------------------------------ what was known
 # Disclosure: seen when this was written.
 already_seen:
@@ -113,6 +119,8 @@ judging:
 
 savings:                             # formula (2): 100 x (C_reference - C_proposed) / C_reference
   C_are: "reference costs of the two returned routes"
+  sign: "positive = the compared route is cheaper than the reference method's route; negative = it costs more"
+  column: savings_percent_positive_means_compared_route_cheaper
   pairs:                             # C7: [reference method, compared method]
     - [simple_reference, proposed]             # headline
     - [simple_reference, classical_control]
@@ -123,6 +131,9 @@ savings:                             # formula (2): 100 x (C_reference - C_propo
 optimality_gap:                      # C7: NOT savings
   pair: [classical_control, proposed]
   formula: "100 x (C_QAOA - C_exact) / C_exact"
+  sign: "positive = QAOA dearer than the exact route"
+  column: gap_percent_positive_means_QAOA_dearer
+  planner_column: gap_percent_positive_means_dearer_than_exact   # same sign, in the planner tables, which also list the controls
   with_predicted_costs: "both routes returned; cannot be negative (exact is the optimum)"
   with_reference_costs: "both routes valid under reference; can be negative"
   aggregate: "as for savings"
@@ -182,7 +193,8 @@ protocol:
     - "only then compute the test reference rates, errors, scores and plots"
   rerun_of_run_all: "C11: allowed as a byte-for-byte reproduction that adds no new information. run_all recomputes committed INTERIM-cost outputs for test missions and the showcase (steps 3, 4, 6), runs one development QAOA run on validation m1 (step 5), and its unit tests run QAOA on tiny graphs"
   dev_stand_in: "before stage 9, reference rates come from VALIDATION segments with the same rules, labelled reference_dev_validation; a pipeline check, not a result"
-  worked_example: "the validation mission of report section 8 is also scored with the stage 9 reference rates, shown apart from test results"
+  worked_example: "the validation mission of report section 8, grid3x3_s11_m1, is also scored with the stage 9 reference rates, shown apart from test results"
+  worked_example_mission: grid3x3_s11_m1
 
 # ------------------------------------------------------------------ known weaknesses
 known_weaknesses:

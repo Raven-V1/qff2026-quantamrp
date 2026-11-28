@@ -344,22 +344,27 @@ class ScoreTests(unittest.TestCase):
 
     def test_savings_by_hand(self):
         self.assertAlmostEqual(savings_percent(120, 250), -108.333333, places=5)
-        pairs = self.tables["pairs"]
-        own = pairs[(pairs["reference"] == "primary") & (pairs["kind"] == "savings")]
+        pairs = self.tables["savings"].rename(
+            columns={CONFIG["savings"]["column"]: "percent"})
+        self.assertEqual(set(pairs["kind"]), {"savings"})
+        own = pairs[pairs["reference"] == "primary"]
         control = own[own["second"] == CONTROL].set_index("mission")
         self.assertEqual(list(control["matched"].sort_index()), [False, True, False])
         self.assertAlmostEqual(control.loc["m300", "percent"], -108.333333, places=5)
         proposed = own[own["second"] == PROPOSED]
         self.assertEqual((len(proposed), int(proposed["matched"].sum())), (9, 6))
         self.assertAlmostEqual(proposed["percent"].dropna().abs().max(), 0.0)
-        summary = self.tables["pairs_summary"]
-        row = summary[(summary["reference"] == "primary") & (summary["kind"] == "savings")
+        summary = self.tables["savings_summary"]
+        row = summary[(summary["reference"] == "primary")
                       & (summary["second"] == CONTROL)].iloc[0]
         self.assertEqual((row["missions"], row["matched"]), (3, 1))
-        self.assertAlmostEqual(row["mean_percent"], -108.333333, places=5)
+        self.assertAlmostEqual(row[f"mean_{CONFIG['savings']['column']}"], -108.333333, places=5)
 
     def test_optimality_gap_is_kept_apart_from_savings(self):
-        pairs = self.tables["pairs"]
+        pairs = self.tables["optimality_gap"].rename(
+            columns={CONFIG["optimality_gap"]["column"]: "percent"})
+        self.assertEqual(set(pairs["kind"]),
+                         {"optimality_gap_reference", "optimality_gap_predicted"})
         predicted = pairs[pairs["kind"] == "optimality_gap_predicted"]
         self.assertEqual(set(predicted["percent"].dropna().round(6)), {50.0})
         self.assertEqual(int(predicted["matched"].sum()), 6)  # 2 missions x 3 seeds
@@ -394,12 +399,32 @@ class ScoreTests(unittest.TestCase):
         own = t[(t["configuration"] == PROPOSED)
                 & t["reference"].isin(["primary", "none (predicted costs)"])]
         found = {r.metric: (r.mean, r.std) for r in own.itertuples()}
+        gap = f"feasible_mean_{CONFIG['optimality_gap']['planner_column']}"
         for metric, expected in (("valid_under_reference", 2), ("no_feasible_route", 1),
-                                 ("feasible_optimum", 0), ("feasible_mean_gap_percent", 50),
+                                 ("feasible_optimum", 0), (gap, 50),
                                  ("infeasible_correct", 1)):
             self.assertAlmostEqual(found[metric][0], expected, msg=metric)
             self.assertAlmostEqual(found[metric][1], 0.0, msg=metric)
         self.assertEqual(set(t["configuration"]), {PROPOSED, *BESIDE})
+
+    def test_every_savings_and_gap_header_states_its_sign(self):
+        """S-A-T costs 120 as predicted and S-T 180: the stand-in's dearer route
+        must show a POSITIVE gap under a header that says what positive means."""
+        for name, table in self.tables.items():
+            for column in table.columns:
+                if "percent" in column:
+                    self.assertIn("positive_means", column, name)
+        for metric in self.tables["seed_summary"]["metric"]:
+            if "percent" in metric:
+                self.assertIn("positive_means", metric)
+        gap = self.tables["planner_feasible"]
+        column = "gap_percent_positive_means_dearer_than_exact"
+        own = gap[gap["configuration"] == PROPOSED][column]
+        self.assertEqual(set(own.astype(float).round(6)), {50.0})
+        self.assertIn("savings_percent_positive_means_compared_route_cheaper",
+                      self.tables["savings"].columns)
+        self.assertIn("gap_percent_positive_means_QAOA_dearer",
+                      self.tables["optimality_gap"].columns)
 
     def test_route_points(self):
         points = self.tables["route_points"]

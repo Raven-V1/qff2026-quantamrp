@@ -84,10 +84,10 @@ python scripts/plot_pred_vs_ref.py --stage9       # MAE, RMSE and both figures o
 git add results/test evidence/runs && git commit
 ```
 
-The worked example (one validation mission, scored with the same test reference rates, kept apart from the test results):
+The worked example (validation mission `grid3x3_s11_m1`, scored with the same test reference rates, kept apart from the test results):
 
 ```bash
-python scripts/plan_missions.py --stage9 --missions <validation mission> --out results/test/worked_example
+python scripts/plan_missions.py --stage9 --missions grid3x3_s11_m1 --out results/test/worked_example
 git add results/test/worked_example evidence/runs && git commit
 python scripts/evaluate_routes.py --stage9 --routes results/test/worked_example/routes.csv
 ```

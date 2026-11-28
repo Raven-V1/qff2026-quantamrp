@@ -117,14 +117,18 @@ def show(tables: dict, config: dict) -> None:
               ["mission", "configuration", "seed", "status", "node_sequence",
                "planner_allows_route", "predicted_cost_As", "reference_cost_As",
                "distance_m", "duration_s", "violations", "valid_reference"])
+    gap = config["optimality_gap"]
     for kind in ("feasible", "infeasible"):
-        block(f"Planner scores on missions {kind.upper()} under predicted costs",
+        block(f"Planner scores on missions {kind.upper()} under predicted costs "
+              "(gap sign: positive = dearer than the exact route)",
               tables[f"planner_{kind}"],
-              ["mission", "configuration", "seed", "status", "optimum", "gap_percent", "correct"])
+              ["mission", "configuration", "seed", "status", "optimum", gap["planner_column"],
+               "correct"])
     block("Valid missions and violations, primary reference",
           tables["violations"].query("reference == @primary"),
           [c for c in tables["violations"].columns if c != "reference"])
-    block("Mean and sample std over seeds (primary reference and planner scores)",
+    block("Mean and sample std over seeds (primary reference and planner scores; "
+          "gap sign: positive = dearer than the exact route)",
           tables["seed_summary"][tables["seed_summary"]["reference"].isin(
               [primary, "none (predicted costs)"])],
           ["reference", "configuration", "metric", "mean", "std", "seeds_with_value"])
@@ -133,8 +137,11 @@ def show(tables: dict, config: dict) -> None:
            "not_scorable", "std"] if "std" in tables["score_R"] else
           ["reference", "rule", "configuration", "seed", "R", "M", "feasible", "infeasible",
            "not_scorable"])
-    block("Savings (formula 2) and optimality gap (NOT savings)", tables["pairs_summary"],
-          list(tables["pairs_summary"].columns))
+    for name, title in (("savings", "Savings, formula (2)"),
+                        ("optimality_gap", "Optimality gap, exact to QAOA (NOT savings)")):
+        table = tables[f"{name}_summary"]
+        block(f"{title}. Sign: {config[name]['sign']}", table,
+              [c for c in table.columns if c != "mission_set"])
 
 
 if __name__ == "__main__":
