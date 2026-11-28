@@ -44,12 +44,25 @@ def distance_edge_costs(scenario: Scenario, rate: float) -> dict[tuple[str, str]
     return {e.key: float(rate * e.length_m) for e in scenario.allowed_edges}
 
 
-def planner_costs(scenario: Scenario, config: dict, predictor: dict) -> dict:
+def cost_labels(config: dict, stage9: bool = False) -> tuple[str, str]:
+    """(label of the distance costs, label of the predicted costs).
+
+    Stage 9 files name the frozen predictor and its commit; the yaml holds the words.
+    """
+    if stage9:
+        own = config["protocol"]["stage9_cost_labels"]
+        return own["distance"], own["predicted"]
+    return DISTANCE_LABEL, PREDICTED_LABEL
+
+
+def planner_costs(scenario: Scenario, config: dict, predictor: dict,
+                  stage9: bool = False) -> dict:
     """{configuration: (cost label, edge costs)}. Control and proposed share ONE table."""
+    distance_label, predicted_label = cost_labels(config, stage9)
     distance = distance_edge_costs(scenario, config["distance_cost"]["rate_As_per_m"])
     predicted = frozen_edge_costs(scenario, predictor)
-    return {SIMPLE: (DISTANCE_LABEL, distance), CONTROL: (PREDICTED_LABEL, predicted),
-            PROPOSED: (PREDICTED_LABEL, predicted)}
+    return {SIMPLE: (distance_label, distance), CONTROL: (predicted_label, predicted),
+            PROPOSED: (predicted_label, predicted)}
 
 
 def route_row(mission: str, mission_set: str, configuration: str, seed, scenario: Scenario,
@@ -85,7 +98,7 @@ def plan_exact(mission: str, mission_set: str, scenario: Scenario,
 
 
 def run_seed(scenario: Scenario, cost: dict, settings: dict, seed: int, check: dict | None,
-             planner=plan) -> dict:
+             planner=plan, label: str = PREDICTED_LABEL) -> dict:
     """One QAOA run on predicted costs, scored beside the random control.
 
     `planner` is qff.runs.plan; the unit tests pass a stand-in so that they can
@@ -93,7 +106,7 @@ def run_seed(scenario: Scenario, cost: dict, settings: dict, seed: int, check: d
     """
     planned = planner(scenario, cost, settings, seed)
     run = planned["run"]
-    summary = build_summary(scenario, cost, seed, planned, check, cost_label=PREDICTED_LABEL)
+    summary = build_summary(scenario, cost, seed, planned, check, cost_label=label)
     metrics = run_metrics(run["samples"], scenario, cost)
     shots = summary["samples"]["shots"]
     total = run["resources"]["circuit_executions"] * run["resources"]["shots_per_execution"]
@@ -106,18 +119,18 @@ def run_seed(scenario: Scenario, cost: dict, settings: dict, seed: int, check: d
 
 
 def proposed_rows(mission: str, mission_set: str, scenario: Scenario, cost: dict, seed: int,
-                  metrics: dict, control: dict) -> list[dict]:
+                  metrics: dict, control: dict, label: str = PREDICTED_LABEL) -> list[dict]:
     """The route rows of one seed: the planner's answer (route A) and the ones beside it."""
     answers = {PROPOSED: metrics["route_a"], "beside_route_b": metrics["route_b"],
                **{f"beside_{name}": control[name]["route_a"] for name in CONTROL_METHODS}}
-    return [route_row(mission, mission_set, configuration, seed, scenario, PREDICTED_LABEL, cost,
+    return [route_row(mission, mission_set, configuration, seed, scenario, label, cost,
                       chosen["route"].split() if chosen["found"] else None)
             for configuration, chosen in answers.items()]
 
 
 def plan_all(missions: dict[str, Scenario], mission_set: str, config: dict, predictor: dict,
              settings: dict, seeds: list[int], out: Path, with_qaoa: bool,
-             state: dict | None = None, planner=plan, say=print,
+             state: dict | None = None, planner=plan, say=print, stage9: bool = False,
              ) -> tuple[list[dict], list[dict], list[Path]]:
     """Plan every mission. Returns (route rows, planning times, QAOA run files written).
 
@@ -127,7 +140,7 @@ def plan_all(missions: dict[str, Scenario], mission_set: str, config: dict, pred
     """
     routes, times, files = [], [], []
     for mission, scenario in missions.items():
-        costs = planner_costs(scenario, config, predictor)
+        costs = planner_costs(scenario, config, predictor, stage9)
         rows, spent = plan_exact(mission, mission_set, scenario, costs)
         routes += rows
         times += spent
@@ -135,27 +148,26 @@ def plan_all(missions: dict[str, Scenario], mission_set: str, config: dict, pred
             say(f"{mission} {row['configuration']}: {row['node_sequence'] or row['status']}")
         if not with_qaoa:
             continue
-        cost = costs[PROPOSED][1]
+        label, cost = costs[PROPOSED]
         check = None
         for seed in seeds:
-            result = run_seed(scenario, cost, settings, seed, check, planner)
+            result = run_seed(scenario, cost, settings, seed, check, planner, label)
             planned, summary = result["planned"], result["summary"]
             if check is None:  # a check of the formulation, the same for every seed
                 weight = planned["run"]["encoding"]["penalty_weight_A"]
                 check = exhaustive_check(scenario, cost, weight, settings["forbid_two_cycles"])
-                summary = build_summary(scenario, cost, seed, planned, check,
-                                        cost_label=PREDICTED_LABEL)
+                summary = build_summary(scenario, cost, seed, planned, check, cost_label=label)
             summary["provenance"] = state
             folder = out / "runs" / f"{mission}_seed{seed}"
             folder.mkdir(parents=True, exist_ok=True)
             (folder / "metrics.json").write_text(json.dumps(
-                {"note": SCENARIO_NOTE, "cost_label": PREDICTED_LABEL, "qaoa": result["metrics"],
+                {"note": SCENARIO_NOTE, "cost_label": label, "qaoa": result["metrics"],
                  "control_note": CONTROL_NOTE, "random_control": result["control"]},
                 indent=2) + "\n")
             save_run(folder, planned, summary, timing_record(planned))
             files += [folder / name for name in (*RUN_FILES, "metrics.json")]
             new = proposed_rows(mission, mission_set, scenario, cost, seed, result["metrics"],
-                                result["control"])
+                                result["control"], label)
             routes += new
             times.append({"mission": mission, "configuration": PROPOSED, "seed": str(seed),
                           "planning_s": planned["planning_s"]})

@@ -1,12 +1,15 @@
 """Judge saved routes with reference costs, as configs/evaluator.yaml says.
 
     python scripts/evaluate_routes.py             # development: VALIDATION only
-    python scripts/evaluate_routes.py --stage9    # TEST reference rates and test routes
+    python scripts/evaluate_routes.py --stage9 --rates-only    # step 3: TEST rates only
+    python scripts/evaluate_routes.py --stage9    # step 4: judge the test routes
 
 Without --stage9 the reference rates come from VALIDATION segments and every
 table is labelled reference_dev_validation: a check that the pipeline works, NOT
 a result. Test missions are refused. With --stage9 the reference rates come from
 TEST segments, the routes file must be committed, and nothing is overwritten.
+--rates-only writes the rates (step3_reference_rates.csv) and judges no route.
+A full --stage9 run needs that file committed and stops if its own rates differ.
 
 No planner runs here. The route graphs are constructed scenarios.
 
@@ -36,6 +39,8 @@ CONFIGS = ["configs/evaluator.yaml", "configs/predictor.yaml", "configs/mission_
 SEGMENTS = "results/dev/segments.csv"
 DEV_ROUTES = "results/dev/evaluator/reference_dev_validation_routes.csv"
 TEST_ROUTES = "results/test/routes.csv"
+TEST_OUT = "results/test"
+RATES_FILE = "step3_reference_rates.csv"
 
 
 def main() -> None:
@@ -44,6 +49,8 @@ def main() -> None:
     parser.add_argument("--stage9", action="store_true", help="allow TEST data")
     parser.add_argument("--routes", help=f"default: {DEV_ROUTES}, or {TEST_ROUTES} with --stage9")
     parser.add_argument("--out", help="default: the folder of the routes file")
+    parser.add_argument("--rates-only", action="store_true",
+                        help="step 3: compute and save the reference rates, judge nothing")
     args = parser.parse_args()
 
     config = load_config(ROOT / "configs/evaluator.yaml")
@@ -55,10 +62,15 @@ def main() -> None:
     names = list(dict.fromkeys(routes["mission"]))
     check_missions(names, split, args.stage9)  # before any scenario file is opened
     state = git_state(ROOT)
+    # in stage 9 one rates file serves the test missions and the worked example
+    rates_path = (ROOT / TEST_OUT / RATES_FILE if args.stage9
+                  else out / output_name(RATES_FILE, False))
     if args.stage9:
-        require_frozen(ROOT, committed=(str(routes_path.relative_to(ROOT)),))
-        if (out / "judged_routes.csv").exists():
-            sys.exit(f"{out}/judged_routes.csv exists: stage 9 results are not overwritten")
+        committed = [routes_path] if args.rates_only else [routes_path, rates_path]
+        require_frozen(ROOT, committed=tuple(str(p.relative_to(ROOT)) for p in committed))
+        first = rates_path if args.rates_only else out / "judged_routes.csv"
+        if first.exists():
+            sys.exit(f"{first} exists: stage 9 results are not overwritten")
 
     predictor = load_predictor(ROOT / "configs/predictor.yaml")
     if sha256_file(ROOT / SEGMENTS) != predictor["segments_sha256"]:
@@ -75,6 +87,25 @@ def main() -> None:
     print(f"{SCENARIO_NOTE}. commit {state['commit'][:7]}, dirty {state['dirty']}\n")
 
     rates = reference_rates(segments, config)
+    saved = rates.assign(reference_label=label).round(6).to_csv(index=False)
+    inputs = [SEGMENTS, str(routes_path.relative_to(ROOT))]
+    if args.rates_only:
+        rates_path.parent.mkdir(parents=True, exist_ok=True)
+        rates_path.write_text(saved)
+        print("Reference rates (A·s per metre), all variants. WEAK: fewer than "
+              f"{config['reference_cost']['weak_if']['segments_below']} segments or "
+              f"{config['reference_cost']['weak_if']['recordings_below']} recordings")
+        print(rates.to_string(index=False, na_rep="-"))
+        write_run_record(ROOT, "scripts/evaluate_routes.py", configs=CONFIGS,
+                         outputs=[str(rates_path.relative_to(ROOT))], repo=state,
+                         extra={"stage9": args.stage9, "rates_only": True,
+                                "segment_split": segments_split, "reference_label": label,
+                                "input_sha256": {p: sha256_file(ROOT / p) for p in inputs}})
+        return
+    if args.stage9:
+        if rates_path.read_text() != saved:
+            sys.exit(f"the rates differ from the committed {rates_path.name}: stop and report")
+        inputs.append(str(rates_path.relative_to(ROOT)))
     tables = evaluate(routes, scenarios, split, config, predictor, rates, args.stage9)
     out.mkdir(parents=True, exist_ok=True)
     outputs = []
@@ -90,8 +121,7 @@ def main() -> None:
                      outputs=outputs, repo=state,
                      extra={"stage9": args.stage9, "segment_split": segments_split,
                             "reference_label": label, "missions": names,
-                            "input_sha256": {p: sha256_file(ROOT / p) for p in
-                                             (SEGMENTS, str(routes_path.relative_to(ROOT)))}})
+                            "input_sha256": {p: sha256_file(ROOT / p) for p in inputs}})
 
 
 def show(tables: dict, config: dict) -> None:
@@ -115,8 +145,9 @@ def show(tables: dict, config: dict) -> None:
         table = tables[f"routes_{status}"].query("reference == @primary")
         block(f"Routes on {status.upper()} missions, primary reference", table,
               ["mission", "configuration", "seed", "status", "node_sequence",
-               "planner_allows_route", "predicted_cost_As", "reference_cost_As",
-               "distance_m", "duration_s", "violations", "valid_reference"])
+               "planner_allows_route", "predicted_cost_As", "cost_forest_td_As",
+               "reference_cost_As", "distance_m", "duration_s", "violations",
+               "valid_forest_td", "valid_reference"])
     gap = config["optimality_gap"]
     for kind in ("feasible", "infeasible"):
         block(f"Planner scores on missions {kind.upper()} under predicted costs "

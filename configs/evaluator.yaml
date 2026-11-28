@@ -105,7 +105,10 @@ judging:
   reference_optimum: "exact search with reference costs under the same constraints (C_opt)"
   mission_status: [reference_feasible, reference_infeasible, not_scorable]
   returned_route_fields: [mission, configuration, seed, node_sequence, edges, predicted_cost_As,
-                          reference_cost_As, distance_m, duration_s, violations, cost_label]
+                          reference_cost_As, distance_m, duration_s, violations, cost_label,
+                          cost_forest_td_As, valid_forest_td]
+  predicted_cost_As_means: "the cost under the planner's OWN costs; for simple_reference these are the distance costs"
+  forest_td_view: "added before the stage 9 freeze: every returned route, the distance ones too, is also costed and checked under the frozen predictor (cost_forest_td_As, valid_forest_td)"
   violations:
     from_the_decoder: [broken_route, branching, cycle_on_route, detached_cycle, other_unused_edges,
                        missed_waypoint, blocked_edge, over_budget, over_time]
@@ -186,6 +189,9 @@ prediction:
 # ------------------------------------------------------------------ protocol
 protocol:
   cost_labels: [predicted, distance_reference, reference_test, reference_dev_validation, interim]
+  stage9_cost_labels:       # written into stage 9 run files; never "interim"
+    predicted: "predicted (forest_td@42b8583)"
+    distance: distance
   guard: "evaluator and plot scripts refuse test missions and test segments without --stage9, and print the split they read"
   stage9_order:
     - "freeze evaluator code and this file; record the commit"
@@ -195,6 +201,11 @@ protocol:
   dev_stand_in: "before stage 9, reference rates come from VALIDATION segments with the same rules, labelled reference_dev_validation; a pipeline check, not a result"
   worked_example: "the validation mission of report section 8, grid3x3_s11_m1, is also scored with the stage 9 reference rates, shown apart from test results"
   worked_example_mission: grid3x3_s11_m1
+  stage9_steps:             # fixed before the freeze
+    - "check_exhaustive.py --stage9 and plan_missions.py --stage9 (test missions, then the worked example): planner-side costs only; commit and push"
+    - "evaluate_routes.py --stage9 --rates-only: test reference rates into results/test/step3_reference_rates.csv; commit"
+    - "evaluate_routes.py --stage9 (test, then worked example) and plot_pred_vs_ref.py --stage9: they recompute the rates and stop if these differ from the step 3 file"
+  reading_of_three_pairs: "the stage 9 instructions say 'savings for the 3 pairs'. The three pairs of the proposal are all reported: the two savings pairs above, and exact to QAOA as the optimality gap (decision C7), matched in the same way when reference costs are used"
 
 # ------------------------------------------------------------------ known weaknesses
 known_weaknesses:

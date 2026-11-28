@@ -395,6 +395,18 @@ Table 5.17. Exhaustive check with predicted costs, frozen formulation. No quantu
 - The model knows only terrain and distance. Turning, slope, payload and speed changes along an edge are not modelled.
 - The budgets come from interim costs and the predictor from a different rule, so feasibility on these missions partly reflects that mismatch.
 
+## 5.11 Test errors (stage 9)
+
+Added after the evaluator was frozen and the test routes were saved. Nothing in 5.1 to 5.10 used these segments, and nothing was changed after seeing them.
+
+<!-- BEGIN NUMBERS test_errors -->
+TBD (stage 9)
+<!-- END NUMBERS test_errors -->
+
+![Predicted against measured charge, test segments](../figures/pred_vs_ref_segments_test.svg)
+
+Figure 5.1. Predicted (forest_td) against measured charge of every TEST segment.
+
 ## Sources
 
 - QubitHUB, *Qiskit Fall Fest 2026, Challenge 1: Rover Energy Challenge* (challenge brief PDF), sections 4 and 5.

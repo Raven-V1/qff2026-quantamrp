@@ -22,6 +22,7 @@ costs prefer S-A-T. Three missions differ only in their usable budget:
 """
 
 import copy
+import json
 import subprocess
 import sys
 import tempfile
@@ -30,9 +31,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
 
 import pandas as pd  # noqa: E402
 from qiskit import QuantumCircuit  # noqa: E402
+
+import report_numbers_test as numbers  # noqa: E402
 
 from qff.evaluator import (CONTROL, FEASIBLE, INFEASIBLE, NOT_SCORABLE,  # noqa: E402
                            OVER_BUDGET_REFERENCE, OVER_SEEDS, PROPOSED, SIMPLE, Stage9Required,
@@ -108,7 +112,8 @@ def stub_planner(scenario, cost, settings, seed):
            "history": pd.DataFrame({"evaluation": [1]}),
            "circuit": QuantumCircuit(len(edges)), "timing": {},
            "resources": {"qubits": len(edges), "circuit_executions": 2,
-                         "shots_per_execution": 10},
+                         "shots_per_execution": 10, "depth": 1, "two_qubit_gates": 0,
+                         "optimizer_evaluations": 1},
            "encoding": {"penalty_weight_A": penalty_weight(cost, 1.0), "optimal_point": []}}
     return {"run": run, "exact": best_route(scenario, cost), "exact_s": 0.0, "planning_s": 0.0}
 
@@ -456,6 +461,44 @@ class ScoreTests(unittest.TestCase):
         own = self.routes[self.routes["configuration"] != SIMPLE]
         self.assertEqual(set(own["cost_label"]), {"predicted"})
 
+    def test_distance_routes_are_also_checked_with_the_frozen_predictor(self):
+        """m200: the distance reference returns S-T. Its own cost is 60 (within
+        200); the predictor says 180 (within 200). Budget 150 would reject it."""
+        judged = self.tables["judged_routes"]
+        row = judged[(judged["reference"] == "primary") & (judged["mission"] == "m200")
+                     & (judged["configuration"] == SIMPLE)].iloc[0]
+        self.assertEqual((row["predicted_cost_As"], row["cost_forest_td_As"]), (60.0, 180.0))
+        self.assertTrue(row["valid_forest_td"])
+        tight = {"m150": graph(150, "m150")}
+        rows, _ = plan_exact("m150", "validation", tight["m150"],
+                             planner_costs(tight["m150"], CONFIG, PREDICTOR))
+        tables = evaluate(pd.DataFrame(rows, columns=ROUTE_COLUMNS), tight,
+                          {"validation": ["m150"], "test": []}, CONFIG, PREDICTOR, RATES)
+        own = tables["judged_routes"].query("configuration == @SIMPLE").iloc[0]
+        self.assertEqual((bool(own["valid_planner"]), bool(own["valid_forest_td"])), (True, False))
+
+    def test_stage9_run_files_carry_the_stage9_cost_labels(self):
+        """Made-up tiny missions planned with the stage9 switch: the labels name
+        the frozen predictor, never "interim", and the planner tables find them."""
+        with tempfile.TemporaryDirectory() as folder:
+            rows, _, _ = plan_all(MISSIONS, "test", CONFIG, PREDICTOR,
+                                  {"forbid_two_cycles": True}, SEEDS, Path(folder),
+                                  with_qaoa=True, planner=stub_planner,
+                                  say=lambda text: None, stage9=True)
+            saved = [json.loads((Path(folder) / "runs/m200_seed11" / name).read_text())
+                     for name in ("summary.json", "metrics.json")]
+        label = "predicted (forest_td@42b8583)"
+        routes = pd.DataFrame(rows, columns=ROUTE_COLUMNS)
+        self.assertEqual(set(routes["cost_label"]), {"distance", label})
+        self.assertEqual([s["cost_label"] for s in saved], [label, label])
+        split = {"validation": [], "test": list(MISSIONS)}
+        config = {**CONFIG, "score_R": {**CONFIG["score_R"],
+                                        "missions": {"test": list(MISSIONS)}}}
+        tables = evaluate(routes, MISSIONS, split, config, PREDICTOR, RATES, stage9=True)
+        planner = pd.concat([tables["planner_feasible"], tables["planner_infeasible"]])
+        self.assertEqual(set(planner["configuration"]), {CONTROL, PROPOSED, *BESIDE})
+        self.assertEqual(set(tables["judged_routes"]["reference_label"]), {"reference_test"})
+
     def test_a_dropped_or_doubled_row_is_an_error(self):
         check_complete(self.routes, SPLIT, CONFIG, stage9=False)
         with self.assertRaises(ValueError):
@@ -485,6 +528,80 @@ class ScoreTests(unittest.TestCase):
         status = self.tables["missions"].query("reference == 'primary'")
         self.assertEqual(dict(zip(status["mission"], status["mission_status"])),
                          {"m200": FEASIBLE, "m300": FEASIBLE, "m50": INFEASIBLE})
+
+
+class ReportNumbersTests(unittest.TestCase):
+    """The script that writes the report tables, fed with the tiny missions saved
+    under the stage 9 file names (made-up errors and exhaustive check)."""
+
+    @classmethod
+    def setUpClass(cls):
+        config = {**CONFIG, "score_R": {**CONFIG["score_R"],
+                                        "missions": {"test": list(MISSIONS)}},
+                  "protocol": {**CONFIG["protocol"], "worked_example_mission": "m300"}}
+        split = {"validation": [], "test": list(MISSIONS)}
+        with tempfile.TemporaryDirectory() as name:
+            folder = Path(name)
+            rows, times, _ = plan_all(MISSIONS, "test", config, PREDICTOR,
+                                      {"forbid_two_cycles": True}, SEEDS, folder,
+                                      with_qaoa=True, planner=stub_planner,
+                                      say=lambda text: None, stage9=True)
+            pd.DataFrame(rows, columns=ROUTE_COLUMNS).to_csv(folder / "routes.csv", index=False)
+            routes = pd.read_csv(folder / "routes.csv", dtype={"seed": str})
+            tables = evaluate(routes, MISSIONS, split, config, PREDICTOR, RATES, stage9=True)
+            for table_name, table in tables.items():
+                table.round(6).to_csv(folder / f"{table_name}.csv", index=False)
+            pd.DataFrame(times).to_csv(folder / "planning_times.csv", index=False)
+            one = {"model": "forest_td", "subset": "all", "terrain": "ALL", "n": 2}
+            pd.DataFrame([{**one, "MAE_mean": 1.0, "MAE_std": 0.0, "RMSE_mean": 2.0,
+                           "RMSE_std": 0.0}]).to_csv(folder / "prediction_errors_summary.csv")
+            pd.DataFrame([{**one, "seed": 11, "MAE": 1.0, "RMSE": 2.0}]).to_csv(
+                folder / "prediction_errors.csv", index=False)
+            pd.DataFrame([{"model": "forest_td", "seed": 11, "fit_s": 0.1}]).to_csv(
+                folder / "training_times.csv", index=False)
+            (folder / "exhaustive_check_predicted.json").write_text(json.dumps({"missions": [
+                {"mission": "m50", "qubits": 3, "valid_bit_strings": 2, "bit_strings": 8,
+                 "case": "b", "passes": True,
+                 "minima": [{"valid": False, "violations": ["over_budget"]}]}]}))
+            cls.data = numbers.load(folder, config, MISSIONS)
+            cls.blocks = numbers.section_10(cls.data)
+
+    def test_every_block_has_a_marker_in_the_section_files(self):
+        text = (ROOT / "report/sections/10_results.md").read_text()
+        for name in self.blocks:
+            self.assertIn(f"<!-- BEGIN NUMBERS {name} -->", text)
+        self.assertEqual(text.count("<!-- BEGIN NUMBERS"), len(self.blocks))
+        self.assertIn("<!-- BEGIN NUMBERS test_errors -->",
+                      (ROOT / "report/sections/05_predictive_model.md").read_text())
+        self.assertIn("1.000 ± 0.000", numbers.section_5(self.data)["test_errors"])
+
+    def test_savings_and_gap_tables_state_their_sign(self):
+        for name in ("savings_summary", "savings"):
+            self.assertIn("savings_percent_positive_means_compared_route_cheaper",
+                          self.blocks[name])
+            self.assertIn("Sign: positive = the compared route is cheaper", self.blocks[name])
+        for name in ("gap_summary", "gap"):
+            self.assertIn("gap_percent_positive_means_QAOA_dearer", self.blocks[name])
+            self.assertIn("NOT a saving", self.blocks[name])
+        self.assertIn("-108.33", self.blocks["savings"])  # m300, worked out above
+        self.assertIn("50.00", self.blocks["planner_feasible"])
+
+    def test_every_mission_is_listed(self):
+        for name in ("status", "routes", "beside", "savings"):
+            for mission in MISSIONS:
+                self.assertIn(mission, self.blocks[name], name)
+        self.assertIn("| reference, primary | 2 | 1 | 0 |", self.blocks["counts"])
+        self.assertIn("none", self.blocks["sandy"])  # the tiny graphs have no sandy loam
+
+    def test_worked_example_blocks(self):
+        one = {**self.data, "names": ["m300"]}
+        for name in ("routes", "judged_routes", "missions", "savings", "optimality_gap"):
+            one[name] = self.data[name][self.data[name]["mission"] == "m300"]
+        blocks = numbers.section_8(one)
+        text = (ROOT / "report/sections/08_worked_example.md").read_text()
+        for name in blocks:
+            self.assertIn(f"<!-- BEGIN NUMBERS {name} -->", text)
+        self.assertIn("not a test", blocks["worked_reference"])
 
 
 if __name__ == "__main__":

@@ -66,7 +66,7 @@ This runs, in order, stopping at the first failure:
 | Optional: report numbers, section 5 | `python scripts/report_numbers_predictor.py` | tables inside `report/sections/05_predictive_model.md` |
 | 10. Evaluator pipeline check (validation only) | `python scripts/plan_missions.py`, `python scripts/evaluate_routes.py`, `python scripts/plot_pred_vs_ref.py` | `results/dev/evaluator/reference_dev_validation_*` (distance reference and exact classical control only, no QAOA; reference rates from validation segments, labelled `reference_dev_validation`; a check that the pipeline works, **not a result**) |
 | Optional: counts behind the reference definition | `python scripts/count_reference_band.py` | `results/dev/reference_band_counts.csv` (segment counts only, reads no current or charge) |
-| Evaluation on test missions (stage 9) | run by hand, see below | `results/test/` (TBD) |
+| Evaluation on test missions (stage 9) | run by hand, see below | `results/test/`, report sections 5.11, 8 and 10 |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
 
@@ -76,21 +76,30 @@ Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second mach
 
 The definitions are in `configs/evaluator.yaml` (approved before anything was scored) and `docs/challenge_definitions.md`. Without the `--stage9` flag the planning, evaluation and plot scripts refuse test missions and test segments. With it, the git tree must be clean, the routes must be committed before any reference cost is computed, and existing results are never overwritten. In this order:
 
+Each commit is part of the protocol: the next command refuses to run without it.
+
 ```bash
+# 1. planner-side costs only; no reference cost exists yet
+python scripts/check_exhaustive.py --stage9       # QUBO minima on all 2^n bit strings
 python scripts/plan_missions.py --stage9          # test missions, three configurations, QAOA seeds 11, 23, 37
-git add results/test evidence/runs && git commit  # save the routes BEFORE any reference cost
-python scripts/evaluate_routes.py --stage9        # test reference rates, scores, tables
-python scripts/plot_pred_vs_ref.py --stage9       # MAE, RMSE and both figures on test data
-git add results/test evidence/runs && git commit
-```
-
-The worked example (validation mission `grid3x3_s11_m1`, scored with the same test reference rates, kept apart from the test results):
-
-```bash
 python scripts/plan_missions.py --stage9 --missions grid3x3_s11_m1 --out results/test/worked_example
-git add results/test/worked_example evidence/runs && git commit
+git add results/test evidence/runs && git commit && git push   # save the routes BEFORE any reference cost
+
+# 2. only now: the reference rates from TEST segments
+python scripts/evaluate_routes.py --stage9 --rates-only
+git add results/test evidence/runs && git commit
+
+# 3. scores, errors, figures and report numbers
+python scripts/evaluate_routes.py --stage9
 python scripts/evaluate_routes.py --stage9 --routes results/test/worked_example/routes.csv
+python scripts/plot_pred_vs_ref.py --stage9       # MAE, RMSE and both figures on test data
+python scripts/report_numbers_test.py             # report sections 5.11, 8 and 10
+git add results/test report evidence/runs && git commit
 ```
+
+The worked example is the VALIDATION mission `grid3x3_s11_m1`, scored with the same test reference rates and kept apart from the test results (`results/test/worked_example/`).
+
+To check that everything above, and the 12 frozen validation QAOA runs, can be reproduced, run `python scripts/reproduce_stage9.py --stage9`. It repeats the steps in a throwaway clone and compares the files; it changes nothing here. `scripts/run_all.sh` does not run the stage 9 steps.
 
 ## Frozen version
 

@@ -88,7 +88,7 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
     routes, times, run_files = plan_all(
         scenarios, mission_set, config, predictor, settings, seeds, out,
-        with_qaoa=args.stage9, state=state)
+        with_qaoa=args.stage9, state=state, stage9=args.stage9)
 
     routes_path = out / output_name("routes.csv", args.stage9)
     pd.DataFrame(routes, columns=ROUTE_COLUMNS).to_csv(routes_path, index=False)

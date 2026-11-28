@@ -1,7 +1,8 @@
-"""Exhaustive check of the QUBO with the two-node-loop penalty, VALIDATION only.
+"""Exhaustive check of the QUBO with the two-node-loop penalty.
 
     python scripts/check_exhaustive.py                      # interim costs (stage 5)
     python scripts/check_exhaustive.py --costs predicted    # frozen predictor
+    python scripts/check_exhaustive.py --stage9             # TEST missions, frozen predictor
 
 Runs NO QAOA. For each validation mission of configs/mission_split.yaml it
 evaluates H on all 2^n bit strings with penalty_scale 1.0 and forbid_two_cycles
@@ -11,6 +12,11 @@ missions are refused. The route graphs are constructed scenarios.
 A mission passes if (a) feasible routes exist and the lowest H is a valid route,
 or (b) no route is feasible under the costs used; then the violations of the
 lowest H are reported (H has no budget term, so "over budget" is expected).
+Loops of three or more nodes carry no penalty, so a minimum may be invalid.
+
+With --stage9 the TEST missions are checked with predicted costs, into
+results/test/exhaustive_check_predicted.json. There a FAIL is a result to report
+(exit code 0), the git tree must be clean and the file is never overwritten.
 
 Writes results/dev/frozen_validation/exhaustive_check.json (interim) or
 exhaustive_check_predicted.json, and a run record.
@@ -28,6 +34,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import (COST_LABEL, PREDICTED_LABEL, frozen_edge_costs,  # noqa: E402
                        interim_cost_per_m, interim_edge_costs, load_predictor)
+from qff.evaluator import (check_missions, load_config, mission_path,  # noqa: E402
+                           require_frozen)
+from qff.planning import cost_labels  # noqa: E402
 from qff.provenance import git_state, sha256_file, write_run_record  # noqa: E402
 from qff.qaoa import decode_bits, judge_minimum, try_all_bit_strings  # noqa: E402
 from qff.qubo import opposite_pairs, penalty_weight, variable_edges  # noqa: E402
@@ -42,6 +51,7 @@ FORBID_TWO_CYCLES = True
 OUTPUTS = {COST_LABEL: ROOT / "results/dev/frozen_validation/exhaustive_check.json",
            PREDICTED_LABEL:
                ROOT / "results/dev/frozen_validation/exhaustive_check_predicted.json"}
+STAGE9_OUTPUT = ROOT / "results/test/exhaustive_check_predicted.json"
 PREDICTOR = ROOT / "configs/predictor.yaml"
 SEGMENTS = ROOT / "results/dev/segments.csv"
 
@@ -64,13 +74,27 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--costs", choices=(COST_LABEL, PREDICTED_LABEL), default=COST_LABEL)
-    label = parser.parse_args().costs
-    out = OUTPUTS[label]
+    parser.add_argument("--stage9", action="store_true",
+                        help="check the TEST missions, with predicted costs")
+    args = parser.parse_args()
+    label = PREDICTED_LABEL if args.stage9 else args.costs
+    out = STAGE9_OUTPUT if args.stage9 else OUTPUTS[label]
+    # the words written into the file; stage 9 names the frozen predictor
+    shown = (cost_labels(load_config(ROOT / "configs/evaluator.yaml"), True)[1]
+             if args.stage9 else label)
+    mission_set = "test" if args.stage9 else "validation"
     split = yaml.safe_load((ROOT / "configs/mission_split.yaml").read_text())
     margin = yaml.safe_load((ROOT / "configs/qaoa.yaml").read_text())["penalty_margin"]
-    missions = split["validation"]
-    check_validation_only(missions, split)  # before any scenario file is opened
+    missions = split[mission_set]
+    if args.stage9:  # before any scenario file is opened
+        check_missions(missions, split, stage9=True)
+    else:
+        check_validation_only(missions, split)
     state = git_state(ROOT)
+    if args.stage9:
+        require_frozen(ROOT)
+        if out.exists():
+            sys.exit(f"{out} exists: stage 9 results are not overwritten")
     if label == PREDICTED_LABEL:
         predictor = load_predictor(PREDICTOR)
         costs_of = lambda scenario: frozen_edge_costs(scenario, predictor)
@@ -79,11 +103,11 @@ def main() -> None:
         costs_of = lambda scenario: interim_edge_costs(scenario, per_m)
 
     results, judged, files = [], [], []
-    print(f"Exhaustive check, VALIDATION missions, {label.upper()} costs, "
+    print(f"Exhaustive check, {mission_set.upper()} missions, {shown.upper()} costs, "
           f"{SCENARIO_NOTE.lower()}.")
     print(f"penalty_scale {PENALTY_SCALE}, forbid_two_cycles {FORBID_TWO_CYCLES}")
     for name in missions:
-        path = ROOT / "configs/scenarios/grid" / f"{name}.yaml"
+        path = mission_path(ROOT, name)
         files.append(rel(path))
         scenario = load_scenario(path)
         problems = [c.name for c in validate(scenario) if not c.ok]
@@ -127,13 +151,13 @@ def main() -> None:
     passed = all(v["passes"] for v in judged)
     every_minimum_valid = all(r["qubo_minimum_is_valid"] for r in results)
     out.parent.mkdir(parents=True, exist_ok=True)
-    top = {"note": SCENARIO_NOTE, "cost_label": label, "penalty_scale": PENALTY_SCALE,
+    top = {"note": SCENARIO_NOTE, "cost_label": shown, "penalty_scale": PENALTY_SCALE,
            "forbid_two_cycles": FORBID_TWO_CYCLES, "all_minima_valid": every_minimum_valid}
     if label == PREDICTED_LABEL:
         top.update(qubo_has_budget_term=False, all_missions_pass=passed)
     write_json_last(out, {**top, "missions": results})
     print(f"\nQUBO minimum valid on {sum(r['qubo_minimum_is_valid'] for r in results)} of "
-          f"{len(results)} validation missions; "
+          f"{len(results)} {mission_set} missions; "
           f"{sum(not r['valid_routes'] for r in results)} have {NO_FEASIBLE_ROUTE}. "
           f"{sum(v['passes'] for v in judged)} of {len(judged)} pass: "
           f"{'PASS' if passed else 'FAIL'}")
@@ -143,9 +167,9 @@ def main() -> None:
     write_run_record(ROOT, "scripts/check_exhaustive.py", configs=configs,
                      outputs=[rel(out)], repo=state,
                      extra={"penalty_scale": PENALTY_SCALE,
-                            "forbid_two_cycles": FORBID_TWO_CYCLES, "cost_label": label,
+                            "forbid_two_cycles": FORBID_TWO_CYCLES, "cost_label": shown,
                             "input_sha256": {rel(SEGMENTS): sha256_file(SEGMENTS)}})
-    if not passed:
+    if not passed and not args.stage9:  # in stage 9 a FAIL is reported, not an error
         sys.exit(1)
 
 

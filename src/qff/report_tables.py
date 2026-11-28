@@ -9,7 +9,8 @@ from __future__ import annotations
 
 import pandas as pd
 
-from qff.evaluator import (DETERMINISTIC, FEASIBLE, INFEASIBLE, NOT_SCORABLE, PROPOSED,
+from qff.costs import PREDICTED_LABEL
+from qff.evaluator import (CONTROL, DETERMINISTIC, FEASIBLE, INFEASIBLE, NOT_SCORABLE, PROPOSED,
                            REFERENCE_LABELS, add_r_values, all_pairs, judge_route,
                            mission_reference, rates_of, score_R, summarize_pairs, terrains_used,
                            violation_counts, weak_terrains)
@@ -88,6 +89,9 @@ def judge_all(routes: pd.DataFrame, scenarios: dict[str, Scenario], costs: dict,
                     raise ValueError(f"{name} {row.configuration}: saved cost {saved} differs "
                                      f"from {result['predicted_cost_As']:.6f}")
                 result["violations"] = ";".join(result["violations"])
+                # the same route under the FROZEN PREDICTOR, whatever it was planned
+                # with (a distance route is planned with distance costs)
+                frozen = judge_route(scenario, route, costs[name][CONTROL], own_rates)
                 judged.append({
                     "reference": variant, "reference_label": label,
                     "cost_label": row.cost_label, "mission": name,
@@ -98,6 +102,8 @@ def judge_all(routes: pd.DataFrame, scenarios: dict[str, Scenario], costs: dict,
                     "mission_status": reference["mission_status"],
                     "planner_allows_route": row.planner_allows_route,
                     "optimum_cost_As": reference["optimum_cost_As"], **result,
+                    "cost_forest_td_As": frozen["predicted_cost_As"],
+                    "valid_forest_td": frozen["valid_planner"],
                     "weak_terrains_on_route":
                         " ".join(sorted(terrains_used(scenario, route) & weak)) if route else "",
                     "note": SCENARIO_NOTE})
@@ -112,7 +118,8 @@ def planner_scores(routes: pd.DataFrame, scenarios: dict, costs: dict) -> pd.Dat
     any decoder-checked planner, so those missions are reported apart.
     """
     rows = []
-    for row in routes[routes["cost_label"] == "predicted"].itertuples():
+    # "predicted" in development, "predicted (forest_td@...)" in stage 9
+    for row in routes[routes["cost_label"].str.startswith(PREDICTED_LABEL)].itertuples():
         cost = costs[row.mission][row.configuration]
         best = best_route(scenarios[row.mission], cost)
         route = _route_of(row)

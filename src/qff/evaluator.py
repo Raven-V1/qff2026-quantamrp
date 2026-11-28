@@ -411,6 +411,7 @@ def violation_counts(judged: pd.DataFrame) -> pd.DataFrame:
                "no_feasible_route": int((own["status"] == "no feasible route").sum()),
                "no_valid_sample": int((own["status"] == "no valid sample").sum()),
                "valid_under_planner_costs": int(own["valid_planner"].sum()),
+               "valid_under_forest_td": int(own["valid_forest_td"].sum()),
                "valid_under_reference": int((own["valid_reference"] == True).sum()),  # noqa: E712
                "not_scorable": int((own["mission_status"] == NOT_SCORABLE).sum())}
         for kind in kinds:
