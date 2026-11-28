@@ -2,14 +2,39 @@
 # documented (the organizers confirmed there is no common benchmark package).
 # The route graphs are constructed scenarios, not real geographic paths.
 #
-# PRE-REGISTRATION. This file is committed BEFORE anything is scored under it.
+# PRE-REGISTRATION. Proposed in commit 6852e61, APPROVED by Carlos on Nov 28,
+# 2026 with the changes listed under "decisions". Nothing had been scored under it.
 # Official quotes and their possible readings: docs/challenge_definitions.md.
-# Any change after the first commit is recorded here, and disclosed in the report.
+# Any later change is recorded here and disclosed in the report.
 #
-# "choice:" marks a point Carlos decides. The value shown is the PROPOSAL.
-# C1, C2, ... are the numbers of the open choices put to Carlos.
+# The code (src/qff/evaluator.py) reads the settings from this file.
 
-status: PROPOSED   # becomes APPROVED, with date and changes, before any code uses it
+status: APPROVED
+approved: "Carlos, Nov 28, 2026"
+
+# ------------------------------------------------------------------ decisions
+step0_count:
+  what: "moving TEST segments per terrain with 2.0 <= distance_m <= 3.0, reading only identifier columns and distance_m (no current, no charge)"
+  when: "Nov 28, 15:13 CST, before C2 and C3 were settled here. Carlos had written the C2 and C3 rules and the stop condition in the same message, before seeing the counts; the rules were not changed afterwards"
+  script: scripts/count_reference_band.py      # commits f47af75 (code), c5de171 (counts)
+  output: results/dev/reference_band_counts.csv
+  band_segments: {ASPHALT: 9, FLOORING: 32, ICE: 25, SANDY_LOAM: 1, SNOW: 8}
+  band_recordings: {ASPHALT: 2, FLOORING: 3, ICE: 3, SANDY_LOAM: 1, SNOW: 3}
+  consequence: "no terrain has zero band segments, so no mission is made not scorable; sandy loam is WEAK"
+
+decisions:            # Carlos's answers to the choices of 6852e61
+  C1: "CHANGED: primary statistic = total charge / total distance over the reference segments; median is a sensitivity (the mean sensitivity is dropped)"
+  C2: "CHANGED: primary segments = moving test segments in the 2.0 to 3.0 m band; the all-moving median is a sensitivity. Reason: the reference must describe the same traversal the mission plans (0.25 m/s and the duration assumption). Disclosed: the budgets were set from interim rates that used all speeds"
+  C3: "approved: WEAK below 5 segments or 2 recordings; no fallback to training or validation data; a mission using a terrain with zero reference segments is not scorable, reported and never removed silently"
+  C4: approved
+  C5: "CHANGED: C_opt is undefined when no route is feasible under reference, so formula (3) does not cover those missions. Primary R is over missions where C_opt exists; infeasible ones are counted and listed. Sensitivities, ours: r = 0 and r = 1 for a correct 'no route'"
+  C6: approved
+  C7: "approved, with exact classical control to QAOA labelled an optimality gap, not savings"
+  C8: approved
+  C9: approved
+  C10: approved
+  C11: approved
+  implementation_reading_of_C7: "gap = 100 x (C_QAOA - C_exact) / C_exact (positive = QAOA dearer), given twice: with predicted costs, where exact is the optimum and the gap cannot be negative, and with reference costs, where it can be negative"
 
 # ------------------------------------------------------------------ what was known
 # Disclosure: seen when this was written.
@@ -19,7 +44,7 @@ already_seen:
   - "training-only interim rates (median charge per metre, moving segments) against the frozen rates: asphalt 7.93 vs 31.42, ice 16.66 vs 26.49, snow 35.27 vs 44.56, sandy loam 30.07 vs 30.77, flooring 25.65 vs 24.31 A·s/m"
   - "exploratory per-terrain current and charge per metre over ALL recordings, before any split existed (report section 3.6)"
   - "interim-cost routes and budgets of ALL missions, test ones included: they set the budgets when the scenarios were generated (results/dev/grid_scenarios.csv); the showcase was also run once with QAOA on interim costs"
-  - "segment COUNTS per terrain and split, test included (report section 3). No test reference rate, test error or test route under predicted costs had been computed"
+  - "segment COUNTS per terrain and split, test included (report section 3 and step0_count). No test reference rate, test error or test route under predicted costs had been computed"
 
 # ------------------------------------------------------------------ configurations
 configurations:
@@ -32,12 +57,13 @@ configurations:
   proposed:
     cost: predicted          # identical edge costs to classical_control
     planner: "frozen QAOA (configs/qaoa.yaml, frozen at 4fba9b0), answer = route A"
-beside_the_proposed_never_instead_of_it: [QAOA route B, uniform random control]
+beside_the_proposed_never_instead_of_it:
+  [beside_route_b, beside_random_final_shots, beside_random_total_shots]
 
 predicted_cost:
   source: configs/predictor.yaml     # forest_td, frozen at 42b8583; rate x length
 
-distance_cost:                       # choice C9
+distance_cost:                       # C9
   model: "charge = a + b x distance, least squares on moving TRAINING segments (candidate 'distance')"
   rate_As_per_m: 29.576124           # (a + b x 2.5 m) / 2.5 m, same for every terrain; edge = rate x length
   computed_in: results/dev/predictor_edge_rates.csv
@@ -51,29 +77,27 @@ constraints_for_all:
 
 # ------------------------------------------------------------------ reference cost
 reference_cost:
-  stand_for: "our reference (not a ground truth): charge per metre measured on recordings no model was fitted or selected on"
+  stand_for: "our reference (not a ground truth): charge per metre at about the planned speed, on recordings no model was fitted or selected on"
   computed: "only in stage 9, after the evaluator is frozen and the test routes are saved and committed"
-  segments: "TEST-split segments (manifests/split.csv), MIXED included, with moving = true"
-  moving_filter: "distance_m >= 0.5 (configs/data.yaml), the same flag used to fit the predictor"
+  segments: "TEST-split segments (manifests/split.csv), MIXED included, with moving = true (distance_m >= 0.5, configs/data.yaml)"
   edge: "reference rate of the terrain x edge length"
-  speed_filter: none                 # choice C2
-  primary_statistic: median          # choice C1: median over segments of (charge_As / distance_m)
-  sensitivity:                       # declared now; never replaces the primary result
-    - name: mean
-      rule: "mean over the same segments of (charge_As / distance_m)"
-    - name: near_planning_speed      # choice C2
-      rule: "median over moving test segments with 2.0 <= distance_m <= 3.0 (0.2 to 0.3 m/s)"
-      if_a_terrain_has_none: "report 'not available'; missions that need it are not scored in this table"
-  too_few_segments:                  # choice C3
-    report_for_every_terrain: [segments, recordings, rate]
-    weak_if: "fewer than 5 segments OR fewer than 2 recordings"
-    weak_rate: "used, flagged WEAK in every table; missions and routes that use that terrain are marked"
-    zero_segments: "no rate. Routes using the terrain get no reference cost; missions with an allowed edge of it have no C-opt and are reported as not scorable. R over all M is then 'not computable'; a value over scorable missions may be shown, labelled"
-    never: [validation data, training data, interim rates, another terrain's rate, a changed distance filter]
+  band_m: [2.0, 3.0]                 # both ends included: 0.2 to 0.3 m/s over a 10 s window
+  variants:                          # the FIRST is the primary result; the others never replace it
+    - {name: primary, segments: band, statistic: ratio_of_totals}
+    - {name: median_band, segments: band, statistic: median}              # C1 sensitivity
+    - {name: median_all_moving, segments: all_moving, statistic: median}  # C2 sensitivity
+  statistics:
+    ratio_of_totals: "sum of charge_As / sum of distance_m over the segments"
+    median: "median over the segments of (charge_As / distance_m)"
+  weak_if: {segments_below: 5, recordings_below: 2}    # C3: either one is enough
+  weak_rate: "used, flagged WEAK in every table; missions and routes that use that terrain are marked"
+  zero_segments: "no rate. A mission with an allowed edge of that terrain is NOT SCORABLE: listed, counted, left out of every R and every pair. Routes using the terrain get no reference cost"
+  never: [validation data, training data, interim rates, another terrain's rate, a changed distance filter or band]
 
 # ------------------------------------------------------------------ judging a route
 judging:
-  reference_optimum: "exact search with reference costs under the same constraints (C-opt)"
+  reference_optimum: "exact search with reference costs under the same constraints (C_opt)"
+  mission_status: [reference_feasible, reference_infeasible, not_scorable]
   returned_route_fields: [mission, configuration, seed, node_sequence, edges, predicted_cost_As,
                           reference_cost_As, distance_m, duration_s, violations, cost_label]
   violations:
@@ -82,34 +106,43 @@ judging:
     new: {over_budget_reference: "budget exceeded under reference"}
   valid_under_predictions: "no decoder violation, using the planner's own costs"
   valid_under_reference: "route rules and time limit met, AND reference cost <= usable budget"
-  valid_for_savings_and_R: valid_under_reference     # choice C4
+  valid_for_savings_and_R: valid_under_reference     # C4
   missing_route:
-    kinds: ["no feasible route under the planner's costs", "QAOA: no valid sample (invalid, no repair)"]
-    note: "a returned route is never repaired"
+    kinds: ["no feasible route", "no valid sample"]
+    note: "'no feasible route': none exists under the planner's costs. 'no valid sample': QAOA measured no valid route although one exists. A returned route is never repaired"
 
 savings:                             # formula (2): 100 x (C_reference - C_proposed) / C_reference
   C_are: "reference costs of the two returned routes"
-  pairs:                             # choice C7; (reference method, compared method)
+  pairs:                             # C7: [reference method, compared method]
     - [simple_reference, proposed]             # headline
     - [simple_reference, classical_control]
-    - [classical_control, proposed]
   matched: "both routes returned and valid under reference, and C_reference > 0"
   aggregate: "list every mission; per seed the mean over matched missions with n; then mean and sample std over seeds"
   if_no_matched_mission: "not defined (never 0)"
 
+optimality_gap:                      # C7: NOT savings
+  pair: [classical_control, proposed]
+  formula: "100 x (C_QAOA - C_exact) / C_exact"
+  with_predicted_costs: "both routes returned; cannot be negative (exact is the optimum)"
+  with_reference_costs: "both routes valid under reference; can be negative"
+  aggregate: "as for savings"
+
 score_R:                             # formula (3): (100 / M) x sum r(i)
   r: "C_opt / C_route if the route is valid under reference; 0 if invalid or missing"
-  missions:                          # choice C6
-    primary: [grid3x3_s23_m0, grid3x3_s23_m1, grid3x3_s23_m2, grid3x3_s23_m3,
-              grid3x3_s37_m0, grid3x3_s37_m1, grid3x3_s37_m2, grid3x3_s37_m3, showcase]
+  missions:                          # C6, the same list as configs/mission_split.yaml: test
+    test: [grid3x3_s23_m0, grid3x3_s23_m1, grid3x3_s23_m2, grid3x3_s23_m3,
+           grid3x3_s37_m0, grid3x3_s37_m1, grid3x3_s37_m2, grid3x3_s37_m3, showcase]
     validation: "reported separately, labelled as used for development"
-  mission_with_no_reference_feasible_route: "r = 0 and stays in M (literal reading)"   # choice C5
-  extra_ours: "R over reference-feasible missions only, labelled as our addition, with its count"
+  variants:                          # C5
+    - {name: primary, M: "scorable missions where C_opt exists", infeasible: "left out, counted and listed"}
+    - {name: ours_infeasible_r0, M: "all scorable missions", infeasible: "r = 0"}
+    - {name: ours_correct_no_route_r1, M: "all scorable missions", infeasible: "r = 1 if no route is returned, else 0"}
+  if_M_is_0: "not defined"
   weights: "none: each mission 1/M"
 
 # ------------------------------------------------------------------ tables
 tables:
-  reference_scores: "reference-feasible and reference-infeasible missions in separate tables (same split for all configurations), with a column saying whether each planner's own costs allow any route"
+  reference_scores: "reference-feasible, reference-infeasible and not-scorable missions in separate tables (the same split for all configurations), with a column saying whether each planner's own costs allow any route"
   planner_scores: "QAOA optimum, gap and correctness: missions feasible and infeasible under PREDICTED costs in separate tables; on infeasible ones 'correct' is automatic"
   counts: "valid missions / total under predictions and under reference, and each violation type"
   every_mission: "all missions listed, including invalid and missing routes"
@@ -124,7 +157,7 @@ prediction:
   target: "charge_As per 10 s segment (A·s, presumed). Not energy"
   models: [mean, distance, forest_td]      # two baselines and the frozen model, fit on moving training segments
   predicted_at: "the segment's own distance_m (measured, a stand-in for the planned distance), as in validation scoring"
-  evaluation_sets:                          # choice C8
+  evaluation_sets:                          # C8
     official: "all test segments"
     also: "moving test segments (the pre-registered primary subset of the selection)"
   metrics: "MAE and RMSE with n, overall and per terrain; per seed, then mean and sample std"
@@ -133,11 +166,11 @@ prediction:
     y: "predicted charge_As (A·s, presumed), mean over the seeds"
     marks: "colour = terrain; filled = moving, hollow = not moving; line y = x"
     legend: "MAE, RMSE and n per terrain"
-  per_route_plot:                           # choice C10
+  per_route_plot:                           # C10
     points: "every route within the time limit of each scored mission; returned routes marked"
-    x: "reference route cost (A·s, presumed)"
+    x: "reference route cost, primary variant (A·s, presumed)"
     y: "predicted route cost (A·s, presumed)"
-    marks: "line y = x, usable budgets noted in the table"
+    marks: "line y = x; usable budgets are listed in the missions table"
 
 # ------------------------------------------------------------------ protocol
 protocol:
@@ -147,19 +180,17 @@ protocol:
     - "freeze evaluator code and this file; record the commit"
     - "plan the test missions with all configurations (QAOA seeds 11, 23, 37); save and commit the routes"
     - "only then compute the test reference rates, errors, scores and plots"
-  rerun_of_run_all:                         # choice C11
-    conflict: "stage 8b asks for no test computation and no QAOA, and also for a run_all rerun. run_all recomputes already committed INTERIM-cost outputs for test missions and the showcase (steps 3, 4, 6) and runs one development QAOA run on validation m1 (step 5); its unit tests run QAOA on tiny graphs"
-    proposed: "allow it as a byte-for-byte reproduction that adds no new information; the guard covers the new evaluator and plot scripts"
-  dev_stand_in: "before stage 9, reference rates come from VALIDATION segments, labelled reference_dev_validation; a pipeline check, not a result"
+  rerun_of_run_all: "C11: allowed as a byte-for-byte reproduction that adds no new information. run_all recomputes committed INTERIM-cost outputs for test missions and the showcase (steps 3, 4, 6), runs one development QAOA run on validation m1 (step 5), and its unit tests run QAOA on tiny graphs"
+  dev_stand_in: "before stage 9, reference rates come from VALIDATION segments with the same rules, labelled reference_dev_validation; a pipeline check, not a result"
   worked_example: "the validation mission of report section 8 is also scored with the stage 9 reference rates, shown apart from test results"
 
 # ------------------------------------------------------------------ known weaknesses
 known_weaknesses:
-  - "Speed mismatch. The predictor answers for 0.25 m/s (2.5 m in 10 s). The primary reference uses moving segments at any speed, and charge per metre falls when the robot drives faster. On TRAINING data the same statistic differs from the frozen rate by about 4 times on asphalt (7.93 vs 31.42 A·s/m)"
-  - "Budgets were set from interim costs, the same statistic (median charge per metre) on training data. Reference costs may therefore sit closer to the budgets' scale than predicted costs do"
-  - "The reference is itself one rate per terrain: no turning at nodes, no speed, no variation along an edge. It is a measured-data reference, not the true cost of a constructed edge"
-  - "Thin test data. By subtraction of committed counts (report section 3), sandy loam has 1 moving test segment (13 segments, 12 below the filter). Others: asphalt 31, flooring 50, ice 33, snow 32 moving"
-  - "Test asphalt is mostly the single MIXED recording (22 of 33 segments)"
+  - "Sandy loam: the whole test reference rests on ONE 10 s segment of one recording (WEAK). Every mission that can use a sandy loam edge depends on it"
+  - "Other test band counts are small too: asphalt 9 segments from 2 recordings (8 from the single MIXED recording), snow 8 from 3"
+  - "Budgets were set from interim costs: median charge per metre of moving TRAINING segments at all speeds. The primary reference uses a speed band, so budgets and reference costs are not on the same basis. On training data the all-speed asphalt rate is about a quarter of the frozen rate (7.93 vs 31.42 A·s/m)"
+  - "The band selects segments by how far they drove. Distance is built from the absolute forward wheel speed, so a segment in the band may still include turning or reversing"
+  - "The reference is itself one rate per terrain: no turning at nodes, no variation along an edge. It is a measured-data reference, not the true cost of a constructed edge"
   - "Predictor: flooring is extrapolated (no moving training flooring segment reaches 2.5 m, the longest is 2.36 m); asphalt and ice between 2 and 3 m each come from ONE training recording (asphalt 2 segments, ice 39); forest rates jump when the planning distance changes (snow 37.1 to 47.1 A·s/m from 2.3 to 2.4 m)"
-  - "Validation m0 and m3 are infeasible under predicted costs: on such missions a correct 'no route' answer is automatic, yet it scores r = 0 if the mission is feasible under reference costs"
+  - "Validation m0 and m3 are infeasible under predicted costs: on such missions a correct 'no route' answer is automatic, yet r = 0 if the mission is feasible under reference costs"
   - "Current units are presumed amperes. Charge is not energy"
