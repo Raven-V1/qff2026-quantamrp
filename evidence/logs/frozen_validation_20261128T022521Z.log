@@ -1,0 +1,68 @@
+Frozen planner, VALIDATION missions, INTERIM costs, constructed scenario, not a real geographic path.
+commit 198153d, dirty False
+grid3x3_s11_m0 seed 11: route A I H E D A B, gap 0.00 %, 14.5 s
+grid3x3_s11_m0 seed 23: route A I H E D A B, gap 0.00 %, 16.4 s
+grid3x3_s11_m0 seed 37: route A I H E D A B, gap 0.00 %, 19.7 s
+grid3x3_s11_m1 seed 11: route A I H E D A, gap 0.00 %, 14.3 s
+grid3x3_s11_m1 seed 23: route A I H E D A, gap 0.00 %, 16.5 s
+grid3x3_s11_m1 seed 37: route A I H E D A, gap 0.00 %, 17.0 s
+grid3x3_s11_m2 seed 11: route A I H G D, gap 0.00 %, 12.2 s
+grid3x3_s11_m2 seed 23: route A I H G D, gap 0.00 %, 13.8 s
+grid3x3_s11_m2 seed 37: route A I H G D, gap 0.00 %, 17.5 s
+grid3x3_s11_m3 seed 11: route A I H E D A, gap 0.00 %, 13.0 s
+grid3x3_s11_m3 seed 23: route A I H E D A, gap 0.00 %, 13.8 s
+grid3x3_s11_m3 seed 37: route A I H E D A, gap 0.00 %, 16.2 s
+
+Every run:
+       mission  seed             method  shots   valid  A opt  A gap %  B opt  B gap %  P(opt)  cost pref
+grid3x3_s11_m0    11               qaoa   4096 0.01001      1  0.00000      1  0.00000 0.00610    0.97246
+grid3x3_s11_m0    11 random_final_shots   4096 0.00073      1  0.00000      0 28.68689 0.00024    1.04181
+grid3x3_s11_m0    11 random_total_shots 172032 0.00027      1  0.00000      1  0.00000 0.00015    0.98909
+grid3x3_s11_m0    23               qaoa   4096 0.02441      1  0.00000      1  0.00000 0.01270    0.99498
+grid3x3_s11_m0    23 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m0    23 random_total_shots 212992 0.00030      1  0.00000      0 28.68689 0.00015    1.00392
+grid3x3_s11_m0    37               qaoa   4096 0.01489      1  0.00000      0 28.68689 0.00659    1.01439
+grid3x3_s11_m0    37 random_final_shots   4096 0.00024      0 28.68689      0 28.68689 0.00000    1.12544
+grid3x3_s11_m0    37 random_total_shots 245760 0.00028      1  0.00000      0 28.68689 0.00013    1.00738
+grid3x3_s11_m1    11               qaoa   4096 0.00903      1  0.00000      1  0.00000 0.00513    0.99053
+grid3x3_s11_m1    11 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m1    11 random_total_shots 163840 0.00022      1  0.00000      1  0.00000 0.00013    0.98833
+grid3x3_s11_m1    23               qaoa   4096 0.00024      1  0.00000      1  0.00000 0.00024    0.92995
+grid3x3_s11_m1    23 random_final_shots   4096 0.00024      1  0.00000      1  0.00000 0.00024    0.92995
+grid3x3_s11_m1    23 random_total_shots 192512 0.00029      1  0.00000      1  0.00000 0.00017    0.98999
+grid3x3_s11_m1    37               qaoa   4096 0.00073      1  0.00000      1  0.00000 0.00049    0.97665
+grid3x3_s11_m1    37 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m1    37 random_total_shots 225280 0.00022      1  0.00000      1  0.00000 0.00012    0.99285
+grid3x3_s11_m2    11               qaoa   4096 0.03979      1  0.00000      0 15.95383 0.01855    1.00499
+grid3x3_s11_m2    11 random_final_shots   4096 0.00024      0 15.95383      0 15.95383 0.00000    1.07388
+grid3x3_s11_m2    11 random_total_shots 184320 0.00029      1  0.00000      0 15.95383 0.00012    1.01368
+grid3x3_s11_m2    23               qaoa   4096 0.06763      1  0.00000      0 15.95383 0.02515    1.01894
+grid3x3_s11_m2    23 random_final_shots   4096 0.00122      1  0.00000      1  0.00000 0.00073    0.98522
+grid3x3_s11_m2    23 random_total_shots 237568 0.00028      1  0.00000      0 15.95383 0.00013    1.00224
+grid3x3_s11_m2    37               qaoa   4096 0.03101      1  0.00000      1  0.00000 0.01636    0.99593
+grid3x3_s11_m2    37 random_final_shots   4096 0.00024      0 15.95383      0 15.95383 0.00000    1.07388
+grid3x3_s11_m2    37 random_total_shots 262144 0.00018      1  0.00000      1  0.00000 0.00010    0.99214
+grid3x3_s11_m3    11               qaoa   4096 0.01929      1  0.00000      1  0.00000 0.01929          -
+grid3x3_s11_m3    11 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m3    11 random_total_shots 163840 0.00021      1  0.00000      1  0.00000 0.00021          -
+grid3x3_s11_m3    23               qaoa   4096 0.02026      1  0.00000      1  0.00000 0.02026          -
+grid3x3_s11_m3    23 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m3    23 random_total_shots 221184 0.00033      1  0.00000      1  0.00000 0.00033          -
+grid3x3_s11_m3    37               qaoa   4096 0.03369      1  0.00000      1  0.00000 0.03369          -
+grid3x3_s11_m3    37 random_final_shots   4096 0.00000      0        -      0        - 0.00000          -
+grid3x3_s11_m3    37 random_total_shots 241664 0.00022      1  0.00000      1  0.00000 0.00022          -
+
+All 12 runs, mean (sample std, number of runs it rests on):
+  route_a_found        qaoa: 1.00000 (0.00000, n=12) | random_final_shots: 0.50000 (0.52223, n=12) | random_total_shots: 1.00000 (0.00000, n=12)
+  route_a_optimum      qaoa: 1.00000 (0.00000, n=12) | random_final_shots: 0.25000 (0.45227, n=12) | random_total_shots: 1.00000 (0.00000, n=12)
+  route_a_gap_percent  qaoa: 0.00000 (0.00000, n=12) | random_final_shots: 10.09909 (12.00031, n=6) | random_total_shots: 0.00000 (0.00000, n=12)
+  route_b_optimum      qaoa: 0.75000 (0.45227, n=12) | random_final_shots: 0.16667 (0.38925, n=12) | random_total_shots: 0.66667 (0.49237, n=12)
+  route_b_gap_percent  qaoa: 5.04955 (9.65784, n=12) | random_final_shots: 14.88024 (12.85609, n=6) | random_total_shots: 7.44012 (11.64107, n=12)
+  p_optimum            qaoa: 0.01371 (0.01033, n=12) | random_final_shots: 0.00010 (0.00022, n=12) | random_total_shots: 0.00016 (0.00006, n=12)
+  cost_preference      qaoa: 0.98876 (0.02691, n=9) | random_final_shots: 1.03836 (0.07028, n=6) | random_total_shots: 0.99774 (0.00925, n=9)
+  valid_fraction       qaoa: 0.02258 (0.01887, n=12) | random_final_shots: 0.00024 (0.00038, n=12) | random_total_shots: 0.00026 (0.00005, n=12)
+
+Cost preference leaves out missions whose valid routes cost the same. Below 1 favours cheaper routes.
+peak process memory 0.25 GiB
+Run record: evidence/runs/20261128T022521Z_run_frozen_validation.json
+[watchdog] exit code 0, wall 241.8 s, peak process memory 0.25 GiB, peak session memory 1.23 GiB, stopped: no
