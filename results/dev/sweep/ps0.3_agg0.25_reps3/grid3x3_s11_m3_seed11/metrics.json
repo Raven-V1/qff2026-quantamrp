@@ -6,8 +6,8 @@
   "valid_fraction": 0.103271484375,
   "optimum_route": "I H E D A",
   "optimum_cost_As": 677.85456,
-  "optimum_shots": 156,
-  "p_optimum": 0.0380859375,
+  "optimum_shots": 423,
+  "p_optimum": 0.103271484375,
   "route_a": {
     "found": true,
     "route": "I H E D A",
@@ -22,11 +22,11 @@
     "cost_As": 677.85456,
     "shots": 267,
     "gap_percent": 0.0,
-    "is_optimum": false
+    "is_optimum": true
   },
   "valid_routes_total": 2,
   "valid_routes_sampled": 2,
-  "optimum_rank": 2,
+  "optimum_rank": 1,
   "cost_preference": 0.9999999999999998,
   "routes": [
     {

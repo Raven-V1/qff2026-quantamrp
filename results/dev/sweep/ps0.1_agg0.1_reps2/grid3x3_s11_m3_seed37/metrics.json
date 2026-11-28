@@ -6,8 +6,8 @@
   "valid_fraction": 0.035400390625,
   "optimum_route": "I H E D A",
   "optimum_cost_As": 677.85456,
-  "optimum_shots": 73,
-  "p_optimum": 0.017822265625,
+  "optimum_shots": 145,
+  "p_optimum": 0.035400390625,
   "route_a": {
     "found": true,
     "route": "I H E D A",

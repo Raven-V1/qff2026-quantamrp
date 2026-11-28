@@ -1,0 +1,24 @@
+Sweep on validation missions only, INTERIM costs, constructed scenario, not a real geographic path.
+commit 785742c, dirty False, 216 runs requested
+Rescored 216 saved runs (no QAOA). metrics.json changed: grid3x3_s11_m0 0, grid3x3_s11_m1 0, grid3x3_s11_m2 0, grid3x3_s11_m3 50
+
+VALIDATION missions, constructed scenarios, INTERIM costs. Means over 12 runs per row.
+Cost pref and optimum share leave out missions whose valid routes cost the same: grid3x3_s11_m3.
+
+Top 5 by the pre-registered rule:
+Empty DataFrame
+Columns: [rank, setting, QUBO ok, B opt, P(opt), cost pref, opt share, valid, A opt, time s]
+Index: []
+
+Current setting and random control:
+ rank            setting  QUBO ok  B opt  P(opt)  cost pref  opt share  valid  A opt  time s
+ <NA> ps1.0_agg1.0_reps2        3 0.5000  0.0106     1.0077     0.4342 0.0182 0.8333 13.3352
+ <NA> random_final_shots     <NA> 0.1667  0.0001     1.0384     0.3222 0.0002 0.2500       -
+ <NA> random_total_shots     <NA> 0.7500  0.0002     0.9992     0.5066 0.0003 1.0000       -
+
+Rejected (QUBO minimum invalid on some mission): ps0.1_agg0.1_reps2 (2/4 valid), ps0.1_agg0.1_reps3 (2/4 valid), ps0.1_agg0.25_reps2 (2/4 valid), ps0.1_agg0.25_reps3 (2/4 valid), ps0.1_agg1.0_reps2 (2/4 valid), ps0.1_agg1.0_reps3 (2/4 valid), ps0.3_agg0.1_reps2 (3/4 valid), ps0.3_agg0.1_reps3 (3/4 valid), ps0.3_agg0.25_reps2 (3/4 valid), ps0.3_agg0.25_reps3 (3/4 valid), ps0.3_agg1.0_reps2 (3/4 valid), ps0.3_agg1.0_reps3 (3/4 valid), ps1.0_agg0.1_reps2 (3/4 valid), ps1.0_agg0.1_reps3 (3/4 valid), ps1.0_agg0.25_reps2 (3/4 valid), ps1.0_agg0.25_reps3 (3/4 valid), ps1.0_agg1.0_reps2 (3/4 valid), ps1.0_agg1.0_reps3 (3/4 valid)
+Order if the equal-cost mission were counted in tie break 2: unchanged
+
+0 runs made, 0 skipped, 1.1 minutes, peak process memory 0.20 GiB, run commits: 34574dc
+NOTE: uncommitted changes in the repo; this run is not tied to a clean commit.
+Run record: evidence/runs/20261128T020412Z_sweep_qaoa.json
