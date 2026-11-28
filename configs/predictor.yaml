@@ -1,4 +1,6 @@
-# Final cost predictor, chosen by Carlos on Nov 28, 2026. Do not edit.
+# FROZEN at commit 42b8583, Nov 28, 2026, chosen by Carlos. Cost predictor, do not edit.
+# (That commit holds the frozen code and settings; this line was added right after.)
+#
 #
 # How it was chosen: the rule pre-registered in configs/predictor_selection.yaml
 # (committed in c54e571, changed once BEFORE scoring in b231e30), scored on
