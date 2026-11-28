@@ -1,0 +1,60 @@
+# Final cost predictor, chosen by Carlos on Nov 28, 2026. Do not edit.
+#
+# How it was chosen: the rule pre-registered in configs/predictor_selection.yaml
+# (committed in c54e571, changed once BEFORE scoring in b231e30), scored on
+# VALIDATION segments at commit 90f68e2 (outputs in da75f61). It picked
+# forest_td: MAE 8.3761 +/- 0.0468 A·s over seeds 11, 23, 37 on 74 moving
+# validation segments. No test segment was read.
+#
+# Known limits (report section 5): flooring is beyond the training distances,
+# asphalt near 2.5 m rests on very few segments, and the rates change sharply if
+# the planned speed changes. These rates hold ONLY for the speed and window below.
+#
+# Seed handling: the forest is fitted once per official seed, and the edge rate
+# of a terrain is the MEAN of the three rates over seeds 11, 23, 37.
+#
+# Cost proxy: charge_As (A·s, presumed units). Not energy.
+model: forest_td
+inputs: [terrain, distance_m]
+target: charge_As
+fit_on: moving training segments
+settings: {n_estimators: 300, min_samples_leaf: 3}
+seeds: [11, 23, 37]
+planned_speed_mps: 0.25
+window_s: 10.0                # the model is asked about speed x window = 2.5 m
+segments_sha256: 456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317
+
+# THE FROZEN VALUES, A·s per metre: edge cost = rate of the terrain x edge length.
+rate_As_per_m:
+  ASPHALT:    31.421808
+  FLOORING:   24.307570
+  ICE:        26.485002
+  SANDY_LOAM: 30.772977
+  SNOW:       44.558164
+
+# For information: the rate of each seed, and their sample standard deviation.
+per_seed_rate_As_per_m:
+  11:
+    ASPHALT:    31.811288
+    FLOORING:   24.384271
+    ICE:        26.536966
+    SANDY_LOAM: 30.799158
+    SNOW:       44.226093
+  23:
+    ASPHALT:    31.735450
+    FLOORING:   24.179496
+    ICE:        26.449559
+    SANDY_LOAM: 30.714335
+    SNOW:       44.810491
+  37:
+    ASPHALT:    30.718685
+    FLOORING:   24.358941
+    ICE:        26.468481
+    SANDY_LOAM: 30.805438
+    SNOW:       44.637906
+rate_std_As_per_m:
+  ASPHALT:    0.610102
+  FLOORING:   0.111636
+  ICE:        0.045986
+  SANDY_LOAM: 0.050882
+  SNOW:       0.300249
