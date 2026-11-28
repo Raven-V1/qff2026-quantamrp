@@ -1,0 +1,23 @@
+freeze c0f3bd1, routes 92ed045, HEAD 92ed045, on origin: 92ed045
+segment split read for reference costs: TEST (174 segments), label reference_test
+missions read: grid3x3_s23_m0, grid3x3_s23_m1, grid3x3_s23_m2, grid3x3_s23_m3, grid3x3_s37_m0, grid3x3_s37_m1, grid3x3_s37_m2, grid3x3_s37_m3, showcase
+Constructed scenario, not a real geographic path. commit 92ed045, dirty False
+
+Reference rates (A·s per metre), all variants. WEAK: fewer than 5 segments or 2 recordings
+        reference    terrain  segments  recordings  rate_As_per_m  available  weak
+          primary    ASPHALT         9           2      30.226660       True False
+          primary   FLOORING        32           3      25.457745       True False
+          primary        ICE        25           3      21.736419       True False
+          primary SANDY_LOAM         1           1      36.683506       True  True
+          primary       SNOW         8           3      46.768885       True False
+      median_band    ASPHALT         9           2      23.078381       True False
+      median_band   FLOORING        32           3      22.855047       True False
+      median_band        ICE        25           3      22.186944       True False
+      median_band SANDY_LOAM         1           1      36.683506       True  True
+      median_band       SNOW         8           3      46.430750       True False
+median_all_moving    ASPHALT        31           3      19.056366       True False
+median_all_moving   FLOORING        50           4      32.371946       True False
+median_all_moving        ICE        33           4      22.664613       True False
+median_all_moving SANDY_LOAM         1           1      36.683506       True  True
+median_all_moving       SNOW        32           5      37.650487       True False
+Run record: evidence/runs/20261128T224059Z_evaluate_routes.json

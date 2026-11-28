@@ -1,0 +1,16 @@
+reference,terrain,segments,recordings,rate_As_per_m,available,weak,reference_label
+primary,ASPHALT,9,2,30.22666,True,False,reference_test
+primary,FLOORING,32,3,25.457745,True,False,reference_test
+primary,ICE,25,3,21.736419,True,False,reference_test
+primary,SANDY_LOAM,1,1,36.683506,True,True,reference_test
+primary,SNOW,8,3,46.768885,True,False,reference_test
+median_band,ASPHALT,9,2,23.078381,True,False,reference_test
+median_band,FLOORING,32,3,22.855047,True,False,reference_test
+median_band,ICE,25,3,22.186944,True,False,reference_test
+median_band,SANDY_LOAM,1,1,36.683506,True,True,reference_test
+median_band,SNOW,8,3,46.43075,True,False,reference_test
+median_all_moving,ASPHALT,31,3,19.056366,True,False,reference_test
+median_all_moving,FLOORING,50,4,32.371946,True,False,reference_test
+median_all_moving,ICE,33,4,22.664613,True,False,reference_test
+median_all_moving,SANDY_LOAM,1,1,36.683506,True,True,reference_test
+median_all_moving,SNOW,32,5,37.650487,True,False,reference_test
