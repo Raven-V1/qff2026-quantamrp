@@ -60,12 +60,12 @@ def rel(path: Path) -> str:
 
 
 def row_for(mission: str, seed: int, method: str, shots: int, m: dict,
-            runtime_s: float | None) -> dict:
+            runtime_s: float | None, cost_label: str = COST_LABEL) -> dict:
     """One line of runs.csv from one metrics result."""
     return {
         "mission": mission, "seed": seed, "method": method,
         "method_note": "quantum planner, final measurement" if method == "qaoa" else CONTROL_NOTE,
-        "cost_label": COST_LABEL, "note": SCENARIO_NOTE, "shots": shots,
+        "cost_label": cost_label, "note": SCENARIO_NOTE, "shots": shots,
         "valid_shots": m["valid_shots"], "valid_fraction": m["valid_fraction"],
         "optimum_shots": m["optimum_shots"], **optimum_scores(m),
         "route_a_found": int(m["route_a"]["found"]), "route_a": m["route_a"]["route"],
@@ -83,7 +83,7 @@ def row_for(mission: str, seed: int, method: str, shots: int, m: dict,
     }
 
 
-def summary_rows(runs: pd.DataFrame) -> list[dict]:
+def summary_rows(runs: pd.DataFrame, cost_label: str = COST_LABEL) -> list[dict]:
     """Per method: over all runs first ("all"), then mission by mission.
 
     Route quality (found, optimum, gap, P(optimum), ...) is averaged over runs on
@@ -96,7 +96,7 @@ def summary_rows(runs: pd.DataFrame) -> list[dict]:
         for method in METHODS:
             own = runs[(runs["method"] == method)
                        & ((scope == "all") | (runs["mission"] == scope))]
-            row = {"missions": scope, "method": method, "cost_label": COST_LABEL,
+            row = {"missions": scope, "method": method, "cost_label": cost_label,
                    "note": SCENARIO_NOTE, "n_runs": len(own)}
             feasible = own[own["feasibility"] != NO_FEASIBLE_ROUTE]
             for name in AVERAGED:

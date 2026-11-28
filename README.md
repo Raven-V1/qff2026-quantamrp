@@ -64,11 +64,33 @@ This runs, in order, stopping at the first failure:
 | 8. Predicted edge costs (validation missions) | `python scripts/predicted_costs.py` | `results/dev/predicted_edge_costs.csv`, `results/dev/predicted_routes_validation.csv`, `results/dev/cost_sensitivity_validation.csv` |
 | 9. Exhaustive check, predicted costs | `python scripts/check_exhaustive.py --costs predicted` | `results/dev/frozen_validation/exhaustive_check_predicted.json` (runs no QAOA) |
 | Optional: report numbers, section 5 | `python scripts/report_numbers_predictor.py` | tables inside `report/sections/05_predictive_model.md` |
-| 10+. Evaluation on test missions | TBD | TBD |
+| 10. Evaluator pipeline check (validation only) | `python scripts/plan_missions.py`, `python scripts/evaluate_routes.py`, `python scripts/plot_pred_vs_ref.py` | `results/dev/evaluator/` (distance reference and exact classical control only, no QAOA; reference rates from validation segments, labelled `reference_dev_validation`; a check that the pipeline works, **not a result**) |
+| Optional: counts behind the reference definition | `python scripts/count_reference_band.py` | `results/dev/reference_band_counts.csv` (segment counts only, reads no current or charge) |
+| Evaluation on test missions (stage 9) | run by hand, see below | `results/test/` (TBD) |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
 
 Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second machine (Python 3.13, newer numpy, pandas and scikit-learn) as on the development laptop (Python 3.12).
+
+## Evaluation on the test missions (stage 9, run once)
+
+The definitions are in `configs/evaluator.yaml` (approved before anything was scored) and `docs/challenge_definitions.md`. Without the `--stage9` flag the planning, evaluation and plot scripts refuse test missions and test segments. With it, the git tree must be clean, the routes must be committed before any reference cost is computed, and existing results are never overwritten. In this order:
+
+```bash
+python scripts/plan_missions.py --stage9          # test missions, three configurations, QAOA seeds 11, 23, 37
+git add results/test evidence/runs && git commit  # save the routes BEFORE any reference cost
+python scripts/evaluate_routes.py --stage9        # test reference rates, scores, tables
+python scripts/plot_pred_vs_ref.py --stage9       # MAE, RMSE and both figures on test data
+git add results/test evidence/runs && git commit
+```
+
+The worked example (one validation mission, scored with the same test reference rates, kept apart from the test results):
+
+```bash
+python scripts/plan_missions.py --stage9 --missions <validation mission> --out results/test/worked_example
+git add results/test/worked_example evidence/runs && git commit
+python scripts/evaluate_routes.py --stage9 --routes results/test/worked_example/routes.csv
+```
 
 ## Frozen version
 

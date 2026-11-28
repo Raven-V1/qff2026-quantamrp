@@ -47,8 +47,12 @@ def plan(scenario: Scenario, cost: dict, settings: dict, seed: int) -> dict:
 
 
 def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
-                  check: dict | None) -> dict:
-    """The content of summary.json. `check` is the exhaustive check, if one was made."""
+                  check: dict | None, cost_label: str = COST_LABEL) -> dict:
+    """The content of summary.json. `check` is the exhaustive check, if one was made.
+
+    `cost_label` says where `cost` came from. The default is "interim", used by
+    the development scripts; runs on the frozen predictor pass "predicted".
+    """
     run, exact = planned["run"], planned["exact"]
     feasible = exact is not None
     exact_cost = route_cost(exact, cost) if feasible else None
@@ -81,7 +85,7 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
         "note": SCENARIO_NOTE,
         "scenario": scenario.name,
         "seed": seed,
-        "cost_label": COST_LABEL,
+        "cost_label": cost_label,
         "edge_costs_As": {f"{u}>{v}": round(c, 6) for (u, v), c in cost.items()},
         "usable_budget_As": scenario.mission.usable_budget_As,
         "time_limit_s": scenario.mission.time_limit_s,

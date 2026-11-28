@@ -53,7 +53,13 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo
   echo "== 9. exhaustive check with predicted costs"
   python scripts/check_exhaustive.py --costs predicted
-  # Later steps go here once they exist: evaluation on the test missions.
+  echo
+  echo "== 10. evaluator pipeline check, VALIDATION only (no QAOA, dev stand-in reference)"
+  python scripts/plan_missions.py
+  python scripts/evaluate_routes.py
+  python scripts/plot_pred_vs_ref.py
+  # The test missions (stage 9) are NOT part of this script: those commands are
+  # run once, by hand, in the order given in README.md.
 } 2>&1 | tee "$log"
 
 echo "Log saved to $log"
