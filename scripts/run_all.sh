@@ -40,6 +40,9 @@ log="evidence/logs/run_all_$(date -u +%Y%m%dT%H%M%SZ).log"
   echo
   echo "== 5. one development QAOA run (INTERIM costs) against the exact optimum"
   python scripts/run_qaoa.py
+  echo
+  echo "== 6. saved QAOA runs against a uniform random control (no new QAOA runs)"
+  python scripts/compare_qaoa_random.py
   # Later steps go here once they exist: frozen predictor, evaluation on our
   # scenario missions.
 } 2>&1 | tee "$log"
