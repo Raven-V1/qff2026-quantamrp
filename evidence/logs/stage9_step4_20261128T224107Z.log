@@ -1,0 +1,968 @@
+freeze c0f3bd1, routes 92ed045, HEAD 922fcad
+segment split read for reference costs: TEST (174 segments), label reference_test
+missions read: grid3x3_s23_m0, grid3x3_s23_m1, grid3x3_s23_m2, grid3x3_s23_m3, grid3x3_s37_m0, grid3x3_s37_m1, grid3x3_s37_m2, grid3x3_s37_m3, showcase
+Constructed scenario, not a real geographic path. commit 922fcad, dirty False
+
+
+Reference rates (A·s per metre), all variants
+        reference    terrain  segments  recordings  rate_As_per_m  weak
+          primary    ASPHALT         9           2         30.227 False
+          primary   FLOORING        32           3         25.458 False
+          primary        ICE        25           3         21.736 False
+          primary SANDY_LOAM         1           1         36.684  True
+          primary       SNOW         8           3         46.769 False
+      median_band    ASPHALT         9           2         23.078 False
+      median_band   FLOORING        32           3         22.855 False
+      median_band        ICE        25           3         22.187 False
+      median_band SANDY_LOAM         1           1         36.684  True
+      median_band       SNOW         8           3         46.431 False
+median_all_moving    ASPHALT        31           3         19.056 False
+median_all_moving   FLOORING        50           4         32.372 False
+median_all_moving        ICE        33           4         22.665 False
+median_all_moving SANDY_LOAM         1           1         36.684  True
+median_all_moving       SNOW        32           5         37.650 False
+
+Missions, primary reference
+       mission       mission_status optimum_route  optimum_cost_As  usable_budget_As weak_terrains
+grid3x3_s23_m0 reference_infeasible             -                -            1440.0    SANDY_LOAM
+grid3x3_s23_m1 reference_infeasible             -                -             603.0    SANDY_LOAM
+grid3x3_s23_m2 reference_infeasible             -                -            1152.0    SANDY_LOAM
+grid3x3_s23_m3 reference_infeasible             -                -             891.0    SANDY_LOAM
+grid3x3_s37_m0 reference_infeasible             -                -             990.0    SANDY_LOAM
+grid3x3_s37_m1 reference_infeasible             -                -            1683.0    SANDY_LOAM
+grid3x3_s37_m2 reference_infeasible             -                -            1152.0    SANDY_LOAM
+grid3x3_s37_m3   reference_feasible     G D A B C           906.67             990.0    SANDY_LOAM
+      showcase reference_infeasible             -                -            1450.0    SANDY_LOAM
+
+Routes on REFERENCE_FEASIBLE missions, primary reference
+       mission             configuration          seed            status node_sequence  planner_allows_route  predicted_cost_As  cost_forest_td_As  reference_cost_As  distance_m  duration_s violations  valid_forest_td  valid_reference
+grid3x3_s37_m3          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+grid3x3_s37_m3 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                       False            False
+
+Routes on REFERENCE_INFEASIBLE missions, primary reference
+       mission             configuration          seed            status node_sequence  planner_allows_route  predicted_cost_As  cost_forest_td_As  reference_cost_As  distance_m  duration_s            violations  valid_forest_td  valid_reference
+grid3x3_s23_m0          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m0         classical_control deterministic             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0                  proposed            11             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0            beside_route_b            11             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0 beside_random_final_shots            11   no valid sample             -                  True                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m0 beside_random_total_shots            11             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0                  proposed            23             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0            beside_route_b            23             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0 beside_random_final_shots            23             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0 beside_random_total_shots            23             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0                  proposed            37             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0            beside_route_b            37             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m0 beside_random_final_shots            37   no valid sample             -                  True                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m0 beside_random_total_shots            37             route   D A B E F I                  True           1437.603           1437.603           1507.878      50.000     200.000 over_budget_reference             True            False
+grid3x3_s23_m1          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m1 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m2 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3          simple_reference deterministic             route       D A B C                  True            887.284           1018.161           1051.888      30.000     120.000 over_budget_reference            False            False
+grid3x3_s23_m3         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s23_m3 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m0 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m1          simple_reference deterministic             route   H I F E B A                  True           1478.806           1618.335           1758.203      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1         classical_control deterministic             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1                  proposed            11             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1            beside_route_b            11             route   H I F E B A                  True           1618.335           1618.335           1758.203      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1 beside_random_final_shots            11   no valid sample             -                  True                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m1 beside_random_total_shots            11             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1                  proposed            23             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1            beside_route_b            23             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1 beside_random_final_shots            23             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1 beside_random_total_shots            23             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1                  proposed            37             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1            beside_route_b            37             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1 beside_random_final_shots            37             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m1 beside_random_total_shots            37             route   H I F E D A                  True           1611.847           1611.847           1822.771      50.000     200.000 over_budget_reference             True            False
+grid3x3_s37_m2          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s37_m2 beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase          simple_reference deterministic             route       L D M H                  True           1305.553           1609.936           1751.361      44.142     176.569 over_budget_reference            False            False
+      showcase         classical_control deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase                  proposed            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase            beside_route_b            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_final_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_total_shots            11 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase                  proposed            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase            beside_route_b            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_final_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_total_shots            23 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase                  proposed            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase            beside_route_b            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_final_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+      showcase beside_random_total_shots            37 no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+
+Routes on NOT_SCORABLE missions, primary reference
+  (none)
+
+Planner scores on missions FEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+       mission             configuration          seed          status optimum  gap_percent_positive_means_dearer_than_exact correct
+grid3x3_s23_m0         classical_control deterministic           route    True                                         0.000    None
+grid3x3_s23_m0                  proposed            11           route    True                                         0.000    None
+grid3x3_s23_m0            beside_route_b            11           route    True                                         0.000    None
+grid3x3_s23_m0 beside_random_final_shots            11 no valid sample   False                                             -    None
+grid3x3_s23_m0 beside_random_total_shots            11           route    True                                         0.000    None
+grid3x3_s23_m0                  proposed            23           route    True                                         0.000    None
+grid3x3_s23_m0            beside_route_b            23           route    True                                         0.000    None
+grid3x3_s23_m0 beside_random_final_shots            23           route    True                                         0.000    None
+grid3x3_s23_m0 beside_random_total_shots            23           route    True                                         0.000    None
+grid3x3_s23_m0                  proposed            37           route    True                                         0.000    None
+grid3x3_s23_m0            beside_route_b            37           route    True                                         0.000    None
+grid3x3_s23_m0 beside_random_final_shots            37 no valid sample   False                                             -    None
+grid3x3_s23_m0 beside_random_total_shots            37           route    True                                         0.000    None
+grid3x3_s37_m1         classical_control deterministic           route    True                                         0.000    None
+grid3x3_s37_m1                  proposed            11           route    True                                         0.000    None
+grid3x3_s37_m1            beside_route_b            11           route   False                                         0.403    None
+grid3x3_s37_m1 beside_random_final_shots            11 no valid sample   False                                             -    None
+grid3x3_s37_m1 beside_random_total_shots            11           route    True                                         0.000    None
+grid3x3_s37_m1                  proposed            23           route    True                                         0.000    None
+grid3x3_s37_m1            beside_route_b            23           route    True                                         0.000    None
+grid3x3_s37_m1 beside_random_final_shots            23           route    True                                         0.000    None
+grid3x3_s37_m1 beside_random_total_shots            23           route    True                                         0.000    None
+grid3x3_s37_m1                  proposed            37           route    True                                         0.000    None
+grid3x3_s37_m1            beside_route_b            37           route    True                                         0.000    None
+grid3x3_s37_m1 beside_random_final_shots            37           route    True                                         0.000    None
+grid3x3_s37_m1 beside_random_total_shots            37           route    True                                         0.000    None
+
+Planner scores on missions INFEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+       mission             configuration          seed            status optimum  gap_percent_positive_means_dearer_than_exact correct
+grid3x3_s23_m1         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s23_m1                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s23_m1            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m1                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s23_m1            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m1                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s23_m1            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s23_m1 beside_random_total_shots            37 no feasible route    None                                             -    True
+grid3x3_s23_m2         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s23_m2                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s23_m2            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m2                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s23_m2            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m2                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s23_m2            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s23_m2 beside_random_total_shots            37 no feasible route    None                                             -    True
+grid3x3_s23_m3         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s23_m3                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s23_m3            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s23_m3                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s23_m3            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s23_m3                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s23_m3            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s23_m3 beside_random_total_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m0         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s37_m0                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s37_m0            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m0                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s37_m0            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m0                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s37_m0            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m0 beside_random_total_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m2         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s37_m2                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s37_m2            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m2                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s37_m2            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m2                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s37_m2            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m2 beside_random_total_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m3         classical_control deterministic no feasible route    None                                             -    True
+grid3x3_s37_m3                  proposed            11 no feasible route    None                                             -    True
+grid3x3_s37_m3            beside_route_b            11 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_final_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_total_shots            11 no feasible route    None                                             -    True
+grid3x3_s37_m3                  proposed            23 no feasible route    None                                             -    True
+grid3x3_s37_m3            beside_route_b            23 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_final_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_total_shots            23 no feasible route    None                                             -    True
+grid3x3_s37_m3                  proposed            37 no feasible route    None                                             -    True
+grid3x3_s37_m3            beside_route_b            37 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_final_shots            37 no feasible route    None                                             -    True
+grid3x3_s37_m3 beside_random_total_shots            37 no feasible route    None                                             -    True
+      showcase         classical_control deterministic no feasible route    None                                             -    True
+      showcase                  proposed            11 no feasible route    None                                             -    True
+      showcase            beside_route_b            11 no feasible route    None                                             -    True
+      showcase beside_random_final_shots            11 no feasible route    None                                             -    True
+      showcase beside_random_total_shots            11 no feasible route    None                                             -    True
+      showcase                  proposed            23 no feasible route    None                                             -    True
+      showcase            beside_route_b            23 no feasible route    None                                             -    True
+      showcase beside_random_final_shots            23 no feasible route    None                                             -    True
+      showcase beside_random_total_shots            23 no feasible route    None                                             -    True
+      showcase                  proposed            37 no feasible route    None                                             -    True
+      showcase            beside_route_b            37 no feasible route    None                                             -    True
+      showcase beside_random_final_shots            37 no feasible route    None                                             -    True
+      showcase beside_random_total_shots            37 no feasible route    None                                             -    True
+
+Valid missions and violations, primary reference
+            configuration          seed  missions  returned  no_feasible_route  no_valid_sample  valid_under_planner_costs  valid_under_forest_td  valid_under_reference  not_scorable  violation_over_budget_reference mission_set
+         simple_reference deterministic         9         3                  6                0                          3                      1                      0             0                                3        test
+        classical_control deterministic         9         2                  7                0                          2                      2                      0             0                                2        test
+                 proposed            11         9         2                  7                0                          2                      2                      0             0                                2        test
+           beside_route_b            11         9         2                  7                0                          2                      2                      0             0                                2        test
+beside_random_final_shots            11         9         0                  7                2                          0                      0                      0             0                                0        test
+beside_random_total_shots            11         9         2                  7                0                          2                      2                      0             0                                2        test
+                 proposed            23         9         2                  7                0                          2                      2                      0             0                                2        test
+           beside_route_b            23         9         2                  7                0                          2                      2                      0             0                                2        test
+beside_random_final_shots            23         9         2                  7                0                          2                      2                      0             0                                2        test
+beside_random_total_shots            23         9         2                  7                0                          2                      2                      0             0                                2        test
+                 proposed            37         9         2                  7                0                          2                      2                      0             0                                2        test
+           beside_route_b            37         9         2                  7                0                          2                      2                      0             0                                2        test
+beside_random_final_shots            37         9         1                  7                1                          1                      1                      0             0                                1        test
+beside_random_total_shots            37         9         2                  7                0                          2                      2                      0             0                                2        test
+
+Mean and sample std over seeds (primary reference and planner scores; gap sign: positive = dearer than the exact route)
+             reference             configuration                                                     metric  mean   std  seeds_with_value
+               primary                  proposed                                                   returned 2.000 0.000                 3
+               primary                  proposed                                          no_feasible_route 7.000 0.000                 3
+               primary                  proposed                                            no_valid_sample 0.000 0.000                 3
+               primary                  proposed                                  valid_under_planner_costs 2.000 0.000                 3
+               primary                  proposed                                      valid_under_forest_td 2.000 0.000                 3
+               primary                  proposed                                      valid_under_reference 0.000 0.000                 3
+               primary                  proposed                                               not_scorable 0.000 0.000                 3
+               primary                  proposed                            violation_over_budget_reference 2.000 0.000                 3
+               primary            beside_route_b                                                   returned 2.000 0.000                 3
+               primary            beside_route_b                                          no_feasible_route 7.000 0.000                 3
+               primary            beside_route_b                                            no_valid_sample 0.000 0.000                 3
+               primary            beside_route_b                                  valid_under_planner_costs 2.000 0.000                 3
+               primary            beside_route_b                                      valid_under_forest_td 2.000 0.000                 3
+               primary            beside_route_b                                      valid_under_reference 0.000 0.000                 3
+               primary            beside_route_b                                               not_scorable 0.000 0.000                 3
+               primary            beside_route_b                            violation_over_budget_reference 2.000 0.000                 3
+               primary beside_random_final_shots                                                   returned 1.000 1.000                 3
+               primary beside_random_final_shots                                          no_feasible_route 7.000 0.000                 3
+               primary beside_random_final_shots                                            no_valid_sample 1.000 1.000                 3
+               primary beside_random_final_shots                                  valid_under_planner_costs 1.000 1.000                 3
+               primary beside_random_final_shots                                      valid_under_forest_td 1.000 1.000                 3
+               primary beside_random_final_shots                                      valid_under_reference 0.000 0.000                 3
+               primary beside_random_final_shots                                               not_scorable 0.000 0.000                 3
+               primary beside_random_final_shots                            violation_over_budget_reference 1.000 1.000                 3
+               primary beside_random_total_shots                                                   returned 2.000 0.000                 3
+               primary beside_random_total_shots                                          no_feasible_route 7.000 0.000                 3
+               primary beside_random_total_shots                                            no_valid_sample 0.000 0.000                 3
+               primary beside_random_total_shots                                  valid_under_planner_costs 2.000 0.000                 3
+               primary beside_random_total_shots                                      valid_under_forest_td 2.000 0.000                 3
+               primary beside_random_total_shots                                      valid_under_reference 0.000 0.000                 3
+               primary beside_random_total_shots                                               not_scorable 0.000 0.000                 3
+               primary beside_random_total_shots                            violation_over_budget_reference 2.000 0.000                 3
+none (predicted costs)                  proposed                                feasible_predicted_missions 2.000 0.000                 3
+none (predicted costs)                  proposed                                           feasible_optimum 2.000 0.000                 3
+none (predicted costs)                  proposed feasible_mean_gap_percent_positive_means_dearer_than_exact 0.000 0.000                 3
+none (predicted costs)                  proposed                              infeasible_predicted_missions 7.000 0.000                 3
+none (predicted costs)                  proposed                                         infeasible_correct 7.000 0.000                 3
+none (predicted costs)            beside_route_b                                feasible_predicted_missions 2.000 0.000                 3
+none (predicted costs)            beside_route_b                                           feasible_optimum 1.667 0.577                 3
+none (predicted costs)            beside_route_b feasible_mean_gap_percent_positive_means_dearer_than_exact 0.067 0.116                 3
+none (predicted costs)            beside_route_b                              infeasible_predicted_missions 7.000 0.000                 3
+none (predicted costs)            beside_route_b                                         infeasible_correct 7.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                feasible_predicted_missions 2.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                           feasible_optimum 1.000 1.000                 3
+none (predicted costs) beside_random_final_shots feasible_mean_gap_percent_positive_means_dearer_than_exact 0.000 0.000                 2
+none (predicted costs) beside_random_final_shots                              infeasible_predicted_missions 7.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                         infeasible_correct 7.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                feasible_predicted_missions 2.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                           feasible_optimum 2.000 0.000                 3
+none (predicted costs) beside_random_total_shots feasible_mean_gap_percent_positive_means_dearer_than_exact 0.000 0.000                 3
+none (predicted costs) beside_random_total_shots                              infeasible_predicted_missions 7.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                         infeasible_correct 7.000 0.000                 3
+
+Score R, formula (3)
+        reference                     rule             configuration            seed       R   M  feasible  infeasible  not_scorable    std
+          primary                  primary          simple_reference   deterministic   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0          simple_reference   deterministic   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1          simple_reference   deterministic  55.556 9.0       1.0         8.0           0.0      -
+          primary                  primary         classical_control   deterministic   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0         classical_control   deterministic   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1         classical_control   deterministic  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary                  proposed              11   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              11   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              11  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary            beside_route_b              11   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              11   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              11  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_final_shots              11   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              11   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              11  88.889 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_total_shots              11   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              11   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              11  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary                  proposed              23   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              23   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              23  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary            beside_route_b              23   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              23   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              23  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_final_shots              23   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              23   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              23  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_total_shots              23   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              23   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              23  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary                  proposed              37   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              37   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              37  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary            beside_route_b              37   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              37   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              37  66.667 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_final_shots              37   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              37   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              37  77.778 9.0       1.0         8.0           0.0      -
+          primary                  primary beside_random_total_shots              37   0.000 1.0       1.0         8.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              37   0.000 9.0       1.0         8.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              37  66.667 9.0       1.0         8.0           0.0      -
+      median_band                  primary          simple_reference   deterministic  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0          simple_reference   deterministic  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1          simple_reference   deterministic  44.444 9.0       4.0         5.0           0.0      -
+      median_band                  primary         classical_control   deterministic  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0         classical_control   deterministic  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1         classical_control   deterministic  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary                  proposed              11  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              11  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              11  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary            beside_route_b              11  50.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              11  22.222 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              11  77.778 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_final_shots              11   0.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              11   0.000 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              11  55.556 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_total_shots              11  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              11  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              11  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary                  proposed              23  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              23  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              23  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary            beside_route_b              23  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              23  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              23  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_final_shots              23  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              23  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              23  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_total_shots              23  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              23  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              23  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary                  proposed              37  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              37  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              37  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary            beside_route_b              37  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              37  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              37  66.667 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_final_shots              37   0.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              37   0.000 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              37  55.556 9.0       4.0         5.0           0.0      -
+      median_band                  primary beside_random_total_shots              37  25.000 4.0       4.0         5.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              37  11.111 9.0       4.0         5.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              37  66.667 9.0       4.0         5.0           0.0      -
+median_all_moving                  primary          simple_reference   deterministic 100.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0          simple_reference   deterministic  11.111 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1          simple_reference   deterministic  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary         classical_control   deterministic   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0         classical_control   deterministic   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1         classical_control   deterministic  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary                  proposed              11   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              11   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              11  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary            beside_route_b              11 100.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              11  11.111 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              11  88.889 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              11   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              11   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              11  88.889 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              11   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              11   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              11  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary                  proposed              23   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              23   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              23  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary            beside_route_b              23   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              23   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              23  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              23   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              23   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              23  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              23   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              23   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              23  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary                  proposed              37   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              37   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              37  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary            beside_route_b              37   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              37   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              37  77.778 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              37   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              37   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              37  88.889 9.0       1.0         8.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              37   0.000 1.0       1.0         8.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              37   0.000 9.0       1.0         8.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              37  77.778 9.0       1.0         8.0           0.0      -
+          primary                  primary                  proposed mean over seeds   0.000   -         -           -             -  0.000
+          primary       ours_infeasible_r0                  proposed mean over seeds   0.000   -         -           -             -  0.000
+          primary ours_correct_no_route_r1                  proposed mean over seeds  66.667   -         -           -             -  0.000
+          primary                  primary            beside_route_b mean over seeds   0.000   -         -           -             -  0.000
+          primary       ours_infeasible_r0            beside_route_b mean over seeds   0.000   -         -           -             -  0.000
+          primary ours_correct_no_route_r1            beside_route_b mean over seeds  66.667   -         -           -             -  0.000
+          primary                  primary beside_random_final_shots mean over seeds   0.000   -         -           -             -  0.000
+          primary       ours_infeasible_r0 beside_random_final_shots mean over seeds   0.000   -         -           -             -  0.000
+          primary ours_correct_no_route_r1 beside_random_final_shots mean over seeds  77.778   -         -           -             - 11.111
+          primary                  primary beside_random_total_shots mean over seeds   0.000   -         -           -             -  0.000
+          primary       ours_infeasible_r0 beside_random_total_shots mean over seeds   0.000   -         -           -             -  0.000
+          primary ours_correct_no_route_r1 beside_random_total_shots mean over seeds  66.667   -         -           -             -  0.000
+      median_band                  primary                  proposed mean over seeds  25.000   -         -           -             -  0.000
+      median_band       ours_infeasible_r0                  proposed mean over seeds  11.111   -         -           -             -  0.000
+      median_band ours_correct_no_route_r1                  proposed mean over seeds  66.667   -         -           -             -  0.000
+      median_band                  primary            beside_route_b mean over seeds  33.333   -         -           -             - 14.434
+      median_band       ours_infeasible_r0            beside_route_b mean over seeds  14.815   -         -           -             -  6.415
+      median_band ours_correct_no_route_r1            beside_route_b mean over seeds  70.370   -         -           -             -  6.415
+      median_band                  primary beside_random_final_shots mean over seeds   8.333   -         -           -             - 14.434
+      median_band       ours_infeasible_r0 beside_random_final_shots mean over seeds   3.704   -         -           -             -  6.415
+      median_band ours_correct_no_route_r1 beside_random_final_shots mean over seeds  59.259   -         -           -             -  6.415
+      median_band                  primary beside_random_total_shots mean over seeds  25.000   -         -           -             -  0.000
+      median_band       ours_infeasible_r0 beside_random_total_shots mean over seeds  11.111   -         -           -             -  0.000
+      median_band ours_correct_no_route_r1 beside_random_total_shots mean over seeds  66.667   -         -           -             -  0.000
+median_all_moving                  primary                  proposed mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving       ours_infeasible_r0                  proposed mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving ours_correct_no_route_r1                  proposed mean over seeds  77.778   -         -           -             -  0.000
+median_all_moving                  primary            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving       ours_infeasible_r0            beside_route_b mean over seeds   3.704   -         -           -             -  6.415
+median_all_moving ours_correct_no_route_r1            beside_route_b mean over seeds  81.481   -         -           -             -  6.415
+median_all_moving                  primary beside_random_final_shots mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving       ours_infeasible_r0 beside_random_final_shots mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots mean over seeds  85.185   -         -           -             -  6.415
+median_all_moving                  primary beside_random_total_shots mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving       ours_infeasible_r0 beside_random_total_shots mean over seeds   0.000   -         -           -             -  0.000
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots mean over seeds  77.778   -         -           -             -  0.000
+
+Savings, formula (2). Sign: positive = the compared route is cheaper than the reference method's route; negative = it costs more
+        reference    kind            first            second            seed  missions  matched  mean_savings_percent_positive_means_compared_route_cheaper  std  seeds_with_value
+          primary savings simple_reference          proposed              11       9.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed              23       9.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed              37       9.0      0.0                                                           -    -                 -
+          primary savings simple_reference classical_control   deterministic       9.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              11       9.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              23       9.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              37       9.0      0.0                                                           -    -                 -
+      median_band savings simple_reference classical_control   deterministic       9.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              11       9.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              23       9.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              37       9.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference classical_control   deterministic       9.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+      median_band savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+median_all_moving savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+
+Optimality gap, exact to QAOA (NOT savings). Sign: positive = QAOA dearer than the exact route
+             reference                     kind             first   second            seed  missions  matched  mean_gap_percent_positive_means_QAOA_dearer  std  seeds_with_value
+               primary optimality_gap_reference classical_control proposed              11       9.0      0.0                                            -    -                 -
+               primary optimality_gap_reference classical_control proposed              23       9.0      0.0                                            -    -                 -
+               primary optimality_gap_reference classical_control proposed              37       9.0      0.0                                            -    -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              11       9.0      2.0                                          0.0    -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              23       9.0      2.0                                          0.0    -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              37       9.0      2.0                                          0.0    -                 -
+           median_band optimality_gap_reference classical_control proposed              11       9.0      1.0                                          0.0    -                 -
+           median_band optimality_gap_reference classical_control proposed              23       9.0      1.0                                          0.0    -                 -
+           median_band optimality_gap_reference classical_control proposed              37       9.0      1.0                                          0.0    -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              11       9.0      0.0                                            -    -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              23       9.0      0.0                                            -    -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              37       9.0      0.0                                            -    -                 -
+               primary optimality_gap_reference classical_control proposed mean over seeds         -        -                                            -    -               0.0
+none (predicted costs) optimality_gap_predicted classical_control proposed mean over seeds         -        -                                          0.0  0.0               3.0
+           median_band optimality_gap_reference classical_control proposed mean over seeds         -        -                                          0.0  0.0               3.0
+     median_all_moving optimality_gap_reference classical_control proposed mean over seeds         -        -                                            -    -               0.0
+Run record: evidence/runs/20261128T224110Z_evaluate_routes.json
+segment split read for reference costs: TEST (174 segments), label reference_test
+missions read: grid3x3_s11_m1
+Constructed scenario, not a real geographic path. commit 922fcad, dirty False
+
+
+Reference rates (A·s per metre), all variants
+        reference    terrain  segments  recordings  rate_As_per_m  weak
+          primary    ASPHALT         9           2         30.227 False
+          primary   FLOORING        32           3         25.458 False
+          primary        ICE        25           3         21.736 False
+          primary SANDY_LOAM         1           1         36.684  True
+          primary       SNOW         8           3         46.769 False
+      median_band    ASPHALT         9           2         23.078 False
+      median_band   FLOORING        32           3         22.855 False
+      median_band        ICE        25           3         22.187 False
+      median_band SANDY_LOAM         1           1         36.684  True
+      median_band       SNOW         8           3         46.431 False
+median_all_moving    ASPHALT        31           3         19.056 False
+median_all_moving   FLOORING        50           4         32.372 False
+median_all_moving        ICE        33           4         22.665 False
+median_all_moving SANDY_LOAM         1           1         36.684  True
+median_all_moving       SNOW        32           5         37.650 False
+
+Missions, primary reference
+       mission     mission_status optimum_route  optimum_cost_As  usable_budget_As weak_terrains
+grid3x3_s11_m1 reference_feasible     I H E D A         1056.141            1161.0    SANDY_LOAM
+
+Routes on REFERENCE_FEASIBLE missions, primary reference
+       mission             configuration          seed            status node_sequence  planner_allows_route  predicted_cost_As  cost_forest_td_As  reference_cost_As  distance_m  duration_s            violations  valid_forest_td  valid_reference
+grid3x3_s11_m1          simple_reference deterministic no feasible route             -                 False                  -                  -                  -           -           -                                  False            False
+grid3x3_s11_m1         classical_control deterministic             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1                  proposed            11             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1            beside_route_b            11             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1 beside_random_final_shots            11   no valid sample             -                  True                  -                  -                  -           -           -                                  False            False
+grid3x3_s11_m1 beside_random_total_shots            11             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1                  proposed            23             route     I H E B A                  True           1123.385           1123.385           1205.612        40.0       160.0 over_budget_reference             True            False
+grid3x3_s11_m1            beside_route_b            23             route     I H E B A                  True           1123.385           1123.385           1205.612        40.0       160.0 over_budget_reference             True            False
+grid3x3_s11_m1 beside_random_final_shots            23             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1 beside_random_total_shots            23             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1                  proposed            37             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+grid3x3_s11_m1            beside_route_b            37             route     I H E B A                  True           1123.385           1123.385           1205.612        40.0       160.0 over_budget_reference             True            False
+grid3x3_s11_m1 beside_random_final_shots            37   no valid sample             -                  True                  -                  -                  -           -           -                                  False            False
+grid3x3_s11_m1 beside_random_total_shots            37             route     I H E D A                  True           1080.506           1080.506           1056.141        40.0       160.0                                   True             True
+
+Routes on REFERENCE_INFEASIBLE missions, primary reference
+  (none)
+
+Routes on NOT_SCORABLE missions, primary reference
+  (none)
+
+Planner scores on missions FEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+       mission             configuration          seed          status  optimum  gap_percent_positive_means_dearer_than_exact correct
+grid3x3_s11_m1         classical_control deterministic           route     True                                         0.000    None
+grid3x3_s11_m1                  proposed            11           route     True                                         0.000    None
+grid3x3_s11_m1            beside_route_b            11           route     True                                         0.000    None
+grid3x3_s11_m1 beside_random_final_shots            11 no valid sample    False                                             -    None
+grid3x3_s11_m1 beside_random_total_shots            11           route     True                                         0.000    None
+grid3x3_s11_m1                  proposed            23           route    False                                         3.968    None
+grid3x3_s11_m1            beside_route_b            23           route    False                                         3.968    None
+grid3x3_s11_m1 beside_random_final_shots            23           route     True                                         0.000    None
+grid3x3_s11_m1 beside_random_total_shots            23           route     True                                         0.000    None
+grid3x3_s11_m1                  proposed            37           route     True                                         0.000    None
+grid3x3_s11_m1            beside_route_b            37           route    False                                         3.968    None
+grid3x3_s11_m1 beside_random_final_shots            37 no valid sample    False                                             -    None
+grid3x3_s11_m1 beside_random_total_shots            37           route     True                                         0.000    None
+
+Planner scores on missions INFEASIBLE under predicted costs (gap sign: positive = dearer than the exact route)
+  (none)
+
+Valid missions and violations, primary reference
+            configuration          seed  missions  returned  no_feasible_route  no_valid_sample  valid_under_planner_costs  valid_under_forest_td  valid_under_reference  not_scorable  violation_over_budget_reference mission_set
+         simple_reference deterministic         1         0                  1                0                          0                      0                      0             0                                0  validation
+        classical_control deterministic         1         1                  0                0                          1                      1                      1             0                                0  validation
+                 proposed            11         1         1                  0                0                          1                      1                      1             0                                0  validation
+           beside_route_b            11         1         1                  0                0                          1                      1                      1             0                                0  validation
+beside_random_final_shots            11         1         0                  0                1                          0                      0                      0             0                                0  validation
+beside_random_total_shots            11         1         1                  0                0                          1                      1                      1             0                                0  validation
+                 proposed            23         1         1                  0                0                          1                      1                      0             0                                1  validation
+           beside_route_b            23         1         1                  0                0                          1                      1                      0             0                                1  validation
+beside_random_final_shots            23         1         1                  0                0                          1                      1                      1             0                                0  validation
+beside_random_total_shots            23         1         1                  0                0                          1                      1                      1             0                                0  validation
+                 proposed            37         1         1                  0                0                          1                      1                      1             0                                0  validation
+           beside_route_b            37         1         1                  0                0                          1                      1                      0             0                                1  validation
+beside_random_final_shots            37         1         0                  0                1                          0                      0                      0             0                                0  validation
+beside_random_total_shots            37         1         1                  0                0                          1                      1                      1             0                                0  validation
+
+Mean and sample std over seeds (primary reference and planner scores; gap sign: positive = dearer than the exact route)
+             reference             configuration                                                     metric  mean   std  seeds_with_value
+               primary                  proposed                                                   returned 1.000 0.000                 3
+               primary                  proposed                                          no_feasible_route 0.000 0.000                 3
+               primary                  proposed                                            no_valid_sample 0.000 0.000                 3
+               primary                  proposed                                  valid_under_planner_costs 1.000 0.000                 3
+               primary                  proposed                                      valid_under_forest_td 1.000 0.000                 3
+               primary                  proposed                                      valid_under_reference 0.667 0.577                 3
+               primary                  proposed                                               not_scorable 0.000 0.000                 3
+               primary                  proposed                            violation_over_budget_reference 0.333 0.577                 3
+               primary            beside_route_b                                                   returned 1.000 0.000                 3
+               primary            beside_route_b                                          no_feasible_route 0.000 0.000                 3
+               primary            beside_route_b                                            no_valid_sample 0.000 0.000                 3
+               primary            beside_route_b                                  valid_under_planner_costs 1.000 0.000                 3
+               primary            beside_route_b                                      valid_under_forest_td 1.000 0.000                 3
+               primary            beside_route_b                                      valid_under_reference 0.333 0.577                 3
+               primary            beside_route_b                                               not_scorable 0.000 0.000                 3
+               primary            beside_route_b                            violation_over_budget_reference 0.667 0.577                 3
+               primary beside_random_final_shots                                                   returned 0.333 0.577                 3
+               primary beside_random_final_shots                                          no_feasible_route 0.000 0.000                 3
+               primary beside_random_final_shots                                            no_valid_sample 0.667 0.577                 3
+               primary beside_random_final_shots                                  valid_under_planner_costs 0.333 0.577                 3
+               primary beside_random_final_shots                                      valid_under_forest_td 0.333 0.577                 3
+               primary beside_random_final_shots                                      valid_under_reference 0.333 0.577                 3
+               primary beside_random_final_shots                                               not_scorable 0.000 0.000                 3
+               primary beside_random_final_shots                            violation_over_budget_reference 0.000 0.000                 3
+               primary beside_random_total_shots                                                   returned 1.000 0.000                 3
+               primary beside_random_total_shots                                          no_feasible_route 0.000 0.000                 3
+               primary beside_random_total_shots                                            no_valid_sample 0.000 0.000                 3
+               primary beside_random_total_shots                                  valid_under_planner_costs 1.000 0.000                 3
+               primary beside_random_total_shots                                      valid_under_forest_td 1.000 0.000                 3
+               primary beside_random_total_shots                                      valid_under_reference 1.000 0.000                 3
+               primary beside_random_total_shots                                               not_scorable 0.000 0.000                 3
+               primary beside_random_total_shots                            violation_over_budget_reference 0.000 0.000                 3
+none (predicted costs)                  proposed                                feasible_predicted_missions 1.000 0.000                 3
+none (predicted costs)                  proposed                                           feasible_optimum 0.667 0.577                 3
+none (predicted costs)                  proposed feasible_mean_gap_percent_positive_means_dearer_than_exact 1.323 2.291                 3
+none (predicted costs)                  proposed                              infeasible_predicted_missions 0.000 0.000                 3
+none (predicted costs)                  proposed                                         infeasible_correct 0.000 0.000                 3
+none (predicted costs)            beside_route_b                                feasible_predicted_missions 1.000 0.000                 3
+none (predicted costs)            beside_route_b                                           feasible_optimum 0.333 0.577                 3
+none (predicted costs)            beside_route_b feasible_mean_gap_percent_positive_means_dearer_than_exact 2.646 2.291                 3
+none (predicted costs)            beside_route_b                              infeasible_predicted_missions 0.000 0.000                 3
+none (predicted costs)            beside_route_b                                         infeasible_correct 0.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                feasible_predicted_missions 1.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                           feasible_optimum 0.333 0.577                 3
+none (predicted costs) beside_random_final_shots feasible_mean_gap_percent_positive_means_dearer_than_exact 0.000     -                 1
+none (predicted costs) beside_random_final_shots                              infeasible_predicted_missions 0.000 0.000                 3
+none (predicted costs) beside_random_final_shots                                         infeasible_correct 0.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                feasible_predicted_missions 1.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                           feasible_optimum 1.000 0.000                 3
+none (predicted costs) beside_random_total_shots feasible_mean_gap_percent_positive_means_dearer_than_exact 0.000 0.000                 3
+none (predicted costs) beside_random_total_shots                              infeasible_predicted_missions 0.000 0.000                 3
+none (predicted costs) beside_random_total_shots                                         infeasible_correct 0.000 0.000                 3
+
+Score R, formula (3)
+        reference                     rule             configuration            seed       R   M  feasible  infeasible  not_scorable    std
+          primary                  primary          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+          primary                  primary beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+          primary       ours_infeasible_r0 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+          primary ours_correct_no_route_r1 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+      median_band                  primary beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band       ours_infeasible_r0 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+      median_band ours_correct_no_route_r1 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1          simple_reference   deterministic   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1         classical_control   deterministic 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              11   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              11 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              23   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              23 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1                  proposed              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1            beside_route_b              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots              37   0.000 1.0       1.0         0.0           0.0      -
+median_all_moving                  primary beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving       ours_infeasible_r0 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots              37 100.000 1.0       1.0         0.0           0.0      -
+          primary                  primary                  proposed mean over seeds  66.667   -         -           -             - 57.735
+          primary       ours_infeasible_r0                  proposed mean over seeds  66.667   -         -           -             - 57.735
+          primary ours_correct_no_route_r1                  proposed mean over seeds  66.667   -         -           -             - 57.735
+          primary                  primary            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+          primary       ours_infeasible_r0            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+          primary ours_correct_no_route_r1            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+          primary                  primary beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+          primary       ours_infeasible_r0 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+          primary ours_correct_no_route_r1 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+          primary                  primary beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+          primary       ours_infeasible_r0 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+          primary ours_correct_no_route_r1 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+      median_band                  primary                  proposed mean over seeds  66.667   -         -           -             - 57.735
+      median_band       ours_infeasible_r0                  proposed mean over seeds  66.667   -         -           -             - 57.735
+      median_band ours_correct_no_route_r1                  proposed mean over seeds  66.667   -         -           -             - 57.735
+      median_band                  primary            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+      median_band       ours_infeasible_r0            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+      median_band ours_correct_no_route_r1            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+      median_band                  primary beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+      median_band       ours_infeasible_r0 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+      median_band ours_correct_no_route_r1 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+      median_band                  primary beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+      median_band       ours_infeasible_r0 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+      median_band ours_correct_no_route_r1 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+median_all_moving                  primary                  proposed mean over seeds  66.667   -         -           -             - 57.735
+median_all_moving       ours_infeasible_r0                  proposed mean over seeds  66.667   -         -           -             - 57.735
+median_all_moving ours_correct_no_route_r1                  proposed mean over seeds  66.667   -         -           -             - 57.735
+median_all_moving                  primary            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving       ours_infeasible_r0            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving ours_correct_no_route_r1            beside_route_b mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving                  primary beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving       ours_infeasible_r0 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving ours_correct_no_route_r1 beside_random_final_shots mean over seeds  33.333   -         -           -             - 57.735
+median_all_moving                  primary beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+median_all_moving       ours_infeasible_r0 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+median_all_moving ours_correct_no_route_r1 beside_random_total_shots mean over seeds 100.000   -         -           -             -  0.000
+
+Savings, formula (2). Sign: positive = the compared route is cheaper than the reference method's route; negative = it costs more
+        reference    kind            first            second            seed  missions  matched  mean_savings_percent_positive_means_compared_route_cheaper  std  seeds_with_value
+          primary savings simple_reference          proposed              11       1.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed              23       1.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed              37       1.0      0.0                                                           -    -                 -
+          primary savings simple_reference classical_control   deterministic       1.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              11       1.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              23       1.0      0.0                                                           -    -                 -
+      median_band savings simple_reference          proposed              37       1.0      0.0                                                           -    -                 -
+      median_band savings simple_reference classical_control   deterministic       1.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              11       1.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              23       1.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference          proposed              37       1.0      0.0                                                           -    -                 -
+median_all_moving savings simple_reference classical_control   deterministic       1.0      0.0                                                           -    -                 -
+          primary savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+      median_band savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+median_all_moving savings simple_reference          proposed mean over seeds         -        -                                                           -    -               0.0
+
+Optimality gap, exact to QAOA (NOT savings). Sign: positive = QAOA dearer than the exact route
+             reference                     kind             first   second            seed  missions  matched  mean_gap_percent_positive_means_QAOA_dearer   std  seeds_with_value
+               primary optimality_gap_reference classical_control proposed              11       1.0      1.0                                        0.000     -                 -
+               primary optimality_gap_reference classical_control proposed              23       1.0      0.0                                            -     -                 -
+               primary optimality_gap_reference classical_control proposed              37       1.0      1.0                                        0.000     -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              11       1.0      1.0                                        0.000     -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              23       1.0      1.0                                        3.968     -                 -
+none (predicted costs) optimality_gap_predicted classical_control proposed              37       1.0      1.0                                        0.000     -                 -
+           median_band optimality_gap_reference classical_control proposed              11       1.0      1.0                                        0.000     -                 -
+           median_band optimality_gap_reference classical_control proposed              23       1.0      0.0                                            -     -                 -
+           median_band optimality_gap_reference classical_control proposed              37       1.0      1.0                                        0.000     -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              11       1.0      1.0                                        0.000     -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              23       1.0      0.0                                            -     -                 -
+     median_all_moving optimality_gap_reference classical_control proposed              37       1.0      1.0                                        0.000     -                 -
+               primary optimality_gap_reference classical_control proposed mean over seeds         -        -                                        0.000 0.000               2.0
+none (predicted costs) optimality_gap_predicted classical_control proposed mean over seeds         -        -                                        1.323 2.291               3.0
+           median_band optimality_gap_reference classical_control proposed mean over seeds         -        -                                        0.000 0.000               2.0
+     median_all_moving optimality_gap_reference classical_control proposed mean over seeds         -        -                                        0.000 0.000               2.0
+Run record: evidence/runs/20261128T224114Z_evaluate_routes.json
+segment splits read: TRAIN (fitting, 417 segments) and TEST (scoring, 174 segments)
+this output: TEST segments
+
+MAE and RMSE in A·s (presumed), mean and sample std over seeds:
+    model subset    terrain   n  seeds  MAE_mean  MAE_std  RMSE_mean  RMSE_std
+     mean    all        ALL 174      3    41.874    0.000     60.685     0.000
+     mean    all    ASPHALT  33      3    38.782    0.000     54.856     0.000
+     mean    all   FLOORING  51      3    22.789    0.000     28.297     0.000
+     mean    all        ICE  33      3    16.407    0.000     17.539     0.000
+     mean    all SANDY_LOAM  13      3   149.007    0.000    154.484     0.000
+     mean    all       SNOW  44      3    53.760    0.000     64.005     0.000
+     mean moving        ALL 147      3    29.525    0.000     38.812     0.000
+     mean moving    ASPHALT  31      3    34.492    0.000     49.572     0.000
+     mean moving   FLOORING  50      3    21.130    0.000     24.353     0.000
+     mean moving        ICE  33      3    16.407    0.000     17.539     0.000
+     mean moving SANDY_LOAM   1      3    17.075    0.000     17.075     0.000
+     mean moving       SNOW  32      3    51.748    0.000     57.325     0.000
+ distance    all        ALL 174      3    40.997    0.000     55.837     0.000
+ distance    all    ASPHALT  33      3    36.732    0.000     49.569     0.000
+ distance    all   FLOORING  51      3    21.604    0.000     26.801     0.000
+ distance    all        ICE  33      3    22.645    0.000     23.341     0.000
+ distance    all SANDY_LOAM  13      3   128.346    0.000    133.512     0.000
+ distance    all       SNOW  44      3    54.630    0.000     63.077     0.000
+ distance moving        ALL 147      3    30.805    0.000     39.068     0.000
+ distance moving    ASPHALT  31      3    33.723    0.000     46.220     0.000
+ distance moving   FLOORING  50      3    20.300    0.000     24.124     0.000
+ distance moving        ICE  33      3    22.645    0.000     23.341     0.000
+ distance moving SANDY_LOAM   1      3    11.344    0.000     11.344     0.000
+ distance moving       SNOW  32      3    53.414    0.000     58.879     0.000
+forest_td    all        ALL 174      3    24.553    0.099     37.420     0.125
+forest_td    all    ASPHALT  33      3    24.304    0.165     29.601     0.074
+forest_td    all   FLOORING  51      3    11.687    0.062     18.670     0.154
+forest_td    all        ICE  33      3     5.307    0.096      6.629     0.125
+forest_td    all SANDY_LOAM  13      3    67.797    0.893     71.738     0.874
+forest_td    all       SNOW  44      3    41.309    0.275     54.060     0.284
+forest_td moving        ALL 147      3    16.190    0.072     23.572     0.071
+forest_td moving    ASPHALT  31      3    24.461    0.176     29.841     0.087
+forest_td moving   FLOORING  50      3    11.577    0.080     18.697     0.169
+forest_td moving        ICE  33      3     5.307    0.096      6.629     0.125
+forest_td moving SANDY_LOAM   1      3     4.103    0.491      4.103     0.491
+forest_td moving       SNOW  32      3    26.988    0.173     33.131     0.149
+results/test/prediction_errors.csv
+results/test/prediction_errors_summary.csv
+results/test/predictions.csv
+results/test/pred_vs_ref_segments_test.svg
+results/test/pred_vs_ref_segments_test.png
+results/test/pred_vs_ref_routes_test.svg
+results/test/pred_vs_ref_routes_test.png
+Run record: evidence/runs/20261128T224127Z_plot_pred_vs_ref.json
+Wrote 19 blocks into report/sections/10_results.md
+Wrote 5 blocks into report/sections/08_worked_example.md
+Wrote 1 blocks into report/sections/05_predictive_model.md
+copied report/figures/pred_vs_ref_segments_test.svg
+copied report/figures/pred_vs_ref_segments_test.png
+copied report/figures/pred_vs_ref_routes_test.svg
+copied report/figures/pred_vs_ref_routes_test.png
+STEP 4 DONE

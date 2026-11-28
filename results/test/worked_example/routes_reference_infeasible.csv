@@ -1,0 +1,1 @@
+reference,reference_label,cost_label,mission,configuration,seed,status,node_sequence,edges,mission_status,planner_allows_route,optimum_cost_As,returned,predicted_cost_As,reference_cost_As,distance_m,duration_s,violations,valid_planner,valid_reference,cost_forest_td_As,valid_forest_td,weak_terrains_on_route,note,r_primary,r_ours_infeasible_r0,r_ours_correct_no_route_r1,mission_set

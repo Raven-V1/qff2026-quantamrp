@@ -1,0 +1,13 @@
+reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,savings_percent_positive_means_compared_route_cheaper,mission_set
+primary,savings,simple_reference,proposed,11,grid3x3_s11_m1,reference_feasible,,1056.140881,False,,validation
+primary,savings,simple_reference,proposed,23,grid3x3_s11_m1,reference_feasible,,1205.611758,False,,validation
+primary,savings,simple_reference,proposed,37,grid3x3_s11_m1,reference_feasible,,1056.140881,False,,validation
+primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,reference_feasible,,1056.140881,False,,validation
+median_band,savings,simple_reference,proposed,11,grid3x3_s11_m1,reference_feasible,,1039.124405,False,,validation
+median_band,savings,simple_reference,proposed,23,grid3x3_s11_m1,reference_feasible,,1184.090031,False,,validation
+median_band,savings,simple_reference,proposed,37,grid3x3_s11_m1,reference_feasible,,1039.124405,False,,validation
+median_band,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,reference_feasible,,1039.124405,False,,validation
+median_all_moving,savings,simple_reference,proposed,11,grid3x3_s11_m1,reference_feasible,,1143.846781,False,,validation
+median_all_moving,savings,simple_reference,proposed,23,grid3x3_s11_m1,reference_feasible,,1284.035714,False,,validation
+median_all_moving,savings,simple_reference,proposed,37,grid3x3_s11_m1,reference_feasible,,1143.846781,False,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,reference_feasible,,1143.846781,False,,validation

@@ -1,0 +1,17 @@
+reference,kind,first,second,seed,missions,matched,mean_gap_percent_positive_means_QAOA_dearer,std,seeds_with_value,mission_set
+primary,optimality_gap_reference,classical_control,proposed,11,1.0,1.0,0.0,,,validation
+primary,optimality_gap_reference,classical_control,proposed,23,1.0,0.0,,,,validation
+primary,optimality_gap_reference,classical_control,proposed,37,1.0,1.0,0.0,,,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,1.0,1.0,0.0,,,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,1.0,1.0,3.96849,,,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,1.0,1.0,0.0,,,validation
+median_band,optimality_gap_reference,classical_control,proposed,11,1.0,1.0,0.0,,,validation
+median_band,optimality_gap_reference,classical_control,proposed,23,1.0,0.0,,,,validation
+median_band,optimality_gap_reference,classical_control,proposed,37,1.0,1.0,0.0,,,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,1.0,1.0,0.0,,,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,1.0,0.0,,,,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,1.0,1.0,0.0,,,validation
+primary,optimality_gap_reference,classical_control,proposed,mean over seeds,,,0.0,0.0,2.0,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,mean over seeds,,,1.32283,2.291209,3.0,validation
+median_band,optimality_gap_reference,classical_control,proposed,mean over seeds,,,0.0,0.0,2.0,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,mean over seeds,,,0.0,0.0,2.0,validation

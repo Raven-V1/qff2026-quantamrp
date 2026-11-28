@@ -1,0 +1,23 @@
+reference,reference_label,mission,node_sequence,predicted_cost_As,reference_cost_As,usable_budget_As,returned_by,note,mission_set
+primary,reference_test,grid3x3_s23_m0,D A B C F I,1502.25741,1620.13597,1440.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m0,D A B E F I,1437.60334,1507.878355,1440.0,beside_random_final_shots beside_random_total_shots beside_route_b classical_control proposed,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m1,H E D A,936.16593,971.368256,603.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m1,H G D A,886.79787,886.465845,603.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m2,C B E H G D,1444.09165,1443.309889,1152.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m2,C F E H G D,1508.74572,1555.567504,1152.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m3,D A B C,1018.16143,1051.888099,891.0,simple_reference,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m3,D E B C,929.67762,1035.936722,891.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m0,I F C B A,1267.72544,1241.897081,990.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m0,I F E D A,1065.2195,1028.785677,990.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m1,H I F E B A,1618.33496,1758.20302,1683.0,beside_route_b simple_reference,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m1,H I F E D A,1611.84665,1822.771486,1683.0,beside_random_final_shots beside_random_total_shots beside_route_b classical_control proposed,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m2,D A B C F I,1581.94352,1544.163678,1152.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m2,D A B E F I,1444.09165,1443.309889,1152.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m3,G D A B C,1037.62576,906.670005,990.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m3,G D E B C,1218.35738,1156.99467,990.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L D M H,1609.935782,1751.36055,1450.0,simple_reference,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L D M P H,1704.440208,1667.305802,1450.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L D R S M H,2326.433806,2354.684701,1450.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L D R S M P H,2420.938232,2270.629953,1450.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L G R S M H,2269.519902,2316.533382,1450.0,,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,L G R S M P H,2364.024328,2232.478633,1450.0,,"Constructed scenario, not a real geographic path",test

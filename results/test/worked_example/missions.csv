@@ -1,0 +1,4 @@
+reference,reference_label,mission,mission_status,optimum_route,optimum_cost_As,usable_budget_As,time_limit_s,missing_terrains,weak_terrains,note,mission_set
+primary,reference_test,grid3x3_s11_m1,reference_feasible,I H E D A,1056.140881,1161.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation
+median_band,reference_test,grid3x3_s11_m1,reference_feasible,I H E D A,1039.124405,1161.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation
+median_all_moving,reference_test,grid3x3_s11_m1,reference_feasible,I H E D A,1143.846781,1161.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation

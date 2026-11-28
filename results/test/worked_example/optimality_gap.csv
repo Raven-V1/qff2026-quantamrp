@@ -1,0 +1,13 @@
+reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,gap_percent_positive_means_QAOA_dearer,mission_set
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s11_m1,reference_feasible,1056.140881,1056.140881,True,0.0,validation
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s11_m1,reference_feasible,1056.140881,1205.611758,False,,validation
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s11_m1,reference_feasible,1056.140881,1056.140881,True,0.0,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s11_m1,reference_feasible,1080.50551,1080.50551,True,0.0,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s11_m1,reference_feasible,1080.50551,1123.38526,True,3.96849,validation
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s11_m1,reference_feasible,1080.50551,1080.50551,True,0.0,validation
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s11_m1,reference_feasible,1039.124405,1039.124405,True,0.0,validation
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s11_m1,reference_feasible,1039.124405,1184.090031,False,,validation
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s11_m1,reference_feasible,1039.124405,1039.124405,True,0.0,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s11_m1,reference_feasible,1143.846781,1143.846781,True,0.0,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s11_m1,reference_feasible,1143.846781,1284.035714,False,,validation
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s11_m1,reference_feasible,1143.846781,1143.846781,True,0.0,validation

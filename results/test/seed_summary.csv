@@ -1,0 +1,117 @@
+reference,configuration,metric,mean,std,seeds_with_value,mission_set
+primary,proposed,returned,2.0,0.0,3,test
+primary,proposed,no_feasible_route,7.0,0.0,3,test
+primary,proposed,no_valid_sample,0.0,0.0,3,test
+primary,proposed,valid_under_planner_costs,2.0,0.0,3,test
+primary,proposed,valid_under_forest_td,2.0,0.0,3,test
+primary,proposed,valid_under_reference,0.0,0.0,3,test
+primary,proposed,not_scorable,0.0,0.0,3,test
+primary,proposed,violation_over_budget_reference,2.0,0.0,3,test
+primary,beside_route_b,returned,2.0,0.0,3,test
+primary,beside_route_b,no_feasible_route,7.0,0.0,3,test
+primary,beside_route_b,no_valid_sample,0.0,0.0,3,test
+primary,beside_route_b,valid_under_planner_costs,2.0,0.0,3,test
+primary,beside_route_b,valid_under_forest_td,2.0,0.0,3,test
+primary,beside_route_b,valid_under_reference,0.0,0.0,3,test
+primary,beside_route_b,not_scorable,0.0,0.0,3,test
+primary,beside_route_b,violation_over_budget_reference,2.0,0.0,3,test
+primary,beside_random_final_shots,returned,1.0,1.0,3,test
+primary,beside_random_final_shots,no_feasible_route,7.0,0.0,3,test
+primary,beside_random_final_shots,no_valid_sample,1.0,1.0,3,test
+primary,beside_random_final_shots,valid_under_planner_costs,1.0,1.0,3,test
+primary,beside_random_final_shots,valid_under_forest_td,1.0,1.0,3,test
+primary,beside_random_final_shots,valid_under_reference,0.0,0.0,3,test
+primary,beside_random_final_shots,not_scorable,0.0,0.0,3,test
+primary,beside_random_final_shots,violation_over_budget_reference,1.0,1.0,3,test
+primary,beside_random_total_shots,returned,2.0,0.0,3,test
+primary,beside_random_total_shots,no_feasible_route,7.0,0.0,3,test
+primary,beside_random_total_shots,no_valid_sample,0.0,0.0,3,test
+primary,beside_random_total_shots,valid_under_planner_costs,2.0,0.0,3,test
+primary,beside_random_total_shots,valid_under_forest_td,2.0,0.0,3,test
+primary,beside_random_total_shots,valid_under_reference,0.0,0.0,3,test
+primary,beside_random_total_shots,not_scorable,0.0,0.0,3,test
+primary,beside_random_total_shots,violation_over_budget_reference,2.0,0.0,3,test
+median_band,proposed,returned,2.0,0.0,3,test
+median_band,proposed,no_feasible_route,7.0,0.0,3,test
+median_band,proposed,no_valid_sample,0.0,0.0,3,test
+median_band,proposed,valid_under_planner_costs,2.0,0.0,3,test
+median_band,proposed,valid_under_forest_td,2.0,0.0,3,test
+median_band,proposed,valid_under_reference,1.0,0.0,3,test
+median_band,proposed,not_scorable,0.0,0.0,3,test
+median_band,proposed,violation_over_budget_reference,1.0,0.0,3,test
+median_band,beside_route_b,returned,2.0,0.0,3,test
+median_band,beside_route_b,no_feasible_route,7.0,0.0,3,test
+median_band,beside_route_b,no_valid_sample,0.0,0.0,3,test
+median_band,beside_route_b,valid_under_planner_costs,2.0,0.0,3,test
+median_band,beside_route_b,valid_under_forest_td,2.0,0.0,3,test
+median_band,beside_route_b,valid_under_reference,1.333333,0.57735,3,test
+median_band,beside_route_b,not_scorable,0.0,0.0,3,test
+median_band,beside_route_b,violation_over_budget_reference,0.666667,0.57735,3,test
+median_band,beside_random_final_shots,returned,1.0,1.0,3,test
+median_band,beside_random_final_shots,no_feasible_route,7.0,0.0,3,test
+median_band,beside_random_final_shots,no_valid_sample,1.0,1.0,3,test
+median_band,beside_random_final_shots,valid_under_planner_costs,1.0,1.0,3,test
+median_band,beside_random_final_shots,valid_under_forest_td,1.0,1.0,3,test
+median_band,beside_random_final_shots,valid_under_reference,0.333333,0.57735,3,test
+median_band,beside_random_final_shots,not_scorable,0.0,0.0,3,test
+median_band,beside_random_final_shots,violation_over_budget_reference,0.666667,0.57735,3,test
+median_band,beside_random_total_shots,returned,2.0,0.0,3,test
+median_band,beside_random_total_shots,no_feasible_route,7.0,0.0,3,test
+median_band,beside_random_total_shots,no_valid_sample,0.0,0.0,3,test
+median_band,beside_random_total_shots,valid_under_planner_costs,2.0,0.0,3,test
+median_band,beside_random_total_shots,valid_under_forest_td,2.0,0.0,3,test
+median_band,beside_random_total_shots,valid_under_reference,1.0,0.0,3,test
+median_band,beside_random_total_shots,not_scorable,0.0,0.0,3,test
+median_band,beside_random_total_shots,violation_over_budget_reference,1.0,0.0,3,test
+median_all_moving,proposed,returned,2.0,0.0,3,test
+median_all_moving,proposed,no_feasible_route,7.0,0.0,3,test
+median_all_moving,proposed,no_valid_sample,0.0,0.0,3,test
+median_all_moving,proposed,valid_under_planner_costs,2.0,0.0,3,test
+median_all_moving,proposed,valid_under_forest_td,2.0,0.0,3,test
+median_all_moving,proposed,valid_under_reference,0.0,0.0,3,test
+median_all_moving,proposed,not_scorable,0.0,0.0,3,test
+median_all_moving,proposed,violation_over_budget_reference,2.0,0.0,3,test
+median_all_moving,beside_route_b,returned,2.0,0.0,3,test
+median_all_moving,beside_route_b,no_feasible_route,7.0,0.0,3,test
+median_all_moving,beside_route_b,no_valid_sample,0.0,0.0,3,test
+median_all_moving,beside_route_b,valid_under_planner_costs,2.0,0.0,3,test
+median_all_moving,beside_route_b,valid_under_forest_td,2.0,0.0,3,test
+median_all_moving,beside_route_b,valid_under_reference,0.333333,0.57735,3,test
+median_all_moving,beside_route_b,not_scorable,0.0,0.0,3,test
+median_all_moving,beside_route_b,violation_over_budget_reference,1.666667,0.57735,3,test
+median_all_moving,beside_random_final_shots,returned,1.0,1.0,3,test
+median_all_moving,beside_random_final_shots,no_feasible_route,7.0,0.0,3,test
+median_all_moving,beside_random_final_shots,no_valid_sample,1.0,1.0,3,test
+median_all_moving,beside_random_final_shots,valid_under_planner_costs,1.0,1.0,3,test
+median_all_moving,beside_random_final_shots,valid_under_forest_td,1.0,1.0,3,test
+median_all_moving,beside_random_final_shots,valid_under_reference,0.0,0.0,3,test
+median_all_moving,beside_random_final_shots,not_scorable,0.0,0.0,3,test
+median_all_moving,beside_random_final_shots,violation_over_budget_reference,1.0,1.0,3,test
+median_all_moving,beside_random_total_shots,returned,2.0,0.0,3,test
+median_all_moving,beside_random_total_shots,no_feasible_route,7.0,0.0,3,test
+median_all_moving,beside_random_total_shots,no_valid_sample,0.0,0.0,3,test
+median_all_moving,beside_random_total_shots,valid_under_planner_costs,2.0,0.0,3,test
+median_all_moving,beside_random_total_shots,valid_under_forest_td,2.0,0.0,3,test
+median_all_moving,beside_random_total_shots,valid_under_reference,0.0,0.0,3,test
+median_all_moving,beside_random_total_shots,not_scorable,0.0,0.0,3,test
+median_all_moving,beside_random_total_shots,violation_over_budget_reference,2.0,0.0,3,test
+none (predicted costs),proposed,feasible_predicted_missions,2.0,0.0,3,test
+none (predicted costs),proposed,feasible_optimum,2.0,0.0,3,test
+none (predicted costs),proposed,feasible_mean_gap_percent_positive_means_dearer_than_exact,0.0,0.0,3,test
+none (predicted costs),proposed,infeasible_predicted_missions,7.0,0.0,3,test
+none (predicted costs),proposed,infeasible_correct,7.0,0.0,3,test
+none (predicted costs),beside_route_b,feasible_predicted_missions,2.0,0.0,3,test
+none (predicted costs),beside_route_b,feasible_optimum,1.666667,0.57735,3,test
+none (predicted costs),beside_route_b,feasible_mean_gap_percent_positive_means_dearer_than_exact,0.06709,0.116203,3,test
+none (predicted costs),beside_route_b,infeasible_predicted_missions,7.0,0.0,3,test
+none (predicted costs),beside_route_b,infeasible_correct,7.0,0.0,3,test
+none (predicted costs),beside_random_final_shots,feasible_predicted_missions,2.0,0.0,3,test
+none (predicted costs),beside_random_final_shots,feasible_optimum,1.0,1.0,3,test
+none (predicted costs),beside_random_final_shots,feasible_mean_gap_percent_positive_means_dearer_than_exact,0.0,0.0,2,test
+none (predicted costs),beside_random_final_shots,infeasible_predicted_missions,7.0,0.0,3,test
+none (predicted costs),beside_random_final_shots,infeasible_correct,7.0,0.0,3,test
+none (predicted costs),beside_random_total_shots,feasible_predicted_missions,2.0,0.0,3,test
+none (predicted costs),beside_random_total_shots,feasible_optimum,2.0,0.0,3,test
+none (predicted costs),beside_random_total_shots,feasible_mean_gap_percent_positive_means_dearer_than_exact,0.0,0.0,3,test
+none (predicted costs),beside_random_total_shots,infeasible_predicted_missions,7.0,0.0,3,test
+none (predicted costs),beside_random_total_shots,infeasible_correct,7.0,0.0,3,test

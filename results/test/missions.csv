@@ -1,0 +1,28 @@
+reference,reference_label,mission,mission_status,optimum_route,optimum_cost_As,usable_budget_As,time_limit_s,missing_terrains,weak_terrains,note,mission_set
+primary,reference_test,grid3x3_s23_m0,reference_infeasible,,,1440.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m1,reference_infeasible,,,603.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s23_m3,reference_infeasible,,,891.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m0,reference_infeasible,,,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m1,reference_infeasible,,,1683.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,grid3x3_s37_m3,reference_feasible,G D A B C,906.670005,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+primary,reference_test,showcase,reference_infeasible,,,1450.0,430.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s23_m0,reference_feasible,D A B E F I,1414.873845,1440.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s23_m1,reference_infeasible,,,603.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s23_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s23_m3,reference_infeasible,,,891.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s37_m0,reference_feasible,I F E D A,909.754189,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s37_m1,reference_feasible,H I F E B A,1657.311907,1683.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s37_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,grid3x3_s37_m3,reference_feasible,G D A B C,894.15878,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_band,reference_test,showcase,reference_infeasible,,,1450.0,430.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s23_m0,reference_infeasible,,,1440.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s23_m1,reference_infeasible,,,603.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s23_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s23_m3,reference_infeasible,,,891.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s37_m0,reference_infeasible,,,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s37_m1,reference_feasible,H I F E B A,1624.458108,1683.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s37_m2,reference_infeasible,,,1152.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,grid3x3_s37_m3,reference_infeasible,,,990.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test
+median_all_moving,reference_test,showcase,reference_infeasible,,,1450.0,430.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",test

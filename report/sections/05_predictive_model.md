@@ -1,6 +1,6 @@
 # 5. Predictive model
 
-> Draft. The predictor is frozen (`configs/predictor.yaml`). Every score in this section comes from **training and validation** recordings; **no test segment has been read**. The cost proxy, the conversion to edge costs, the selection rule, the missions and their budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. All result numbers inside the tables and the generated paragraphs are written by `scripts/report_numbers_predictor.py` from files in the repository.
+> Draft. The predictor is frozen (`configs/predictor.yaml`). Every score in 5.1 to 5.10 comes from **training and validation** recordings, written before any test segment was scored. The test errors, computed afterwards on the frozen model, are in 5.11. The cost proxy, the conversion to edge costs, the selection rule, the missions and their budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. All result numbers inside the tables and the generated paragraphs are written by `scripts/report_numbers_predictor.py` from files in the repository.
 
 ## 5.1 Inputs and output
 
@@ -389,7 +389,7 @@ Table 5.17. Exhaustive check with predicted costs, frozen formulation. No quantu
 
 - The target is a charge proxy in presumed units. It is not energy, and no battery saving has been measured.
 - All data come from one ground robot on Earth.
-- **No test result is given here.** The model was chosen on validation, so its validation score is likely to look better than its score on new recordings.
+- The model was chosen on validation, so its validation score is likely to look better than its score on new recordings. Compare it with the test errors in 5.11.
 - Validation holds few segments on some terrains and rests on few recordings (Table 3.8 and Table 5.5).
 - The rates hold only for the planned speed and window they were computed for, and they change sharply with that speed (Table 5.13).
 - The model knows only terrain and distance. Turning, slope, payload and speed changes along an edge are not modelled.
@@ -400,7 +400,16 @@ Table 5.17. Exhaustive check with predicted costs, frozen formulation. No quantu
 Added after the evaluator was frozen and the test routes were saved. Nothing in 5.1 to 5.10 used these segments, and nothing was changed after seeing them.
 
 <!-- BEGIN NUMBERS test_errors -->
-TBD (stage 9)
+| Model | Segments | Terrain | n | MAE A·s | RMSE A·s |
+|---|---:|---:|---:|---:|---:|
+| mean | all | ALL | 174 | 41.874 ± 0.000 | 60.685 ± 0.000 |
+| mean | moving | ALL | 147 | 29.525 ± 0.000 | 38.812 ± 0.000 |
+| distance | all | ALL | 174 | 40.997 ± 0.000 | 55.837 ± 0.000 |
+| distance | moving | ALL | 147 | 30.805 ± 0.000 | 39.068 ± 0.000 |
+| forest_td | all | ALL | 174 | 24.553 ± 0.099 | 37.420 ± 0.125 |
+| forest_td | moving | ALL | 147 | 16.190 ± 0.072 | 23.572 ± 0.071 |
+
+Table 5.18. TEST segment errors over all terrains (stage 9, after the freeze), mean and sample std over seeds 11, 23, 37. Per terrain: Table 10.17.
 <!-- END NUMBERS test_errors -->
 
 ![Predicted against measured charge, test segments](../figures/pred_vs_ref_segments_test.svg)

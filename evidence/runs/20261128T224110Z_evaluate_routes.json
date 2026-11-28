@@ -1,0 +1,76 @@
+{
+  "script": "scripts/evaluate_routes.py",
+  "finished_utc": "2026-11-28T22:41:10+00:00",
+  "repo": {
+    "commit": "922fcada46136bc5bb251b0e6a481fac03c73fa2",
+    "dirty": false
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/evaluator.yaml": "1a48faa8ef91772cee6e28a562eaef9cc6321f3dd31ada1291e592323d38bd58",
+    "configs/predictor.yaml": "24175485c640f7e2fc26e3b6fb9ab49e18d5e3a83b206d9896c0362fed6775b9",
+    "configs/mission_split.yaml": "e6cdc0269f192af9c5d546a349745a73d2baa180025065ec9717cda690b8b6c9",
+    "configs/scenarios/grid/grid3x3_s23_m0.yaml": "d475935766843fda7460e3e610c58b2ada3448856b905dae0fc7e27fcf942f7b",
+    "configs/scenarios/grid/grid3x3_s23_m1.yaml": "24028a1d442aae038aa6ecda432270e22d093d1275d083ccba9567021fdd6ddd",
+    "configs/scenarios/grid/grid3x3_s23_m2.yaml": "5564b01cfa9e856ddda16ffa2decdb28fff1c0289d1b43ac475217c2e1d21bd7",
+    "configs/scenarios/grid/grid3x3_s23_m3.yaml": "1b90e63437f4c57af7498d19a34ee0af4e7e5fcdecd258f2fa9e091cafbe5623",
+    "configs/scenarios/grid/grid3x3_s37_m0.yaml": "b32e03e9fa194e593eb037166eff92e4591788e6fbc8c8d212e643b23b987db5",
+    "configs/scenarios/grid/grid3x3_s37_m1.yaml": "e07c6813db5015372a480a0f1cfcec973b3316cd2c70a1df0286bfcac9f611db",
+    "configs/scenarios/grid/grid3x3_s37_m2.yaml": "526e5c96a2b4ba684e9151b2a60729a70d80f634477424beddcfbba6a0f9ed4f",
+    "configs/scenarios/grid/grid3x3_s37_m3.yaml": "83ddc597a98f388a3a08068673464654459c4cf36814a3d7bd1a0b5d86ded593",
+    "configs/scenarios/showcase.yaml": "3243f46fc43db1eb376264132d64c2b20d095b537b6a6d8a0f26ca0a6d6a7a96"
+  },
+  "outputs": {
+    "results/test/reference_rates.csv": "bc69cf3b4167e1be55b2ad235db5557e4c311b6cce05a6981e741d61bd9278ab",
+    "results/test/missions.csv": "9761e2383d7dcb5e59d64f8eda06266c347b3a54025b10f1e16a52cda6fc1216",
+    "results/test/judged_routes.csv": "00040ede0117accb34099ca857172aac812c67c0682ec23d348c1e4a7b26d67b",
+    "results/test/routes_reference_feasible.csv": "28b75ffd258821565dda101bcd0e3634f2d1ef2da3be6e0ae84e8c4030804808",
+    "results/test/routes_reference_infeasible.csv": "24ca557e5709253918423e6f9f3b5b0e0e61d4ba409821431791d1cd64b73596",
+    "results/test/routes_not_scorable.csv": "b887ddffbb6cea8f193d490a8863da96700c832dbc333585d7b06226e4da275c",
+    "results/test/planner_feasible.csv": "d47406c9e31b98a78ac0dd0bb4aa9471ba007bdae16079a87f21b84919e133ec",
+    "results/test/planner_infeasible.csv": "7ea89cfd615c20b5d02c77459a5ee431a969aa91b599a0450741c9f0fd3f7f23",
+    "results/test/violations.csv": "f6fecf5f3750c7c4457e8bad8424095115d294e598e7052bd86fcefe565e100f",
+    "results/test/seed_summary.csv": "508261b72642c153b9b54fdeaa98c3e83a00de9f37eb210bd19dc114e7f2b227",
+    "results/test/score_R.csv": "8933f9407a5798d722bb5045abd9a3cb5782ee230837bfc26fcf2fe64ab5e03b",
+    "results/test/savings.csv": "6d92fb03300dde9d0a74c3fd94674b7e6e0527e4fade9221c77b73315bd718d9",
+    "results/test/savings_summary.csv": "1993a584b19b121b2455e380cb792f794ea39da2b6fa6f499862534591191d56",
+    "results/test/optimality_gap.csv": "1610194037fa134901f91d9fae30a0017e74c6d94a802a0c1adedf391829748f",
+    "results/test/optimality_gap_summary.csv": "ca5b0000d79f8ebb0a8208883defcee1011941b466b91ab43f716dbc0c0c9673",
+    "results/test/route_points.csv": "0751bd5446a61ddf47d711d8081ecca871bc22bbdad90c2a55fe82f822c59600"
+  },
+  "extra": {
+    "stage9": true,
+    "segment_split": "test",
+    "reference_label": "reference_test",
+    "missions": [
+      "grid3x3_s23_m0",
+      "grid3x3_s23_m1",
+      "grid3x3_s23_m2",
+      "grid3x3_s23_m3",
+      "grid3x3_s37_m0",
+      "grid3x3_s37_m1",
+      "grid3x3_s37_m2",
+      "grid3x3_s37_m3",
+      "showcase"
+    ],
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317",
+      "results/test/routes.csv": "ee3af6e86783b3c735308cd07b2eabc7c44a2f690af8e91be50b2326dca84ab9",
+      "results/test/step3_reference_rates.csv": "c0fcbd5c0f7b9e3efbfdaf44cb3cdb099c968057f6e71487dbd51e0b4516a7cc"
+    }
+  }
+}

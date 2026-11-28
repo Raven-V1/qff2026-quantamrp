@@ -1,0 +1,16 @@
+reference,kind,first,second,seed,missions,matched,mean_savings_percent_positive_means_compared_route_cheaper,std,seeds_with_value,mission_set
+primary,savings,simple_reference,proposed,11,1.0,0.0,,,,validation
+primary,savings,simple_reference,proposed,23,1.0,0.0,,,,validation
+primary,savings,simple_reference,proposed,37,1.0,0.0,,,,validation
+primary,savings,simple_reference,classical_control,deterministic,1.0,0.0,,,,validation
+median_band,savings,simple_reference,proposed,11,1.0,0.0,,,,validation
+median_band,savings,simple_reference,proposed,23,1.0,0.0,,,,validation
+median_band,savings,simple_reference,proposed,37,1.0,0.0,,,,validation
+median_band,savings,simple_reference,classical_control,deterministic,1.0,0.0,,,,validation
+median_all_moving,savings,simple_reference,proposed,11,1.0,0.0,,,,validation
+median_all_moving,savings,simple_reference,proposed,23,1.0,0.0,,,,validation
+median_all_moving,savings,simple_reference,proposed,37,1.0,0.0,,,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,1.0,0.0,,,,validation
+primary,savings,simple_reference,proposed,mean over seeds,,,,,0.0,validation
+median_band,savings,simple_reference,proposed,mean over seeds,,,,,0.0,validation
+median_all_moving,savings,simple_reference,proposed,mean over seeds,,,,,0.0,validation

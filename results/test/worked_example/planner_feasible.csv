@@ -1,0 +1,14 @@
+mission,configuration,seed,status,feasible_predicted,optimum,gap_percent_positive_means_dearer_than_exact,correct,note,mission_set
+grid3x3_s11_m1,classical_control,deterministic,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,proposed,11,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_route_b,11,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_final_shots,11,no valid sample,True,False,,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_total_shots,11,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,proposed,23,route,True,False,3.96849,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_route_b,23,route,True,False,3.96849,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_final_shots,23,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_total_shots,23,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,proposed,37,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_route_b,37,route,True,False,3.96849,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_final_shots,37,no valid sample,True,False,,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m1,beside_random_total_shots,37,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation

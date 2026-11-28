@@ -312,7 +312,7 @@ The scenarios are not real geographic paths. Their size is limited so that the c
 Our rules: waypoints in any order, no node visited twice, budget checked in predicted-cost units as allowance minus reserve.
 
 1. How should negative predicted costs be handled? The current code refuses them.
-2. The frozen predictor changed the edge costs, and therefore $A$. The exhaustive check with those costs passes on the validation missions (Table 5.17); it has not been run on test missions.
+2. The frozen predictor changed the edge costs, and therefore $A$. The exhaustive check with those costs passes on the validation missions (Table 5.17); its result on the test missions is in Table 10.4.
 3. A loop of three or more nodes can still be the minimum on some mission. The decoder records such selections as invalid. The planner is frozen, so such a case would be reported as it is.
 4. What causes the bias between equal routes (Section 6.14)?
 

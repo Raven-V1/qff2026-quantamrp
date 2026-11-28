@@ -1,0 +1,163 @@
+reference,rule,configuration,seed,R,M,missions,feasible,infeasible,not_scorable,std,seeds_with_value,mission_set
+primary,primary,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_infeasible_r0,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,ours_correct_no_route_r1,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,primary,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_infeasible_r0,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_band,ours_correct_no_route_r1,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,simple_reference,deterministic,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,classical_control,deterministic,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,proposed,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_route_b,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_final_shots,11,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_total_shots,11,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,proposed,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_route_b,23,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_final_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_total_shots,23,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,proposed,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_route_b,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_final_shots,37,0.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,primary,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_infeasible_r0,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_total_shots,37,100.0,1.0,1.0,1.0,0.0,0.0,,,validation
+primary,primary,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+primary,ours_infeasible_r0,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+primary,ours_correct_no_route_r1,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+primary,primary,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,ours_infeasible_r0,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,ours_correct_no_route_r1,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,primary,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,ours_infeasible_r0,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,ours_correct_no_route_r1,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+primary,primary,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+primary,ours_infeasible_r0,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+primary,ours_correct_no_route_r1,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_band,primary,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_band,ours_infeasible_r0,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_band,ours_correct_no_route_r1,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_band,primary,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,ours_infeasible_r0,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,ours_correct_no_route_r1,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,primary,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,ours_infeasible_r0,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,ours_correct_no_route_r1,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_band,primary,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_band,ours_infeasible_r0,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_band,ours_correct_no_route_r1,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_all_moving,primary,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_all_moving,ours_infeasible_r0,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_all_moving,ours_correct_no_route_r1,proposed,mean over seeds,66.666667,,,,,,57.735027,3.0,validation
+median_all_moving,primary,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,ours_infeasible_r0,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,ours_correct_no_route_r1,beside_route_b,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,primary,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,ours_infeasible_r0,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_final_shots,mean over seeds,33.333333,,,,,,57.735027,3.0,validation
+median_all_moving,primary,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_all_moving,ours_infeasible_r0,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation
+median_all_moving,ours_correct_no_route_r1,beside_random_total_shots,mean over seeds,100.0,,,,,,0.0,3.0,validation

@@ -1,0 +1,109 @@
+reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,gap_percent_positive_means_QAOA_dearer,mission_set
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m0,reference_infeasible,1507.878355,1507.878355,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m0,reference_infeasible,1507.878355,1507.878355,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m0,reference_infeasible,1507.878355,1507.878355,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m1,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m1,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m1,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m3,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m3,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m3,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m0,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m0,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m0,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m1,reference_infeasible,1822.771486,1822.771486,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m1,reference_infeasible,1822.771486,1822.771486,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m1,reference_infeasible,1822.771486,1822.771486,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m2,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m3,reference_feasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m3,reference_feasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m3,reference_feasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,11,showcase,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,23,showcase,reference_infeasible,,,False,,test
+primary,optimality_gap_reference,classical_control,proposed,37,showcase,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s23_m0,reference_infeasible,1437.60334,1437.60334,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s23_m0,reference_infeasible,1437.60334,1437.60334,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s23_m0,reference_infeasible,1437.60334,1437.60334,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s23_m1,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s23_m1,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s23_m1,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s23_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s23_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s23_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s23_m3,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s23_m3,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s23_m3,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s37_m0,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s37_m0,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s37_m0,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s37_m1,reference_infeasible,1611.84665,1611.84665,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s37_m1,reference_infeasible,1611.84665,1611.84665,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s37_m1,reference_infeasible,1611.84665,1611.84665,True,0.0,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s37_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s37_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s37_m2,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,grid3x3_s37_m3,reference_feasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,grid3x3_s37_m3,reference_feasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,grid3x3_s37_m3,reference_feasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,11,showcase,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,23,showcase,reference_infeasible,,,False,,test
+none (predicted costs),optimality_gap_predicted,classical_control,proposed,37,showcase,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m0,reference_feasible,1414.873845,1414.873845,True,0.0,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m0,reference_feasible,1414.873845,1414.873845,True,0.0,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m0,reference_feasible,1414.873845,1414.873845,True,0.0,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m0,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m0,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m0,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m1,reference_feasible,1793.363155,1793.363155,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m1,reference_feasible,1793.363155,1793.363155,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m1,reference_feasible,1793.363155,1793.363155,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m3,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m3,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m3,reference_feasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,11,showcase,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,23,showcase,reference_infeasible,,,False,,test
+median_band,optimality_gap_reference,classical_control,proposed,37,showcase,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m0,reference_infeasible,1474.59937,1474.59937,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m0,reference_infeasible,1474.59937,1474.59937,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m0,reference_infeasible,1474.59937,1474.59937,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m1,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s23_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m0,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m0,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m0,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m1,reference_feasible,1800.729514,1800.729514,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m1,reference_feasible,1800.729514,1800.729514,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m1,reference_feasible,1800.729514,1800.729514,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m2,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,grid3x3_s37_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,grid3x3_s37_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,grid3x3_s37_m3,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,11,showcase,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,23,showcase,reference_infeasible,,,False,,test
+median_all_moving,optimality_gap_reference,classical_control,proposed,37,showcase,reference_infeasible,,,False,,test

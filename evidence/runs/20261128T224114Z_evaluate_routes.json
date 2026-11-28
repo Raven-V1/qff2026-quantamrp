@@ -1,0 +1,60 @@
+{
+  "script": "scripts/evaluate_routes.py",
+  "finished_utc": "2026-11-28T22:41:14+00:00",
+  "repo": {
+    "commit": "922fcada46136bc5bb251b0e6a481fac03c73fa2",
+    "dirty": false
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/evaluator.yaml": "1a48faa8ef91772cee6e28a562eaef9cc6321f3dd31ada1291e592323d38bd58",
+    "configs/predictor.yaml": "24175485c640f7e2fc26e3b6fb9ab49e18d5e3a83b206d9896c0362fed6775b9",
+    "configs/mission_split.yaml": "e6cdc0269f192af9c5d546a349745a73d2baa180025065ec9717cda690b8b6c9",
+    "configs/scenarios/grid/grid3x3_s11_m1.yaml": "cb60422f61631b8f6f0ae574e9b860d2897ba7cb4a099509cf7b129d7d4bb73a"
+  },
+  "outputs": {
+    "results/test/worked_example/reference_rates.csv": "e9fa0bc809013746e16cbd16470d536a4c9afcdfc53793573e9655b0b6ebe41c",
+    "results/test/worked_example/missions.csv": "f2b807b49b01f1f62914251a5b5a805b7e51b708b59c0ebc4c03e3b8be6e5c07",
+    "results/test/worked_example/judged_routes.csv": "ebc53795cbc0c86e096e0fef602fa32d707917c701d238f0e65942a18cd43dce",
+    "results/test/worked_example/routes_reference_feasible.csv": "ebc53795cbc0c86e096e0fef602fa32d707917c701d238f0e65942a18cd43dce",
+    "results/test/worked_example/routes_reference_infeasible.csv": "b887ddffbb6cea8f193d490a8863da96700c832dbc333585d7b06226e4da275c",
+    "results/test/worked_example/routes_not_scorable.csv": "b887ddffbb6cea8f193d490a8863da96700c832dbc333585d7b06226e4da275c",
+    "results/test/worked_example/planner_feasible.csv": "2a76181bd02b8202097643b2532163afd54ea79a3a5f2ee4d31508f27d2b2603",
+    "results/test/worked_example/planner_infeasible.csv": "59d38b17f98145e2c50d7933af5c45dc44cc006a820bd163615ba67fccfa3ad2",
+    "results/test/worked_example/violations.csv": "7e5a225ac81bd3378e38f11d8bdb060892e4c02b40a60eb95f39bdba7a54f710",
+    "results/test/worked_example/seed_summary.csv": "a1176054136c8beeb05d6c15516af22f2850bbcff73dd7a1cd05a2f7ea5d6e99",
+    "results/test/worked_example/score_R.csv": "eeb9397b33d8c470c2921964f853eab896d24b88aed4f9a1ea03cd37bc1cdbcb",
+    "results/test/worked_example/savings.csv": "52d252832bb098202e12a74dbff2fb04cd65aad977312e49a20e5605d54865bf",
+    "results/test/worked_example/savings_summary.csv": "c02186f49d1a88b6a1fd89a97a9e5f6afb63ab3083de2e9cb8f0d5062492f69b",
+    "results/test/worked_example/optimality_gap.csv": "8d0bdc1a936ee1fb6bc7c53b27f9c91d3fd9231e3112e7e0ddc26812c5a7f6f7",
+    "results/test/worked_example/optimality_gap_summary.csv": "8c0576d64b994be1c99e668eaf9307a9b260f40ce95c0d15ab440b40a331bbe4",
+    "results/test/worked_example/route_points.csv": "34afd73b1df132d364b218644841e91dd6b60171505732e8278104a2a00757e7"
+  },
+  "extra": {
+    "stage9": true,
+    "segment_split": "test",
+    "reference_label": "reference_test",
+    "missions": [
+      "grid3x3_s11_m1"
+    ],
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317",
+      "results/test/worked_example/routes.csv": "df8a8899d96903bcd8a4578c09a78212cf421780ebb42de1bcf72598f2bc6082",
+      "results/test/step3_reference_rates.csv": "c0fcbd5c0f7b9e3efbfdaf44cb3cdb099c968057f6e71487dbd51e0b4516a7cc"
+    }
+  }
+}
