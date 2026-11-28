@@ -1,0 +1,13 @@
+reference,reference_label,mission,mission_status,optimum_route,optimum_cost_As,usable_budget_As,time_limit_s,missing_terrains,weak_terrains,note,mission_set
+primary,reference_dev_validation,grid3x3_s11_m0,not_scorable,,,810.0,260.0,SANDY_LOAM,ASPHALT,"Constructed scenario, not a real geographic path",validation
+primary,reference_dev_validation,grid3x3_s11_m1,not_scorable,,,1161.0,208.0,SANDY_LOAM,ICE,"Constructed scenario, not a real geographic path",validation
+primary,reference_dev_validation,grid3x3_s11_m2,not_scorable,,,1026.0,156.0,SANDY_LOAM,ASPHALT,"Constructed scenario, not a real geographic path",validation
+primary,reference_dev_validation,grid3x3_s11_m3,not_scorable,,,882.0,208.0,SANDY_LOAM,ASPHALT ICE,"Constructed scenario, not a real geographic path",validation
+median_band,reference_dev_validation,grid3x3_s11_m0,not_scorable,,,810.0,260.0,SANDY_LOAM,ASPHALT,"Constructed scenario, not a real geographic path",validation
+median_band,reference_dev_validation,grid3x3_s11_m1,not_scorable,,,1161.0,208.0,SANDY_LOAM,ICE,"Constructed scenario, not a real geographic path",validation
+median_band,reference_dev_validation,grid3x3_s11_m2,not_scorable,,,1026.0,156.0,SANDY_LOAM,ASPHALT,"Constructed scenario, not a real geographic path",validation
+median_band,reference_dev_validation,grid3x3_s11_m3,not_scorable,,,882.0,208.0,SANDY_LOAM,ASPHALT ICE,"Constructed scenario, not a real geographic path",validation
+median_all_moving,reference_dev_validation,grid3x3_s11_m0,reference_infeasible,,,810.0,260.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation
+median_all_moving,reference_dev_validation,grid3x3_s11_m1,reference_feasible,I H E B A,700.661279,1161.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation
+median_all_moving,reference_dev_validation,grid3x3_s11_m2,reference_feasible,I H E D,802.683101,1026.0,156.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation
+median_all_moving,reference_dev_validation,grid3x3_s11_m3,reference_infeasible,,,882.0,208.0,,SANDY_LOAM,"Constructed scenario, not a real geographic path",validation

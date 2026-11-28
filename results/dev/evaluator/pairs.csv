@@ -1,0 +1,13 @@
+reference,kind,first,second,seed,mission,mission_status,first_cost_As,second_cost_As,matched,percent,mission_set
+primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m0,not_scorable,,,False,,validation
+primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,not_scorable,,,False,,validation
+primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m2,not_scorable,,,False,,validation
+primary,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m3,not_scorable,,,False,,validation
+median_band,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m0,not_scorable,,,False,,validation
+median_band,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,not_scorable,,,False,,validation
+median_band,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m2,not_scorable,,,False,,validation
+median_band,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m3,not_scorable,,,False,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m0,reference_infeasible,,,False,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m1,reference_feasible,,777.932374,False,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m2,reference_feasible,802.683101,802.683101,True,0.0,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,grid3x3_s11_m3,reference_infeasible,,,False,,validation

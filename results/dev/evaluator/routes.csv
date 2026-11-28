@@ -1,0 +1,9 @@
+mission,mission_set,configuration,seed,status,node_sequence,cost_label,planner_cost_As,planner_allows_route,note
+grid3x3_s11_m0,validation,simple_reference,deterministic,no feasible route,,distance_reference,,False,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m0,validation,classical_control,deterministic,no feasible route,,predicted,,False,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m1,validation,simple_reference,deterministic,no feasible route,,distance_reference,,False,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m1,validation,classical_control,deterministic,route,I H E D A,predicted,1080.50551,True,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m2,validation,simple_reference,deterministic,route,I H E D,distance_reference,887.28372,True,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m2,validation,classical_control,deterministic,route,I H E D,predicted,996.38711,True,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m3,validation,simple_reference,deterministic,no feasible route,,distance_reference,,False,"Constructed scenario, not a real geographic path"
+grid3x3_s11_m3,validation,classical_control,deterministic,no feasible route,,predicted,,False,"Constructed scenario, not a real geographic path"

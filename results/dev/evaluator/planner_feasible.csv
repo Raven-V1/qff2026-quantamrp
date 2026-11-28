@@ -1,0 +1,3 @@
+mission,configuration,seed,status,feasible_predicted,optimum,gap_percent,correct,note,mission_set
+grid3x3_s11_m1,classical_control,deterministic,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation
+grid3x3_s11_m2,classical_control,deterministic,route,True,True,0.0,,"Constructed scenario, not a real geographic path",validation

@@ -1,0 +1,53 @@
+{
+  "script": "scripts/plot_pred_vs_ref.py",
+  "finished_utc": "2026-11-28T21:27:46+00:00",
+  "repo": {
+    "commit": "a2edacd3172e45fde2d13f2146c822e4a600d13c",
+    "dirty": false
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/evaluator.yaml": "959d7f77e61a66a629d2ecbe7f8d9e4cbaef1d9a6b934107b5b886a16c3d0f74",
+    "configs/predictor.yaml": "24175485c640f7e2fc26e3b6fb9ab49e18d5e3a83b206d9896c0362fed6775b9",
+    "configs/predictor_selection.yaml": "87e410668fefef23bc9a4d4f27c39e841ecfb4fbe1c5bea4ce18158591d250a1",
+    "configs/mission_split.yaml": "e6cdc0269f192af9c5d546a349745a73d2baa180025065ec9717cda690b8b6c9"
+  },
+  "outputs": {
+    "results/dev/evaluator/prediction_errors.csv": "ddd0fde325d57e0ae1e8b840d16fdfb4317b4eb788aa0c3058d4502a8a1afe72",
+    "results/dev/evaluator/prediction_errors_summary.csv": "bdc1ed129411e23fb23e95d272ec1dde7139efd037891b60af00a3d29ba43c88",
+    "results/dev/evaluator/predictions.csv": "aa27e38da8a2d58a27960e78f38335ad87595b9481895874859655842b4bfd9d",
+    "results/dev/evaluator/pred_vs_ref_segments_validation_used_for_selection_not_test.svg": "bf3e1a67f0d9a3ed0c48c15e181fb5d3dcff80feb6c7398defcb0da6566f6427",
+    "results/dev/evaluator/pred_vs_ref_segments_validation_used_for_selection_not_test.png": "5dae227a369f351a94fe73d41e1bc2a81f8ec6e9603706047aefa11b833640e9"
+  },
+  "extra": {
+    "stage9": false,
+    "segment_split": "val",
+    "subsets": [
+      "moving"
+    ],
+    "evaluation_set": "validation (used for selection), not the test result",
+    "seeds": [
+      11,
+      23,
+      37
+    ],
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317",
+      "results/dev/evaluator/route_points.csv": "3e1a2d8cd00f04489c3a5222f4a3056fb15972b96a6e66daa2831d2bd76e849d"
+    }
+  }
+}

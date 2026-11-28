@@ -1,0 +1,4 @@
+reference,kind,first,second,seed,missions,matched,mean_percent,mission_set
+primary,savings,simple_reference,classical_control,deterministic,4,0,,validation
+median_band,savings,simple_reference,classical_control,deterministic,4,0,,validation
+median_all_moving,savings,simple_reference,classical_control,deterministic,4,1,0.0,validation

@@ -1,0 +1,16 @@
+reference,terrain,segments,recordings,rate_As_per_m,available,weak,reference_label,mission_set
+primary,ASPHALT,3,1,44.477999,True,True,reference_dev_validation,validation
+primary,FLOORING,27,2,21.170391,True,False,reference_dev_validation,validation
+primary,ICE,3,1,20.881244,True,True,reference_dev_validation,validation
+primary,SANDY_LOAM,0,0,,False,False,reference_dev_validation,validation
+primary,SNOW,7,2,47.404137,True,False,reference_dev_validation,validation
+median_band,ASPHALT,3,1,45.405224,True,True,reference_dev_validation,validation
+median_band,FLOORING,27,2,20.01433,True,False,reference_dev_validation,validation
+median_band,ICE,3,1,20.980632,True,True,reference_dev_validation,validation
+median_band,SANDY_LOAM,0,0,,False,False,reference_dev_validation,validation
+median_band,SNOW,7,2,45.902354,True,False,reference_dev_validation,validation
+median_all_moving,ASPHALT,10,3,27.829215,True,False,reference_dev_validation,validation
+median_all_moving,FLOORING,39,2,24.286155,True,False,reference_dev_validation,validation
+median_all_moving,ICE,9,2,20.411397,True,False,reference_dev_validation,validation
+median_all_moving,SANDY_LOAM,4,1,12.684288,True,True,reference_dev_validation,validation
+median_all_moving,SNOW,12,3,43.297867,True,False,reference_dev_validation,validation
