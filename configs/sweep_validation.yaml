@@ -1,0 +1,22 @@
+# QAOA tuning sweep on VALIDATION missions only (scripts/sweep_qaoa.py).
+# The script refuses any mission that is not listed under "validation" in
+# configs/mission_split.yaml. Nothing here is frozen.
+
+base: configs/qaoa.yaml      # every setting not listed below comes from this file
+
+missions:                    # grid scenario names (configs/scenarios/grid/<name>.yaml)
+  - grid3x3_s11_m0
+  - grid3x3_s11_m1
+  - grid3x3_s11_m2
+  - grid3x3_s11_m3
+# QAOA seeds are the official ones in configs/seeds.yaml.
+
+grid:                        # every combination is one setting: 3 x 3 x 2 = 18
+  penalty_scale: [1.0, 0.3, 0.1]   # A = scale x (sum of edge costs) + margin
+  aggregation: [1.0, 0.25, 0.1]    # 1.0 = plain average, below = CVaR share
+  reps: [2, 3]                     # number of cost + mixer layers
+
+current:                     # the setting used so far, marked in the tables
+  penalty_scale: 1.0
+  aggregation: 1.0
+  reps: 2

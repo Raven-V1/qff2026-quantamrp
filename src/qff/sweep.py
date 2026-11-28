@@ -1,0 +1,105 @@
+"""Rules of the validation sweep: which missions are allowed, what counts as a
+finished run, and how settings are ranked.
+
+The ranking rule was written into the action plan BEFORE any sweep run:
+    required   on every validation mission the QUBO minimum is a valid route
+    1.         higher fraction of runs where route B (most frequent valid
+               sample) is the optimum; a run with no valid sample counts as no
+    2.         higher mean P(optimum)
+    3.         lower mean cost preference (over runs with a valid sample)
+    4.         lower mean planning time (exhaustive check not included)
+"Optimum" here means ANY valid route with the smallest predicted cost, so two
+routes with equal cost both count.
+"""
+
+from __future__ import annotations
+
+import json
+from itertools import product
+from pathlib import Path
+from statistics import mean, stdev
+
+from qff.runs import RUN_FILES
+
+SAME_COST = 1e-6  # costs closer than this (A·s) are treated as equal
+# The three settings the sweep varies, in the order used for names and tables.
+VARIED = ("penalty_scale", "aggregation", "reps")
+
+
+def check_validation_only(missions: list[str], split: dict) -> None:
+    """Raise an error unless every mission is a validation mission."""
+    validation, test = set(split["validation"]), set(split["test"])
+    if validation & test:
+        raise ValueError(f"missions listed as validation AND test: {sorted(validation & test)}")
+    if not missions:
+        raise ValueError("no missions to run")
+    refused = [m for m in missions if m not in validation or m in test]
+    if refused:
+        raise ValueError(f"refused: not validation missions: {', '.join(refused)}")
+
+
+def expand_settings(grid: dict) -> list[dict]:
+    """Every combination of the listed values (itertools.product does the nesting)."""
+    return [dict(zip(VARIED, values)) for values in product(*(grid[key] for key in VARIED))]
+
+
+def setting_name(setting: dict) -> str:
+    return (f"ps{setting['penalty_scale']}_agg{setting['aggregation']}"
+            f"_reps{setting['reps']}")
+
+
+def is_complete(folder: Path, expected: dict) -> bool:
+    """Is this run already finished, with exactly these settings?
+
+    summary.json is written last, so a readable one means the run ended normally.
+    A finished run made with DIFFERENT settings is an error: silently keeping or
+    overwriting it would mix two experiments.
+    """
+    try:
+        found = json.loads((folder / "summary.json").read_text())["sweep"]
+    except (OSError, ValueError, KeyError):
+        return False
+    if found != expected:
+        raise ValueError(f"{folder} holds a run made with other settings; move it away first")
+    return all((folder / name).exists() for name in (*RUN_FILES, "metrics.json"))
+
+
+def optimum_scores(metrics: dict) -> dict:
+    """The pre-registered yes/no answers and P(optimum) from one metrics result."""
+    routes = metrics["routes"]  # every valid route, cheapest first
+    best = routes[0]["cost_As"]
+
+    def hits(chosen: dict) -> int:
+        return int(chosen["found"] and chosen["cost_As"] <= best + SAME_COST)
+
+    optimal_shots = sum(r["shots"] for r in routes if r["cost_As"] <= best + SAME_COST)
+    return {"route_a_optimum": hits(metrics["route_a"]),
+            "route_b_optimum": hits(metrics["route_b"]),
+            # stricter: the very same route as the exact search returns
+            "route_b_exact_walk": int(metrics["route_b"]["is_optimum"]),
+            "p_optimum": optimal_shots / metrics["shots"]}
+
+
+def mean_std(values: list) -> tuple[float | None, float | None, int]:
+    """Mean, sample std and count, ignoring values that do not exist (None)."""
+    present = [v for v in values if v is not None]
+    return (mean(present) if present else None,
+            stdev(present) if len(present) > 1 else None, len(present))
+
+
+def rank_key(row: dict) -> tuple:
+    """Smaller is better in every position, so "higher is better" gets a minus sign.
+
+    Rounding makes means that differ only by floating point noise count as equal.
+    """
+    preference = row["cost_preference_mean"]
+    return (-round(row["route_b_optimum_mean"], 9),
+            -round(row["p_optimum_mean"], 9),
+            round(preference, 9) if preference is not None else float("inf"),
+            row["runtime_s_mean"])
+
+
+def rank_settings(rows: list[dict]) -> list[dict]:
+    """The eligible settings, best first, each with its rank. Rejected ones are left out."""
+    ordered = sorted((r for r in rows if r["eligible"]), key=rank_key)
+    return [{**row, "rank": position} for position, row in enumerate(ordered, start=1)]

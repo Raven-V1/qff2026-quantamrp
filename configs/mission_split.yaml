@@ -1,0 +1,23 @@
+# Which missions may be used for choosing settings, and which stay untouched.
+# Decided by Carlos on Nov 27, 2026, before the tuning sweep. All route graphs
+# are constructed scenarios, not real geographic paths.
+#
+# Disclosure: the showcase was run once with the default settings (commit
+# c2de202) and its result was seen before this split was written.
+
+validation:        # used for tuning
+  - grid3x3_s11_m0
+  - grid3x3_s11_m1
+  - grid3x3_s11_m2
+  - grid3x3_s11_m3
+
+test:              # not used for any choice
+  - grid3x3_s23_m0
+  - grid3x3_s23_m1
+  - grid3x3_s23_m2
+  - grid3x3_s23_m3
+  - grid3x3_s37_m0
+  - grid3x3_s37_m1
+  - grid3x3_s37_m2
+  - grid3x3_s37_m3
+  - showcase
