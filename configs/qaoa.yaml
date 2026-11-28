@@ -1,5 +1,5 @@
-# PLANNER SETTINGS, FROZEN on Nov 27, 2026, chosen by Carlos. Do not edit.
-# The hash of the freeze commit is added here by the next commit.
+# FROZEN at commit 4fba9b0, Nov 27, 2026, chosen by Carlos. Planner settings, do not edit.
+# (That commit holds the frozen code and settings; this line was added right after.)
 #
 # Reasons, decided AFTER seeing the stage 4 validation sweep:
 #   a) forbid_two_cycles: true. The lowest value of H on grid3x3_s11_m0 was a

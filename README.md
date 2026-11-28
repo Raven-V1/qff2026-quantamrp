@@ -68,7 +68,7 @@ Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second mach
 
 ## Frozen version
 
-Planner: frozen on Nov 27, 2026; the commit is named at the top of `configs/qaoa.yaml`. Settings from before the freeze are kept in `configs/qaoa_pre_freeze.yaml`.
+Planner: frozen at commit `4fba9b0` (Nov 27, 2026), named at the top of `configs/qaoa.yaml`. Settings from before the freeze are kept in `configs/qaoa_pre_freeze.yaml`.
 
 Predictor, final commit and configuration hashes: TBD.
 
