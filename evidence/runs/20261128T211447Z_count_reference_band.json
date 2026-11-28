@@ -1,0 +1,42 @@
+{
+  "script": "scripts/count_reference_band.py",
+  "finished_utc": "2026-11-28T21:14:47+00:00",
+  "repo": {
+    "commit": "f47af756302c0d9d84d3624fcf05562a1dba5ae6",
+    "dirty": false
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/data.yaml": "00934fa5ff8f64e2eb62713bb7ae293c4a12e9aa9e4bfe328c365b62d9764d30"
+  },
+  "outputs": {
+    "results/dev/reference_band_counts.csv": "1263853534de0ff81e2869b9368dc6b5bfc05c5ca8c893a51e075c0dc9951e60"
+  },
+  "extra": {
+    "split": "test",
+    "columns_loaded": [
+      "recording_id",
+      "terrain",
+      "split",
+      "distance_m"
+    ],
+    "counts_only": true,
+    "input_sha256": {
+      "results/dev/segments.csv": "456db24fbc21ee8d96e11a49375d07edacd8dbaee946b54d036c4a30b59d5317"
+    }
+  }
+}

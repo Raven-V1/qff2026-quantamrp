@@ -1,0 +1,6 @@
+terrain,test_segments,moving_segments,moving_recordings,band_from_m,band_to_m,band_segments,band_recordings,band_segments_from_mixed
+ASPHALT,33,31,3,2.0,3.0,9,2,8
+FLOORING,51,50,4,2.0,3.0,32,3,3
+ICE,33,33,4,2.0,3.0,25,3,0
+SANDY_LOAM,13,1,1,2.0,3.0,1,1,0
+SNOW,44,32,5,2.0,3.0,8,3,3
