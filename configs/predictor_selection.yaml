@@ -1,0 +1,103 @@
+# Rule for choosing the FINAL cost predictor. PRE-REGISTERED (stage 8): committed
+# before anything was scored under this rule. Some models below had already been
+# scored as baselines; see "already_seen" at the end. Any change after that commit
+# must be disclosed in the report. Our own design, documented.
+
+target: charge_As        # our cost proxy per 10 s segment (A·s, presumed). Not energy.
+
+data:
+  segments: results/dev/segments.csv
+  loader: qff.splits.load_dev_segments   # returns train and validation rows, never test
+  fit_on: train                          # no refit on train + validation
+  score_on: val
+  seeds_from: configs/seeds.yaml         # 11, 23, 37
+
+# How a per-segment prediction becomes an edge cost. A scenario edge only has a
+# terrain and a length, plus the mission's planned speed v. Driving it takes
+# length / v seconds, that is length / (v x window) windows of v x window metres:
+#     rate(terrain) = prediction(terrain, distance_m = v x window) / (v x window)
+#     edge cost     = rate(terrain) x length
+# With v = 0.25 m/s and window = 10 s, the predictor is asked about 2.5 m.
+edge_conversion:
+  planned_speed_from: configs/grids.yaml   # planned_speed_mps
+  window_from: configs/data.yaml           # segments.window_s
+
+# ELIGIBLE candidates, SIMPLEST FIRST. The order is part of the choice rule.
+# They may use terrain and distance_m only: what is known before the trip.
+# fit_rows: "all" = every training segment, moving or not (as in the existing
+# baselines); "moving" = training segments flagged as moving.
+candidates:
+  - name: mean
+    inputs: []
+    fit_rows: all
+    rule: training mean charge (reference)
+
+  - name: distance
+    inputs: [distance_m]
+    fit_rows: all
+    rule: "a + b x distance_m, least squares (the challenge's distance-based reference)"
+
+  - name: terrain_mean
+    inputs: [terrain]
+    fit_rows: all
+    rule: training mean charge of the terrain, ignores distance
+
+  - name: terrain_rate
+    inputs: [terrain, distance_m]
+    fit_rows: moving     # charge per metre has no meaning without movement
+    rule: "training median charge per metre of the terrain x distance_m (the interim rule)"
+
+  - name: linear_td
+    inputs: [terrain, distance_m]
+    fit_rows: all
+    rule: "one 0/1 column per terrain + distance_m, one shared slope, least squares"
+
+  - name: linear_txd
+    inputs: [terrain, distance_m]
+    fit_rows: all
+    rule: "own intercept and own slope for each terrain, least squares"
+
+  - name: forest_td
+    inputs: [terrain, distance_m]
+    fit_rows: all
+    rule: random forest, same settings and preprocessing as the existing forest baseline
+    settings: {n_estimators: 300, min_samples_leaf: 3}
+    seeded: true         # fitted once per official seed
+
+# REFERENCE ONLY, never chosen. These are the existing models of
+# src/qff/baselines.py, with inputs measured during the traversal.
+reference_only:
+  label: "measured stand-ins, not available at planning time"
+  models: [linear, forest]
+  inputs: [terrain, distance_m, mean_speed_mps, mean_turn_mps, reverse_frac]
+  fit_rows: all
+
+metrics:
+  primary:
+    metric: MAE
+    subset: moving       # validation segments with the moving flag of configs/data.yaml
+    over_seeds: mean     # models without randomness give the same value for each seed
+  also_reported:
+    metrics: [MAE, RMSE]
+    subsets: [moving, all]
+    breakdown: overall and per terrain, each with n
+
+eligibility:
+  requirement: >-
+    the predicted edge rate (A·s per metre, at distance_m = v x window) is above 0
+    for all five terrains, for every seed
+  clipping: none         # a candidate that fails is ineligible, never repaired
+
+choice:
+  tolerance: 0.05
+  rule:
+    - drop every candidate that fails the eligibility requirement
+    - best = the lowest primary MAE among the eligible candidates
+    - keep the eligible candidates with primary MAE <= (1 + tolerance) x best, unrounded
+    - choose the one listed earliest above (the simplest)
+
+# Disclosure: what had already been seen on validation data when this was written.
+already_seen:
+  - "mean, distance, linear and forest baselines on this validation split, all segments (results/dev/baselines_val.csv)"
+  - "an exploratory forest on terrain + distance_m only, on the earlier provisional split (action plan, Nov 27)"
+  - "the terrain_rate numbers as interim edge rates (training data only) and the planner validation runs that used them"
