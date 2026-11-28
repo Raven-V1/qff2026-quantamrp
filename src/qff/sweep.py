@@ -81,6 +81,31 @@ def mean_std(values: list) -> tuple[float | None, float | None, int]:
             stdev(present) if len(present) > 1 else None, len(present))
 
 
+STRONG_TILT_Z = 2.58  # about a 1 % chance for a fair coin to land this far from half
+
+
+def two_route_tilts(pairs: list[tuple[int, int]]) -> dict:
+    """On missions with exactly two valid routes: how lopsided are the valid shots?
+
+    Each pair is (shots on the first route, shots on the second) of one run. A
+    fair coin would put half on each. z says how many "typical coin-flip
+    deviations" a run is from half; |z| above STRONG_TILT_Z counts as strong.
+
+    DIAGNOSTIC ADDED AFTER SEEING THE SWEEP RESULTS; it plays no part in the
+    ranking. Its use: on a mission where both routes cost the same, any strong
+    tilt cannot come from cost, so it shows how much tilt arises without a cost
+    difference.
+    """
+    used = [(a, b) for a, b in pairs if a + b > 0]
+    z = [(a - (a + b) / 2) / ((a + b) / 4) ** 0.5 for a, b in used]
+    total = sum(a + b for a, b in used)
+    return {"runs_with_valid_sample": len(used),
+            "mean_share_on_first": mean(a / (a + b) for a, b in used) if used else None,
+            "pooled_share_on_first": sum(a for a, _ in used) / total if total else None,
+            "strong_tilts_to_first": sum(v > STRONG_TILT_Z for v in z),
+            "strong_tilts_to_second": sum(v < -STRONG_TILT_Z for v in z)}
+
+
 def rank_key(row: dict) -> tuple:
     """Smaller is better in every position, so "higher is better" gets a minus sign.
 

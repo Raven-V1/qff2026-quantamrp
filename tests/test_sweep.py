@@ -16,7 +16,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from qff.runs import RUN_FILES  # noqa: E402
 from qff.sweep import (check_validation_only, expand_settings, is_complete,  # noqa: E402
-                       mean_std, optimum_scores, rank_settings, setting_name)
+                       mean_std, optimum_scores, rank_settings, setting_name,
+                       two_route_tilts)
 
 CONFIG = yaml.safe_load((ROOT / "configs/sweep_validation.yaml").read_text())
 SPLIT = yaml.safe_load((ROOT / "configs/mission_split.yaml").read_text())
@@ -87,6 +88,18 @@ class ScoreTests(unittest.TestCase):
         average, spread, n = mean_std([1.0, None, 3.0])
         self.assertEqual((average, n), (2.0, 2))
         self.assertAlmostEqual(spread, 2 ** 0.5)
+
+
+class TiltTests(unittest.TestCase):
+    def test_strong_tilts_are_counted_by_direction(self):
+        # 40 of 50 is far from half, 27 of 50 is not; a run without shots is ignored
+        t = two_route_tilts([(40, 10), (10, 40), (27, 23), (0, 0)])
+        self.assertEqual(t["runs_with_valid_sample"], 3)
+        self.assertEqual((t["strong_tilts_to_first"], t["strong_tilts_to_second"]), (1, 1))
+        self.assertAlmostEqual(t["pooled_share_on_first"], 77 / 150)
+
+    def test_no_valid_sample_at_all(self):
+        self.assertIsNone(two_route_tilts([(0, 0)])["mean_share_on_first"])
 
 
 def row(name, b, p, preference, time, eligible=True):

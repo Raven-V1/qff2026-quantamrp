@@ -86,18 +86,22 @@ def package_versions() -> dict:
 
 
 def write_run_record(root: Path, script: str, configs: list[str],
-                     outputs: list[str], extra: dict | None = None) -> Path:
+                     outputs: list[str], extra: dict | None = None,
+                     repo: dict | None = None) -> Path:
     """Write evidence/runs/<UTC time>_<script>.json and return its path.
 
     `configs` and `outputs` are paths relative to the repo root.
     `extra` is for anything script-specific (for example the seeds used).
+    `repo` is the git state the script saw when it STARTED (from git_state). A
+    script that rewrites files tracked by git must pass it, otherwise its own new
+    outputs make a run of clean code look "dirty".
     """
     now = datetime.now(timezone.utc)
     borealtc = root / "data/BorealTC"
     record = {
         "script": script,
         "finished_utc": now.isoformat(timespec="seconds"),
-        "repo": git_state(root),
+        "repo": repo or git_state(root),
         "borealtc_commit": _git(["rev-parse", "HEAD"], borealtc) if borealtc.exists() else None,
         "python": sys.version.split()[0],
         "platform": platform.platform(),

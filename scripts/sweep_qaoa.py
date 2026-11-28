@@ -47,7 +47,8 @@ from qff.runs import (RUN_FILES, build_summary, plan, save_run, timing_record,  
                       write_json_last)
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
 from qff.sweep import (VARIED, check_validation_only, expand_settings, is_complete,  # noqa: E402
-                       mean_std, optimum_scores, rank_settings, setting_name)
+                       mean_std, optimum_scores, rank_settings, setting_name,
+                       two_route_tilts)
 
 CONFIG = "configs/sweep_validation.yaml"
 SPLIT = "configs/mission_split.yaml"
@@ -141,7 +142,13 @@ def read_run(folder: Path) -> dict:
     metrics = json.loads((folder / "metrics.json").read_text())
     timing = json.loads((folder / "timing.json").read_text())
     sweep, r = summary["sweep"], summary["resources"]
+    # shots on each route, only where there are exactly two (cheaper one first)
+    pair = metrics["routes"] if metrics["valid_routes_total"] == 2 else [None, None]
     return {
+        "first_route": pair[0] and pair[0]["route"],
+        "first_route_shots": pair[0] and pair[0]["shots"],
+        "second_route": pair[1] and pair[1]["route"],
+        "second_route_shots": pair[1] and pair[1]["shots"],
         "setting": sweep["setting"], **{key: sweep["settings"][key] for key in VARIED},
         "mission": sweep["mission"], "seed": sweep["seed"], "cost_label": summary["cost_label"],
         "qubits": r["qubits"], "penalty_weight_A": summary["encoding"]["penalty_weight_A"],
@@ -224,7 +231,14 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     for row in rows:
         row["rank"] = rank_of.get(row["setting"])  # empty for rejected settings
         row["rank_if_equal_cost_missions_counted"] = old_way.get(row["setting"])
-    rows.sort(key=lambda r: (r["rank"] is None, r["rank"] or 0, r["setting"]))
+    # POST HOC, for description only: the same score order if the hard requirement
+    # is ignored. It is NOT the pre-registered ranking.
+    unrestricted = {r["setting"]: r["rank"]
+                    for r in rank_settings([{**r, "eligible": True} for r in rows])}
+    for row in rows:
+        row["post_hoc_order_ignoring_requirement"] = unrestricted[row["setting"]]
+    rows.sort(key=lambda r: (r["rank"] is None, r["rank"] or 0,
+                             r["post_hoc_order_ignoring_requirement"]))
 
     control = pd.DataFrame(random_runs(missions, seeds, final_shots,
                                        runs[runs["setting"] == current]))
@@ -238,10 +252,23 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     table.insert(1, "cost_label", COST_LABEL)
     table.insert(2, "note", SCENARIO_NOTE)
     for column in ("rank", "rank_if_equal_cost_missions_counted", "reps",
+                   "post_hoc_order_ignoring_requirement",
                    "qubo_min_valid_missions", "missions"):
         table[column] = table[column].astype("Int64")  # whole numbers that may be empty
+    tilts = []
+    for mission, own in runs[runs["first_route"].notna()].groupby("mission"):
+        pairs = list(zip(own["first_route_shots"].astype(int),
+                         own["second_route_shots"].astype(int)))
+        differ = bool(own["routes_differ_in_cost"].iloc[0])
+        tilts.append({"mission": mission, "cost_label": COST_LABEL, "note": SCENARIO_NOTE,
+                      "first_route": own["first_route"].iloc[0],
+                      "second_route": own["second_route"].iloc[0],
+                      "first_is": "the cheaper route" if differ else "equal cost, first by name",
+                      **two_route_tilts(pairs)})
+    tilts = pd.DataFrame(tilts)
     paths = [ROOT / "results/dev/sweep_runs.csv", ROOT / "results/dev/sweep_summary.csv",
-             SWEEP / "random_control.json"]
+             SWEEP / "random_control.json", ROOT / "results/dev/sweep_preference_check.csv"]
+    tilts.round(6).to_csv(paths[3], index=False)
     runs.round(6).to_csv(paths[0], index=False)
     table.round(6).to_csv(paths[1], index=False)
     paths[2].write_text(json.dumps({"note": CONTROL_NOTE, "cost_label": COST_LABEL,
@@ -261,8 +288,13 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     pd.set_option("display.width", 220)
     headings = ["rank", "setting", "QUBO ok", "B opt", "P(opt)", "cost pref", "opt share",
                 "valid", "A opt", "time s"]
-    for title, part in (("Top 5 by the pre-registered rule:", top),
-                        ("Current setting and random control:", reference)):
+    sections = [("Top 5 by the pre-registered rule:", top)]
+    if top.empty:
+        print("\nThe pre-registered rule ranks NOTHING: no setting meets the hard requirement.")
+        sections = [("POST HOC, NOT the pre-registered ranking (hard requirement ignored), top 5:",
+                     table[table["method"] == "qaoa"]
+                     .sort_values("post_hoc_order_ignoring_requirement").head(5))]
+    for title, part in (*sections, ("Current setting and random control:", reference)):
         printed = part[shown].round(4)
         printed.columns = headings
         print(f"\n{title}")
@@ -275,6 +307,11 @@ def summarize(runs: pd.DataFrame, settings: list[dict], current: str, missions: 
     print("Order if the equal-cost mission were counted in tie break 2: "
           + (", ".join(f"{r['setting']} {r['rank']} -> {r['rank_if_equal_cost_missions_counted']}"
                        for r in moved) if moved else "unchanged"))
+    print("\nDiagnostic added after seeing results (all settings together): lopsidedness "
+          "between the two valid routes")
+    print(tilts[["mission", "first_is", "runs_with_valid_sample", "pooled_share_on_first",
+                 "strong_tilts_to_first", "strong_tilts_to_second"]]
+          .round(3).to_string(index=False))
     return paths
 
 
@@ -391,7 +428,8 @@ def main() -> None:
                "complete_sweep": full, "runs_made": ran, "runs_skipped": skipped,
                "wall_s": wall, "peak_rss_GiB": peak, "run_commits": commits, "seeds": seeds,
                "cost_label": COST_LABEL,
-               "input_sha256": inputs})
+               "input_sha256": inputs},
+        repo=state)
 
 
 if __name__ == "__main__":
