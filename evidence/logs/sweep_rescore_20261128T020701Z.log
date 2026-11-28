@@ -1,0 +1,35 @@
+Sweep on validation missions only, INTERIM costs, constructed scenario, not a real geographic path.
+commit 1f2d545, dirty False, 216 runs requested
+Rescored 216 saved runs (no QAOA). metrics.json changed: grid3x3_s11_m0 0, grid3x3_s11_m1 0, grid3x3_s11_m2 0, grid3x3_s11_m3 0
+
+VALIDATION missions, constructed scenarios, INTERIM costs. Means over 12 runs per row.
+Cost pref and optimum share leave out missions whose valid routes cost the same: grid3x3_s11_m3.
+
+The pre-registered rule ranks NOTHING: no setting meets the hard requirement.
+
+POST HOC, NOT the pre-registered ranking (hard requirement ignored), top 5:
+ rank             setting  QUBO ok  B opt  P(opt)  cost pref  opt share  valid  A opt  time s
+ <NA>  ps1.0_agg1.0_reps3        3 0.9167  0.0242     0.9628     0.6709 0.0374 1.0000 22.9303
+ <NA>  ps0.1_agg0.1_reps2        2 0.8333  0.0233     0.9923     0.5249 0.0340 1.0000 15.4355
+ <NA> ps0.3_agg0.25_reps2        3 0.8333  0.0160     0.9941     0.5306 0.0239 1.0000 14.6130
+ <NA> ps1.0_agg0.25_reps2        3 0.8333  0.0157     0.9988     0.5078 0.0250 1.0000 14.5900
+ <NA> ps0.3_agg0.25_reps3        3 0.7500  0.0374     0.9945     0.5220 0.0521 0.9167 24.0925
+
+Current setting and random control:
+ rank            setting  QUBO ok  B opt  P(opt)  cost pref  opt share  valid  A opt  time s
+ <NA> ps1.0_agg1.0_reps2        3 0.5000  0.0106     1.0077     0.4342 0.0182 0.8333 13.3352
+ <NA> random_final_shots     <NA> 0.1667  0.0001     1.0384     0.3222 0.0002 0.2500       -
+ <NA> random_total_shots     <NA> 0.7500  0.0002     0.9992     0.5066 0.0003 1.0000       -
+
+Rejected (QUBO minimum invalid on some mission): ps1.0_agg1.0_reps3 (3/4 valid), ps0.1_agg0.1_reps2 (2/4 valid), ps0.3_agg0.25_reps2 (3/4 valid), ps1.0_agg0.25_reps2 (3/4 valid), ps0.3_agg0.25_reps3 (3/4 valid), ps0.1_agg0.1_reps3 (2/4 valid), ps0.1_agg1.0_reps3 (2/4 valid), ps0.3_agg0.1_reps2 (3/4 valid), ps1.0_agg0.1_reps3 (3/4 valid), ps0.1_agg0.25_reps2 (2/4 valid), ps0.3_agg1.0_reps2 (3/4 valid), ps1.0_agg0.1_reps2 (3/4 valid), ps0.3_agg0.1_reps3 (3/4 valid), ps0.1_agg1.0_reps2 (2/4 valid), ps0.3_agg1.0_reps3 (3/4 valid), ps0.1_agg0.25_reps3 (2/4 valid), ps1.0_agg0.25_reps3 (3/4 valid), ps1.0_agg1.0_reps2 (3/4 valid)
+Order if the equal-cost mission were counted in tie break 2: unchanged
+
+Diagnostic added after seeing results (all settings together): lopsidedness between the two valid routes
+       mission                  first_is  runs_with_valid_sample  pooled_share_on_first  strong_tilts_to_first  strong_tilts_to_second
+grid3x3_s11_m0         the cheaper route                      51                  0.549                      5                       0
+grid3x3_s11_m1         the cheaper route                      49                  0.522                      3                       0
+grid3x3_s11_m2         the cheaper route                      54                  0.544                     11                       0
+grid3x3_s11_m3 equal cost, first by name                      52                  0.432                      0                      11
+
+0 runs made, 0 skipped, 1.1 minutes, peak process memory 0.20 GiB, run commits: 34574dc
+Run record: evidence/runs/20261128T020809Z_sweep_qaoa.json

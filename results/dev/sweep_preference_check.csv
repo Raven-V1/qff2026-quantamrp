@@ -1,0 +1,5 @@
+mission,cost_label,note,first_route,second_route,first_is,runs_with_valid_sample,mean_share_on_first,pooled_share_on_first,strong_tilts_to_first,strong_tilts_to_second
+grid3x3_s11_m0,interim,"Constructed scenario, not a real geographic path",I H E D A B,I H G D E B,the cheaper route,51,0.551977,0.548555,5,0
+grid3x3_s11_m1,interim,"Constructed scenario, not a real geographic path",I H E D A,I H E B A,the cheaper route,49,0.473933,0.522267,3,0
+grid3x3_s11_m2,interim,"Constructed scenario, not a real geographic path",I H G D,I H E D,the cheaper route,54,0.538401,0.544164,11,0
+grid3x3_s11_m3,interim,"Constructed scenario, not a real geographic path",I H E D A,I H G D A,"equal cost, first by name",52,0.443374,0.432137,0,11
