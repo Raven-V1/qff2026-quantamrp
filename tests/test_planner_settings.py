@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from qff.qaoa import run_qaoa  # noqa: E402
+from qff.runs import build_summary, plan  # noqa: E402
 from qff.scenarios import parse_scenario  # noqa: E402
 
 SCENARIO = parse_scenario({
@@ -39,6 +40,15 @@ class SettingsTests(unittest.TestCase):
         new = run_qaoa(SCENARIO, COST, {**OLD, "penalty_scale": 1.0, "aggregation": 1.0}, seed=11)
         self.assertTrue(old["samples"].equals(new["samples"]))
         self.assertTrue(old["history"].equals(new["history"]))
+
+    def test_summary_counts_shots_on_every_minimum_cost_route(self):
+        tie = {("S", "A"): 1.0, ("A", "T"): 1.0, ("S", "T"): 2.0}  # both routes cost 2
+        planned = plan(SCENARIO, tie, OLD, seed=11)
+        samples = planned["run"]["samples"]
+        shots = samples[samples["valid"]].set_index("walk")["shots"]
+        self.assertTrue({"S A T", "S T"} <= set(shots.index))  # both were measured
+        summary = build_summary(SCENARIO, tie, 11, planned, None)
+        self.assertEqual(summary["samples"]["shots_on_exact_optimum"], int(shots.sum()))
 
     def test_two_cycle_setting_reaches_the_run(self):
         both_ways = parse_scenario({

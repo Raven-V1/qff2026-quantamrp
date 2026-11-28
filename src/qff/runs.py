@@ -23,7 +23,7 @@ from qiskit import qasm3
 from qff.costs import COST_LABEL
 from qff.provenance import machine_specs
 from qff.qaoa import run_qaoa
-from qff.routes import best_route, route_cost, route_length_m, route_time_s
+from qff.routes import TOLERANCE, best_route, route_cost, route_length_m, route_time_s
 from qff.scenarios import SCENARIO_NOTE, Scenario
 
 RUN_FILES = ("summary.json", "samples.csv", "history.csv", "circuit.qasm", "timing.json")
@@ -57,8 +57,11 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
         for kind in row.violations.split(";"):
             violations_shots[kind] += row.shots
             violations_strings[kind] += 1
-    exact_walk = " ".join(exact)
-    optimal_shots = int(samples.loc[samples["valid"] & (samples["walk"] == exact_walk), "shots"].sum())
+    # Shots on ANY valid route that costs as little as the exact optimum. Two
+    # different routes with the same cost both count, as in qff.metrics.
+    valid = samples[samples["valid"]]
+    cheapest = valid["cost_As"].astype(float) <= exact_cost + TOLERANCE
+    optimal_shots = int(valid.loc[cheapest, "shots"].sum())
 
     n = run["resources"]["qubits"]
     return {

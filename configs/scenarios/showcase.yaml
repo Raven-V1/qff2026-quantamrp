@@ -3,7 +3,8 @@
 # Designed with Carlos on Nov 27, 2026: winter research station; a short snow
 # shortcut against a longer plowed road; one required stop; one blocked path.
 # Limits (approved by Carlos): the budget allows the snow routes, so the choice
-# rests on cost. Under interim costs neither limit excludes any simple route.
+# rests on cost. Under interim costs neither limit excludes any route that visits
+# the mast.
 #
 # Coordinates are in metres. Edge lengths are computed from them, never typed.
 # Each edge is one direction; the north road is two-way, so it appears twice.

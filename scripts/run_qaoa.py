@@ -30,6 +30,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from qff.costs import COST_LABEL, interim_cost_per_m, interim_edge_costs  # noqa: E402
 from qff.provenance import sha256_file, write_run_record  # noqa: E402
 from qff.qaoa import exhaustive_check  # noqa: E402
+from qff.routes import TOLERANCE, feasible_routes, route_cost  # noqa: E402
 from qff.runs import RUN_FILES, build_summary, plan, save_run, timing_record  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
 
@@ -84,6 +85,9 @@ def main() -> None:
     shots = summary["samples"]["shots"]
     optimal_shots = summary["samples"]["shots_on_exact_optimum"]
     exact_walk, exact_cost = " ".join(exact), summary["exact_optimum"]["cost_As"]
+    # each valid route is exactly one bit string; several may share the lowest cost
+    cheapest_routes = sum(route_cost(route, cost) <= exact_cost + TOLERANCE
+                          for route in feasible_routes(scenario, cost))
     exact_s, planning_s = planned["exact_s"], planned["planning_s"]
 
     r, s = run["resources"], summary["samples"]
@@ -98,8 +102,8 @@ def main() -> None:
         print(f"QAOA  : {chosen['walk']}   cost {chosen['cost_As']:.1f} A·s   gap {gap:.2f} %   VALID")
     else:
         print("QAOA  : INVALID mission, no measured bit string is a valid route (no repair applied)")
-    print(f"valid shots {s['valid_shots']}/{shots}, shots on the exact optimum {optimal_shots} "
-          f"(uniform random would expect {shots / 2 ** n:.2f})")
+    print(f"valid shots {s['valid_shots']}/{shots}, shots on a minimum-cost route {optimal_shots} "
+          f"(uniform random would expect {cheapest_routes * shots / 2 ** n:.2f})")
     print(f"violations (shots, a shot can have several): {s['violation_counts_shots']}")
     if check:
         print(f"all {check['bit_strings']} strings: {check['valid_bit_strings']} valid; "
