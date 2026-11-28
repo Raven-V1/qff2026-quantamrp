@@ -59,6 +59,7 @@ This runs, in order, stopping at the first failure:
 | Optional: timing probe | `python scripts/qaoa_timing_probe.py` | `results/dev/qaoa_timing_probe.csv` |
 | Optional: validation sweep (long) | `python scripts/sweep_qaoa.py` | `results/dev/sweep/`, `results/dev/sweep_runs.csv`, `results/dev/sweep_summary.csv` (18 QAOA settings on the validation missions of `configs/mission_split.yaml` only; resumable; not part of run_all) |
 | Optional: exhaustive check | `python scripts/check_exhaustive.py` | `results/dev/frozen_validation/exhaustive_check.json` (all bit strings on the validation missions, with the two-node-loop penalty; runs no QAOA) |
+| Optional: frozen planner on validation | `python scripts/run_frozen_validation.py` | `results/dev/frozen_validation/` (12 QAOA runs with the frozen settings in `configs/qaoa.yaml`, validation missions only, with the random control) |
 | 7+. Final predictor, evaluation | TBD | TBD |
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
@@ -67,7 +68,9 @@ Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second mach
 
 ## Frozen version
 
-TBD: commit hash and configuration hashes.
+Planner: frozen on Nov 27, 2026; the commit is named at the top of `configs/qaoa.yaml`. Settings from before the freeze are kept in `configs/qaoa_pre_freeze.yaml`.
+
+Predictor, final commit and configuration hashes: TBD.
 
 ## Report and video
 

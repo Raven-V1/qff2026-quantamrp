@@ -1,5 +1,21 @@
-# QAOA settings, first development run. NOT tuned and NOT frozen.
-# Chosen before the first run; any change must be made on validation missions.
+# PLANNER SETTINGS, FROZEN on Nov 27, 2026, chosen by Carlos. Do not edit.
+# The hash of the freeze commit is added here by the next commit.
+#
+# Reasons, decided AFTER seeing the stage 4 validation sweep:
+#   a) forbid_two_cycles: true. The lowest value of H on grid3x3_s11_m0 was a
+#      route plus a two-node loop E>D>E through the waypoint, the weakness report
+#      section 6 predicted. A formulation fix, not tuning.
+#   b) No new sweep: the sweep could not separate settings (2 valid routes per
+#      mission). The earlier settings are kept (penalty_scale 1.0, aggregation
+#      1.0, reps 2) plus the new penalty.
+#   c) The planner's answer is route A, the cheapest valid measured bit string
+#      (src/qff/qaoa.py). Route B (most frequent valid sample) and the uniform
+#      random control are always reported beside it.
+#
+# Checked before freezing: the lowest value of H is a valid route on all 4
+# validation missions (results/dev/frozen_validation/exhaustive_check.json).
+# That check used INTERIM costs. The cost predictor is NOT frozen yet.
+# Settings from before the freeze: configs/qaoa_pre_freeze.yaml
 
 # First seed-11 grid mission in which the shortest route is not the cheapest.
 # Because it is used for development, treat it as a validation mission.
@@ -13,6 +29,8 @@ initial_angle_max: 1.0      # starting angles are drawn uniformly from [0, this]
 penalty_margin: 1.0         # A = penalty_scale x (sum of allowed edge costs) + margin
 penalty_scale: 1.0          # 1.0 = A above the sum of all costs (safe by construction);
                             # below 1.0 the exhaustive check must show a valid QUBO minimum
+forbid_two_cycles: true     # add A x x_uv x x_vu for every pair of opposite edges,
+                            # so that going u>v and straight back costs a penalty
 aggregation: 1.0            # what the optimizer scores: 1.0 = average of all shots;
                             # below 1.0 = CVaR, only that best share of the shots (0.25 = 25 %)
 transpiler_level: 1
