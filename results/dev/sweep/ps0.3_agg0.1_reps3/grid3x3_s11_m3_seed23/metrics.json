@@ -1,0 +1,43 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "cost_label": "interim",
+  "shots": 4096,
+  "valid_shots": 31,
+  "valid_fraction": 0.007568359375,
+  "optimum_route": "I H E D A",
+  "optimum_cost_As": 677.85456,
+  "optimum_shots": 17,
+  "p_optimum": 0.004150390625,
+  "route_a": {
+    "found": true,
+    "route": "I H E D A",
+    "cost_As": 677.85456,
+    "shots": 17,
+    "gap_percent": 0.0,
+    "is_optimum": true
+  },
+  "route_b": {
+    "found": true,
+    "route": "I H E D A",
+    "cost_As": 677.85456,
+    "shots": 17,
+    "gap_percent": 0.0,
+    "is_optimum": true
+  },
+  "valid_routes_total": 2,
+  "valid_routes_sampled": 2,
+  "optimum_rank": 1,
+  "cost_preference": 1.0,
+  "routes": [
+    {
+      "route": "I H E D A",
+      "cost_As": 677.85456,
+      "shots": 17
+    },
+    {
+      "route": "I H G D A",
+      "cost_As": 677.85456,
+      "shots": 14
+    }
+  ]
+}

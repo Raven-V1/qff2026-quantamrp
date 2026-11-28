@@ -1,0 +1,13 @@
+{
+  "encoding_s": 0.01320625599964842,
+  "qaoa_s": 15.293594163999842,
+  "optimizer_s": 15.071131706237793,
+  "decoding_s": 0.8924055590000535,
+  "planning_end_to_end_s": 16.207653100999778,
+  "exact_classical_s": 0.00039493799977208255,
+  "machine": {
+    "cpu": "Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz",
+    "logical_cores": 4,
+    "memory_total_GB": 7.7
+  }
+}

@@ -1,0 +1,664 @@
+bitstring,shots,qubo_value,selected_edges,valid,violations,walk,cost_As,length_m,time_s
+1100010000000,286,784.73268,G>D H>G I>H,True,,I H G D,784.73268,30.0,120.0
+1001000100000,230,909.92761,E>D H>E I>H,True,,I H E D,909.92761,30.0,120.0
+1000000100000,200,2647.624987,E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010000000,193,2699.664807,G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1001010100000,174,3256.868702,E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1000011100000,135,3353.072417,E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001011100000,129,1615.37504,E>D D>G G>D H>E I>H,False,cycle_on_route,I H E D,909.92761,30.0,120.0
+1100010100000,117,3079.633952,E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1000010100000,91,4994.566079,E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000100100000,74,2726.910237,E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1001010100010,73,3557.552597,D>A E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100110100000,70,3158.919202,E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000010000000,68,3344.04978,G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000000000000,49,2346.941092,I>H,False,broken_route,I H,,,
+1000111100000,49,3432.357667,E>D D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1100010100010,37,3380.317847,D>A E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000000100000,33,3292.00996,E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000011000000,32,3052.388522,D>G G>D I>H,False,broken_route;detached_cycle,I H,,,
+1010010000000,32,4950.402184,G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1001010001000,31,3256.868702,E>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1000001000000,29,6688.099561,D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010100010,29,5295.249974,D>A E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000001100000,27,4994.566079,E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010100011,27,5647.973689,A>B D>A E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1100010100011,27,3733.041562,A>B D>A E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000011100000,26,3997.45739,E>D D>G G>D,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+1000110100000,25,5073.851329,E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1110010000000,24,3035.470057,G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1010000100000,23,4898.362364,E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1100000100000,23,2726.910237,E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+0000100100000,22,3371.29521,E>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010100000,22,7968.97368,E>D G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010100000,21,5638.951053,E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1001010100011,20,3910.276312,A>B D>A E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1010011100000,18,5603.809794,E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1101010100000,18,3336.153952,E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1000110100010,17,5374.535224,D>A E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1010010100000,17,7245.303456,E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1100011000000,17,3131.673772,D>G G>D H>G I>H,False,cycle_on_route,I H G D,784.73268,30.0,120.0
+1100100100000,17,2806.195487,E>D F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1110010100000,17,5330.371329,E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1000001000010,16,12971.435587,D>A D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1100110100010,15,3459.603097,D>A E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1011000100000,14,3160.664987,E>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100001000000,14,8761.602188,D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001100000,14,7068.068706,E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100011100000,14,3432.357667,E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1000011101000,13,7642.191066,E>B E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001001100000,13,3256.868702,E>D D>G H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100000000000,13,2426.226342,H>G I>H,False,broken_route,I H G,,,
+0000111100000,12,4076.74264,E>D D>G G>D F>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+1000000101000,12,6936.743636,E>B E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1001010000000,12,2956.184807,G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001110000000,12,7023.904811,G>D F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1000001100010,11,9283.684728,D>A E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1001011001000,11,3609.592417,E>B D>G G>D H>E I>H,False,broken_route;detached_cycle,I H E B,,,
+1100010101000,11,7368.752601,E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000000000000,10,2991.326066,,False,broken_route;missed_waypoint,I,,,
+0000001000000,10,7332.484534,D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010100010,10,5939.634948,D>A E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000011000000,10,3696.773496,D>G G>D,False,broken_route;detached_cycle;missed_waypoint,I,,,
+1000100110000,10,6794.630241,F>C E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1101010100010,10,3636.837847,D>A E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+0000110100000,9,5718.236302,E>D G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1010010100010,9,7545.987351,D>A E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1100010100100,9,5330.371329,C>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110000000,9,2858.235307,G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110110000,9,7226.639206,F>C E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100111100000,9,3511.642917,E>D D>G G>D F>E H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1000000110100,8,4977.647614,C>B F>C E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010001000,8,4994.566079,E>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1001000110100,8,3239.950237,C>B F>C E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011010100000,8,5507.606079,E>D G>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100010010100,8,3114.755307,C>B F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100101100000,8,7147.353956,E>D D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100110001000,8,3158.919202,E>B G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000010100011,7,6292.358663,A>B D>A E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010000000,7,3423.33503,G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000010000010,7,4994.566079,D>A G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000011110100,7,5683.095044,C>B F>C E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000101100000,7,5073.851329,E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101100011,7,9715.693693,A>B D>A E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110110000,7,9141.571333,F>C E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000111110000,7,7500.077671,F>C E>D D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001010101000,7,5551.769974,E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001011110000,7,3688.877667,F>C E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001100101000,7,3284.114132,E>B E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1100010100001,7,5426.575044,A>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110100011,7,3812.326812,A>B D>A E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000001100000,6,5638.951053,E>D D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010101000,6,9928.069702,E>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001011100000,6,4253.97739,E>D D>G G>D H>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+1000000100101,6,9239.520833,A>B C>B E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010010000,6,4773.167434,F>C G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010101000,6,9283.684728,E>B E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000101100010,6,9362.969978,D>A E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1001010000010,6,5251.086079,D>A G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001010110110,6,5887.575224,D>A C>B F>C E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011110100,6,3945.397667,C>B F>C E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001110100000,6,5330.371329,E>D G>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1010000110000,6,8966.082368,F>C E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010100011,6,7898.711066,A>B D>A E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010011110000,6,9671.529798,F>C E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1011010100010,6,5808.289974,D>A E>D G>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011010110000,6,9575.326083,F>C E>D G>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+0000000110000,5,5365.512587,F>C E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110100010,5,6018.920198,D>A E>D G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100011100000,5,6070.960018,E>D D>G G>D H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+1000001100011,5,9636.408443,A>B D>A E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010000001,5,5046.605899,A>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010010100,5,5029.687434,C>B F>C G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010100001,5,7341.507171,A>B E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000110001000,5,5073.851329,E>B G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1001000101100,5,7449.783636,C>B E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001001100010,5,7545.987351,D>A E>D D>G H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010001001,5,7598.027171,A>B E>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010001101,5,13837.199302,A>B C>B E>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001110101000,5,5631.055224,E>B E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1010000000000,5,4597.678469,F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001000000,5,8938.836938,D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001100000,5,7245.303456,E>D D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010100110000,5,13033.802372,F>C E>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110110000,5,15380.743464,F>C E>D G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1100010001101,5,13659.964552,A>B C>B E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010010000,5,2858.235307,F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101010,5,7669.436496,D>A E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010110100,5,5409.656579,C>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011100010,5,5727.258939,D>A E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1110000100000,5,4977.647614,E>D F>I H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+0000000101000,4,7581.12861,E>B E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110000000,4,5417.552407,G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001000100000,4,3548.52996,E>D H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001010100000,4,5895.471052,E>D G>D H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011000100000,4,7793.484714,E>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010100010,4,8269.657575,D>A E>D G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110010000000,4,7668.289784,G>D F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000000010000,4,4420.443719,F>C I>H,False,broken_route;other_unused_edges,I H,,,
+1000000100001,4,4994.566079,A>B E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000000100100,4,4898.362364,C>B E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010000101,4,9291.560653,A>B C>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010001010,4,7289.467351,D>A E>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010110100,4,7324.588706,C>B F>C E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010110110,4,7625.272601,D>A C>B F>C E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000011100101,4,9944.968263,A>B C>B E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000110000000,4,4773.167434,G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000111000000,4,5125.891149,D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001000101001,4,7545.987351,A>B E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001000101101,4,13785.159482,A>B C>B E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001000110000,4,2983.430237,F>C E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010100001,4,5603.809794,A>B E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010110100,4,5586.891329,C>B F>C E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011100011,4,4263.000027,A>B D>A E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011110101,4,8286.556136,A>B C>B F>C E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001110000010,4,9318.806083,D>A G>D F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001111101000,4,3989.561562,E>B E>D D>G G>D F>E H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1010011000000,4,5303.125899,D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010110000000,4,9018.122188,G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110110100,4,15637.263464,C>B F>C E>D G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1011001100000,4,5507.606079,E>D D>G H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011011100000,4,3866.112417,E>D D>G G>D H>E F>I I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1011011110000,4,7933.832421,F>C E>D D>G G>D H>E F>I I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1011110100000,4,9575.326083,E>D G>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100000100010,4,5021.811509,D>A E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000101000,4,7016.028886,E>B E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001100010,4,11357.187355,D>A E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100010000100,4,3035.470057,C>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010010101,4,7455.913776,A>B C>B F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011101000,4,7721.476316,E>B E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010100010,4,5631.055224,D>A E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010100011,4,5983.778939,A>B D>A E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000000100001,3,5638.951053,A>B E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000000100100,3,5542.747338,C>B E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000001000010,3,13615.82056,D>A D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000001100010,3,9928.069702,D>A E>D D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010000000,3,7589.004534,G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010110100000,3,11957.408434,E>D G>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010100000,3,10140.425806,E>D G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011100100000,3,11861.204718,E>D F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010001000,3,7968.97368,E>B G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000000110000,3,4721.127614,F>C E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000001000011,3,13324.159302,A>B D>A D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010000011,3,5347.289794,A>B D>A G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000011100010,3,5647.973689,D>A E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000100000000,3,4420.443719,F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100110100,3,7051.150241,C>B F>C E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110110011,3,9794.978943,A>B D>A F>C E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1001000001000,3,2904.144987,E>B H>E I>H,False,broken_route,I H E B,,,
+1001001001000,3,7245.303456,E>B D>G H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010101100,3,9796.724728,C>B E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001010101111,3,14438.567092,A>B D>A C>B E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001010110000,3,5330.371329,F>C E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011101100,3,8155.231066,C>B E>B E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001100100000,3,2983.430237,E>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001100101100,3,7529.068886,C>B E>B E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001100101101,3,13864.444732,A>B C>B E>B E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110101010,3,5931.739119,D>A E>B E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1010000101000,3,9187.481013,E>B E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010010000,3,9018.122188,F>C G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1100010000001,3,3131.673772,A>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010000101,3,7376.628526,A>B C>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010100101,3,9671.529798,A>B C>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010100111,3,7977.996316,A>B D>A C>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010110000,3,5153.136579,F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010110110,3,5710.340474,D>A C>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011100011,3,6079.982654,A>B D>A E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100101100010,3,11436.472605,D>A E>D D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100110101100,3,9698.775228,C>B E>B E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1101000100000,3,2983.430237,E>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1110010010000,3,7103.190061,F>C G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010110000,3,9398.091333,F>C E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110000000,3,7103.190061,G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110010000,3,13165.127442,F>C G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+0000010100001,2,7985.892144,A>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010100100,2,7889.68843,C>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000011101000,2,8286.57604,E>B E>D D>G G>D,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0000110110000,2,9785.956306,F>C E>D G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110111000,2,12080.857578,E>B F>C E>D G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010100000,2,9883.905806,E>D G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010011100000,2,8242.412144,E>D D>G G>D F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0010100100000,2,9610.467342,E>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100000000000,2,5064.828692,H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100000100000,2,5365.512587,E>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010100010,2,6018.920198,D>A E>D G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100011000000,2,5770.276122,D>G G>D H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0100110001100,2,10042.476306,C>B E>B G>D F>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101000100000,2,7616.249964,E>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101001100000,2,11957.408434,E>D D>G H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010100011,2,8622.38129,A>B D>A E>D G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101011000010,2,14304.349526,D>A D>G G>D H>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0101011000011,2,14657.07324,A>B D>A D>G G>D H>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0110010010000,2,11736.009788,F>C G>D F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110010100000,2,9963.191056,E>D G>D F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+1000000100010,2,4942.526259,D>A E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000000100011,2,5295.249974,A>B D>A E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000001000111,2,17569.114056,A>B D>A C>B D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001101000,2,9283.684728,E>B E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001110100,2,7324.588706,C>B F>C E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010111010,2,11657.87125,D>A E>B F>C E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000011010000,2,5125.891149,F>C D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011100001,2,5700.013509,A>B E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000100001000,2,4721.127614,E>B F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100101000,2,5021.811509,E>B E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100101001,2,9362.969978,A>B E>B E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100101101,2,15602.142109,A>B C>B E>B E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101001000,2,9062.286083,E>B D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110010000,2,8840.887438,F>C G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110011000,2,9141.571333,E>B F>C G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110100011,2,5727.258939,A>B D>A E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110101010,2,7669.436496,D>A E>B E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110111000,2,11436.472605,E>B F>C E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000111001000,2,5426.575044,E>B D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000111101001,2,10068.417408,A>B E>B E>D D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000111111000,2,9794.978943,E>B F>C E>D D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001000001101,2,13484.475587,A>B C>B E>B H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010100100,2,5507.606079,C>B E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010100101,2,9848.764548,A>B C>B E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010100111,2,8155.231066,A>B D>A C>B E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010101011,2,8199.394961,A>B D>A E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001010101110,2,10097.408623,D>A C>B E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001010110010,2,5631.055224,D>A F>C E>D G>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011100001,2,3962.316132,A>B E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011100111,2,8507.954781,A>B D>A C>B E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001100000000,2,6671.181096,F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001100101011,2,7925.956496,A>B D>A E>B E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110001000,2,5330.371329,E>B G>D F>E H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001110010000,2,11091.624815,F>C G>D F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001110101101,2,16211.385824,A>B C>B E>B E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110101110,2,10176.693873,D>A C>B E>B E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110110000,2,9398.091333,F>C E>D G>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001110110100,2,9654.611333,C>B F>C E>D G>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001110111000,2,9698.775228,E>B F>C E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110111100,2,11949.512605,C>B E>B F>C E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001111000000,2,7376.628526,D>G G>D F>E H>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H E,,,
+1001111100000,2,3688.877667,E>D D>G G>D F>E H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001111111101,2,16643.394789,A>B C>B E>B F>C E>D D>G G>D F>E H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1010000000001,2,6944.619561,A>B F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000001001,2,11233.73821,A>B E>B F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000100100,2,7149.099741,C>B E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000110100,2,9222.602368,C>B F>C E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001000010,2,15222.172964,D>A D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010001000,2,7245.303456,E>B G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010100001,2,9592.244548,A>B E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010101011,2,14182.047092,A>B D>A E>B E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010110000,2,11313.02346,F>C E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010100110100,2,13290.322372,C>B F>C E>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110001000,2,9318.806083,E>B G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110100000,2,9318.806083,E>D G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010111110000,2,13739.249802,F>C E>D D>G G>D F>E F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1011000110000,2,7228.384991,F>C E>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011010010000,2,9274.642188,F>C G>D H>E F>I I>H,False,broken_route;other_unused_edges,I H E,,,
+1011100100000,2,7228.384991,E>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100000100100,2,4977.647614,C>B E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000110100,2,5056.932864,C>B F>C E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100010001000,2,3079.633952,E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010001001,2,7420.792421,A>B E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010110101,2,9750.815048,A>B C>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011000010,2,7420.792421,D>A D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100100100010,2,5101.096759,D>A E>D F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100100110000,2,6873.915491,F>C E>D F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100101001000,2,11135.78871,E>B D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100110000100,2,5108.972684,C>B G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110100001,2,5505.860294,A>B E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110101101,2,16034.151074,A>B C>B E>B E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110111000,2,9521.540478,E>B F>C E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1101001010100,2,13342.362192,C>B F>C D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101001100010,2,11613.707355,D>A E>D D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010000000,2,3035.470057,G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010001000,2,3336.153952,E>B G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010001101,2,13916.484552,A>B C>B E>B G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010101000,2,5631.055224,E>B E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101011001000,2,5683.095044,E>B D>G G>D H>E H>G I>H,False,branching;detached_cycle;other_unused_edges,I H,,,
+1101101000000,2,15080.059569,D>G F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1110010100100,2,7581.108706,C>B E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110011000000,2,5382.411149,D>G G>D F>I H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+0000000001101,1,15866.557938,A>B C>B E>B,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000000100101,1,9883.905806,A>B C>B E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000000100111,1,10184.589702,A>B D>A C>B E>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000001000011,1,13968.544276,A>B D>A D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000001000101,1,13924.38038,A>B C>B D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000001100101,1,12230.846898,A>B C>B E>D D>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010000001,1,5690.990873,A>B G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010000100,1,5594.787158,C>B G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010000101,1,9935.945626,A>B C>B G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010010000,1,5417.552407,F>C G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010100111,1,10537.313417,A>B D>A C>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010101010,1,10228.753596,D>A E>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010101110,1,14473.708351,D>A C>B E>B E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010110100,1,7968.97368,C>B F>C E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000010110110,1,8269.657575,D>A C>B F>C E>D G>D,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000011001101,1,16572.005367,A>B C>B E>B D>G G>D,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0000100011100,1,11683.969968,C>B E>B F>C F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000100100010,1,5666.196482,D>A E>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000100100101,1,9963.191056,A>B C>B E>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000100110000,1,7439.015214,F>C E>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000101100000,1,5718.236302,E>D D>G F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000101100011,1,10360.078666,A>B D>A E>D D>G F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110000100,1,7668.289784,C>B G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110001000,1,5718.236302,E>B G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110001010,1,8013.137575,D>A E>B G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000110100011,1,6371.643912,A>B D>A E>D G>D F>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0000111000000,1,5770.276122,D>G G>D F>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0000111011000,1,10138.680022,E>B F>C D>G G>D F>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0000111100011,1,6724.367628,A>B D>A E>D D>G G>D F>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0000111101100,1,10616.598667,C>B E>B E>D D>G G>D F>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0001000100001,1,5895.471052,A>B E>D H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001010000000,1,5594.787158,G>D H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001010011111,1,16855.770798,A>B D>A C>B E>B F>C G>D H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0001011101000,1,6548.878662,E>B E>D D>G G>D H>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0001011110100,1,6584.000018,C>B F>C E>D D>G G>D H>E,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0001110100100,1,10219.711056,C>B E>D G>D F>E H>E,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010000100000,1,7536.964714,E>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010000110000,1,11604.684718,F>C E>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010001110100,1,14208.14581,C>B F>C E>D D>G F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010010000,1,11656.724538,F>C G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010010100,1,11913.244538,C>B F>C G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010100010,1,10184.589702,D>A E>D G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010101000,1,14173.024456,E>B E>D G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010110000,1,13951.62581,F>C E>D G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010010110010,1,14252.309706,D>A F>C E>D G>D F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010011110000,1,12310.132148,F>C E>D D>G G>D F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0010011110100,1,12566.652148,C>B F>C E>D D>G G>D F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0010100101101,1,22485.699214,A>B C>B E>B E>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010100110011,1,18320.02971,A>B D>A F>C E>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010110000010,1,13951.62581,D>A G>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010110100010,1,12258.092328,D>A E>D G>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010110110000,1,18019.345814,F>C E>D G>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0010110111100,1,22564.984464,C>B E>B F>C E>D G>D F>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011001011110,1,26730.653968,D>A C>B E>B F>C D>G H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011001101010,1,16724.445728,D>A E>B E>D D>G H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011001111101,1,25089.160306,A>B C>B E>B F>C E>D D>G H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010000000,1,9839.741912,G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010011000,1,14208.14581,E>B F>C G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010100010,1,10441.109702,D>A E>D G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010110000,1,14208.14581,F>C E>D G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010110100,1,14464.66581,C>B F>C E>D G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011010111000,1,16503.047083,E>B F>C E>D G>D H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011011100000,1,8498.932145,E>D D>G G>D H>E F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0011011110000,1,12566.652148,F>C E>D D>G G>D H>E F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0011100011100,1,22168.096854,C>B E>B F>C F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011100110000,1,17923.142099,F>C E>D F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011101011010,1,30541.853972,D>A E>B F>C D>G F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011110110000,1,20270.083192,F>C E>D G>D F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011110111100,1,22821.504464,C>B E>B F>C E>D G>D F>E H>E F>I,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0011111110000,1,18628.58953,F>C E>D D>G G>D F>E H>E F>I,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0100010001000,1,5718.236302,E>B G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010001001,1,10059.394772,A>B E>B G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010100000,1,5718.236302,E>D G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010100111,1,10616.598666,A>B D>A C>B E>D G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010101110,1,14552.993601,D>A C>B E>B E>D G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100010110110,1,8348.942824,D>A C>B F>C E>D G>D H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100011100011,1,8718.585004,A>B D>A E>D D>G G>D H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0100110001001,1,10138.680022,A>B E>B G>D F>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0100111100000,1,6150.245268,E>D D>G G>D F>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0101000101001,1,14252.309706,A>B E>B E>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101001000000,1,15645.159292,D>G H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101001001000,1,15945.843188,E>B D>G H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010000000,1,7668.289784,G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101010001011,1,12610.816044,A>B D>A E>B G>D H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101011000000,1,10015.230876,D>G G>D H>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0101011001011,1,16951.974512,A>B D>A E>B D>G G>D H>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0101011100000,1,8321.697394,E>D D>G G>D H>E H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0101100000010,1,17666.6221,D>A F>E H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101100110000,1,13757.472596,F>C E>D F>E H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101101110000,1,18098.631064,F>C E>D D>G F>E H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101110000000,1,11736.009788,G>D F>E H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0101110100100,1,12293.213684,C>B E>D G>D F>E H>E H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110001100000,1,13951.62581,E>D D>G F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110001100101,1,20543.521656,A>B C>B E>D D>G F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110010101000,1,14252.309706,E>B E>D G>D F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110010110100,1,14287.43106,C>B F>C E>D G>D F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0110011100000,1,10315.914772,E>D D>G G>D F>I H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0110011100010,1,12610.816044,D>A E>D D>G G>D F>I H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+0111000100000,1,11861.204718,E>D H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111001100011,1,20844.205552,A>B D>A E>D D>G H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111001110100,1,20526.603192,C>B F>C E>D D>G H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111010000000,1,11913.244538,G>D H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111010011000,1,16281.648438,E>B F>C G>D H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111010100011,1,12867.336044,A>B D>A E>D G>D H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111100100000,1,15928.924722,E>D F>E H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111101100000,1,20270.083191,E>D D>G F>E H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111110000000,1,17975.18192,G>D F>E H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111110100000,1,16281.648437,E>D G>D F>E H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111110110000,1,22343.585818,F>C E>D G>D F>E H>E F>I H>G,False,broken_route;other_unused_edges;missed_waypoint,I,,,
+0111111111000,1,22996.993428,E>B F>C E>D D>G G>D F>E H>E F>I H>G,False,broken_route;detached_cycle;other_unused_edges;missed_waypoint,I,,,
+1000000001010,1,8930.961013,D>A E>B I>H,False,broken_route;other_unused_edges,I H,,,
+1000000001100,1,8886.797118,C>B E>B I>H,False,broken_route;other_unused_edges,I H,,,
+1000000010100,1,4676.963719,C>B F>C I>H,False,broken_route;other_unused_edges,I H,,,
+1000000011001,1,11056.50346,A>B E>B F>C I>H,False,broken_route;other_unused_edges,I H,,,
+1000000101101,1,17517.074236,A>B C>B E>B E>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000001001100,1,13227.955587,C>B E>B D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001001101,1,19563.331433,A>B C>B E>B D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001010100,1,9018.122188,C>B F>C D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001101010,1,13572.803377,D>A E>B E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000001110110,1,11613.707355,D>A C>B F>C E>D D>G I>H,False,broken_route;other_unused_edges,I H,,,
+1000010000100,1,4950.402184,C>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010001001,1,9335.724548,A>B E>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010001101,1,15574.896679,A>B C>B E>B G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010011111,1,15954.865824,A>B D>A C>B E>B F>C G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010100100,1,7245.303456,C>B E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010100110,1,7545.987351,D>A C>B E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000010101010,1,9584.368623,D>A E>B E>D G>D I>H,False,broken_route;other_unused_edges,I H,,,
+1000011000100,1,5303.125899,C>B D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011010100,1,5382.411149,C>B F>C D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011100011,1,6000.697404,A>B D>A E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011100100,1,5603.809794,C>B E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011101001,1,11983.349535,A>B E>B E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000011110000,1,5426.575044,F>C E>D D>G G>D I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000100001101,1,15301.458214,A>B C>B E>B F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100100011,1,5374.535224,A>B D>A E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100100100,1,4977.647614,C>B E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100100101,1,9318.806083,A>B C>B E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000100111000,1,9089.531513,E>B F>C E>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101001110,1,19590.576863,D>A C>B E>B D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101101101,1,17949.083201,A>B C>B E>B E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101110000,1,9141.571333,F>C E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101110001,1,11488.512425,A>B F>C E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000101110011,1,13783.413697,A>B D>A F>C E>D D>G F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110001001,1,9415.009798,A>B E>B G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110001101,1,15654.181929,A>B C>B E>B G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110010101,1,13438.565907,A>B C>B F>C G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110011010,1,11436.472605,D>A E>B F>C G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110011100,1,11392.30871,C>B E>B F>C G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000110101000,1,7368.752601,E>B E>D G>D F>E I>H,False,broken_route;other_unused_edges,I H,,,
+1000111001101,1,16006.905644,A>B C>B E>B D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1000111100011,1,6079.982654,A>B D>A E>D D>G G>D F>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1001000000000,1,2603.461092,H>E I>H,False,broken_route,I H E,,,
+1001000011001,1,9318.806083,A>B E>B F>C H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001000100011,1,3557.552597,A>B D>A E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001000100100,1,3160.664987,C>B E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001000100111,1,7802.507351,A>B D>A C>B E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001000101000,1,3204.828882,E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001000101011,1,7846.671246,A>B D>A E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001000101111,1,14085.843377,A>B D>A C>B E>B E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001000110101,1,7581.108706,A>B C>B F>C E>D H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001000111101,1,13864.444732,A>B C>B E>B F>C E>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001001000000,1,6944.619561,D>G H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001001000010,1,13227.955587,D>A D>G H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001001001111,1,22114.752705,A>B D>A C>B E>B D>G H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001001100001,1,5603.809794,A>B E>D D>G H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001001100011,1,7898.711066,A>B D>A E>D D>G H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001010000001,1,5303.125899,A>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001010000100,1,5206.922184,C>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001010000101,1,9548.080653,A>B C>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001010001010,1,5551.769974,D>A E>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010001100,1,7501.823456,C>B E>B G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010010010,1,7324.588706,D>A F>C G>D H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001010011000,1,5330.371329,E>B F>C G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010011101,1,13916.484552,A>B C>B E>B F>C G>D H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001010101101,1,16132.100574,A>B C>B E>B E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001010111110,1,10176.693873,D>A C>B E>B F>C E>D G>D H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001011000010,1,7598.027171,D>A D>G G>D H>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H E,,,
+1001011001100,1,7854.547171,C>B E>B D>G G>D H>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H E B,,,
+1001011001101,1,14189.923017,A>B C>B E>B D>G G>D H>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H E B,,,
+1001011100101,1,8207.270886,A>B C>B E>D D>G G>D H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001011101000,1,3910.276312,E>B E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011101011,1,8552.118676,A>B D>A E>B E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011101111,1,14791.290807,A>B D>A C>B E>B E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011111000,1,5983.778939,E>B F>C E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011111011,1,10625.621303,A>B D>A E>B F>C E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011111100,1,8234.516316,C>B E>B F>C E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001011111111,1,14870.576057,A>B D>A C>B E>B F>C E>D D>G G>D H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001100000101,1,13263.076942,A>B C>B F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001100001100,1,9222.602368,C>B E>B F>E H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001100001101,1,15557.978214,A>B C>B E>B F>E H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001100011100,1,11296.104995,C>B E>B F>C F>E H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001100110100,1,7307.670241,C>B F>C E>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001100111000,1,7351.834136,E>B F>C E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001100111100,1,9602.571513,C>B E>B F>C E>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001101010000,1,15080.059569,F>C D>G F>E H>E I>H,False,broken_route;other_unused_edges,I H E,,,
+1001110001010,1,7625.272601,D>A E>B G>D F>E H>E I>H,False,broken_route;other_unused_edges,I H E B,,,
+1001110101111,1,14517.852342,A>B D>A C>B E>B E>D G>D F>E H>E I>H,False,branching;other_unused_edges,I H E,,,
+1001110110010,1,9698.775228,D>A F>C E>D G>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001110110011,1,10051.498943,A>B D>A F>C E>D G>D F>E H>E I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1001111000010,1,11665.747175,D>A D>G G>D F>E H>E I>H,False,broken_route;detached_cycle;other_unused_edges,I H E,,,
+1001111101100,1,8234.516316,C>B E>B E>D D>G G>D F>E H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1001111110010,1,10051.498943,D>A F>C E>D D>G G>D F>E H>E I>H,False,cycle_on_route;other_unused_edges,I H E D,909.92761,30.0,120.0
+1001111111111,1,16944.078684,A>B D>A C>B E>B F>C E>D D>G G>D F>E H>E I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1010000000100,1,6848.415846,C>B F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000010000,1,8665.398473,F>C F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000100101,1,11490.25821,A>B C>B E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000101101,1,19767.811613,A>B C>B E>B E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000110011,1,11613.707355,A>B D>A F>C E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010000111000,1,13255.201017,E>B F>C E>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001000001,1,11285.77803,A>B D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001001010,1,17517.074236,D>A E>B D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001011000,1,15301.458214,E>B F>C D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001110000,1,11313.02346,F>C E>D D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010001110010,1,15602.142109,D>A F>C E>D D>G F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010000010,1,7245.303456,D>A G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010001010,1,9540.204728,D>A E>B G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010001100,1,11490.25821,C>B E>B G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010001101,1,17825.634056,A>B C>B E>B G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010100100,1,9496.040833,C>B E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010100101,1,13837.199302,A>B C>B E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010101110,1,16080.060754,D>A C>B E>B E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010110010,1,11613.707355,D>A F>C E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010010110011,1,11966.43107,A>B D>A F>C E>D G>D F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010011010000,1,9370.845903,F>C D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010011100100,1,7854.547171,C>B E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010011101000,1,9892.928443,E>B E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010011101011,1,14534.770807,A>B D>A E>B E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010011110101,1,14269.208267,A>B C>B F>C E>D D>G G>D F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1010100010000,1,14727.335854,F>C F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010100100000,1,6971.864991,E>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010100100100,1,9222.602368,C>B E>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010100111000,1,15328.703644,E>B F>C E>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110000011,1,11665.747175,A>B D>A G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110100011,1,9972.213693,A>B D>A E>D G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010110111000,1,17675.644736,E>B F>C E>D G>D F>E F>I I>H,False,broken_route;other_unused_edges,I H,,,
+1010111100000,1,7677.312421,E>D D>G G>D F>E F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H,,,
+1011000001000,1,5154.882364,E>B H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011000001101,1,15735.212964,A>B C>B E>B H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011000001111,1,18030.114236,A>B D>A C>B E>B H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011000100011,1,5808.289974,A>B D>A E>D H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011000101001,1,9796.724728,A>B E>B E>D H>E F>I I>H,False,branching;other_unused_edges,I H E,,,
+1011001101001,1,12143.66582,A>B E>B E>D D>G H>E F>I I>H,False,branching;other_unused_edges,I H E,,,
+1011001110110,1,14120.964732,D>A C>B F>C E>D D>G H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011010000000,1,5206.922184,G>D H>E F>I I>H,False,broken_route;other_unused_edges,I H E,,,
+1011010000101,1,11798.81803,A>B C>B G>D H>E F>I I>H,False,broken_route;other_unused_edges,I H E,,,
+1011010001000,1,5507.606079,E>B G>D H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011010001100,1,9752.560833,C>B E>B G>D H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011010101001,1,12143.66582,A>B E>B E>D G>D H>E F>I I>H,False,branching;other_unused_edges,I H E,,,
+1011010101101,1,18382.837951,A>B C>B E>B E>D G>D H>E F>I I>H,False,branching;other_unused_edges,I H E,,,
+1011011011000,1,9928.049798,E>B F>C D>G G>D H>E F>I I>H,False,broken_route;detached_cycle;other_unused_edges,I H E B,,,
+1011011101100,1,10405.968443,C>B E>B E>D D>G G>D H>E F>I I>H,False,branching;detached_cycle;other_unused_edges,I H E,,,
+1011100001000,1,9222.602368,E>B F>E H>E F>I I>H,False,broken_route;other_unused_edges,I H E B,,,
+1011100110001,1,15637.263464,A>B F>C E>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011100110100,1,13546.842372,C>B F>C E>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011110100010,1,9876.009978,D>A E>D G>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011110100011,1,10228.733693,A>B D>A E>D G>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1011110110000,1,15637.263464,F>C E>D G>D F>E H>E F>I I>H,False,other_unused_edges,I H E D,909.92761,30.0,120.0
+1100000000001,1,4773.167434,A>B H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000000101,1,9018.122188,A>B C>B H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000001001,1,9062.286083,A>B E>B H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000011101,1,15380.743464,A>B C>B E>B F>C H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000100011,1,5374.535224,A>B D>A E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100000101010,1,9310.930158,D>A E>B E>D H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001000010,1,15044.938214,D>A D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001001000,1,11056.50346,E>B D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001010100,1,11091.624815,C>B F>C D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001100011,1,11709.91107,A>B D>A E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001100101,1,13659.964552,A>B C>B E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001100111,1,15954.865824,A>B D>A C>B E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001101001,1,15698.345824,A>B E>B E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001110000,1,9141.571333,F>C E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100001110101,1,13739.249802,A>B C>B F>C E>D D>G H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100010001010,1,5374.535224,D>A E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010001011,1,7721.476316,A>B D>A E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010001100,1,7324.588706,C>B E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010001111,1,13960.648447,A>B D>A C>B E>B G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010010010,1,5153.136579,D>A F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010010011,1,5505.860294,A>B D>A F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010011000,1,5153.136579,E>B F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010011100,1,7403.873956,C>B E>B F>C G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101001,1,11709.91107,A>B E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101100,1,11613.707355,C>B E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101101,1,17949.083201,A>B C>B E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101110,1,11914.39125,D>A C>B E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010101111,1,16255.549719,A>B D>A C>B E>B E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010110010,1,5453.820474,D>A F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010111000,1,9442.255228,E>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010111110,1,11993.6765,D>A C>B E>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100010111111,1,16334.834969,A>B D>A C>B E>B F>C E>D G>D H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011100101,1,10024.253513,A>B C>B E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011101001,1,12062.634785,A>B E>B E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011110100,1,5762.380294,C>B F>C E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100011110101,1,10103.538763,A>B C>B F>C E>D D>G G>D H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100100000000,1,4499.728969,F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100100001000,1,4800.412864,E>B F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100100010110,1,13113.087622,D>A C>B F>C F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100100100001,1,5153.136579,A>B E>D F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100100111111,1,18055.613881,A>B D>A C>B E>B F>C E>D F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100101000000,1,10835.104815,D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100101100101,1,13739.249802,A>B C>B E>D D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100101110000,1,11215.07396,F>C E>D D>G F>E H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1100110001001,1,7500.077671,A>B E>B G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110010100,1,7182.475311,C>B F>C G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100110110100,1,7483.159206,C>B F>C E>D G>D F>E H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1100111000000,1,5205.176399,D>G G>D F>E H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1100111110000,1,7579.362921,F>C E>D D>G G>D F>E H>G I>H,False,cycle_on_route;other_unused_edges,I H G D,784.73268,30.0,120.0
+1101000001000,1,4977.647614,E>B H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101001000010,1,17295.675591,D>A D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101001001000,1,11313.02346,E>B D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101001100000,1,7324.588706,E>D D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101001101101,1,20199.820578,A>B C>B E>B E>D D>G H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010001010,1,5631.055224,D>A E>B G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010010100,1,5365.492684,C>B F>C G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010011000,1,5409.656579,E>B F>C G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010100111,1,8234.516316,A>B D>A C>B E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010101100,1,9876.009978,C>B E>B E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010101110,1,10176.693873,D>A C>B E>B E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010110000,1,5409.656579,F>C E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101010110010,1,5710.340474,D>A F>C E>D G>D H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101011001010,1,9972.213693,D>A E>B D>G G>D H>E H>G I>H,False,branching;detached_cycle;other_unused_edges,I H,,,
+1101011100000,1,3688.877667,E>D D>G G>D H>E H>G I>H,False,branching;detached_cycle;other_unused_edges,I H,,,
+1101011110100,1,6018.900294,C>B F>C E>D D>G G>D H>E H>G I>H,False,branching;detached_cycle;other_unused_edges,I H,,,
+1101101101000,1,9698.775228,E>B E>D D>G F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101101110010,1,17754.929986,D>A F>C E>D D>G F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101110001100,1,9654.611333,C>B E>B G>D F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101110100000,1,5409.656579,E>D G>D F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101110101000,1,5710.340474,E>B E>D G>D F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101110110000,1,9477.376583,F>C E>D G>D F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1101110110011,1,10130.784193,A>B D>A F>C E>D G>D F>E H>E H>G I>H,False,branching;other_unused_edges,I H,,,
+1110000000000,1,4676.963719,F>I H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1110001110000,1,13386.526087,F>C E>D D>G F>I H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1110010000111,1,9928.049798,A>B D>A C>B G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010001001,1,9671.529798,A>B E>B G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010100001,1,7677.312421,A>B E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010101000,1,9619.489978,E>B E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110010101101,1,20199.820578,A>B C>B E>B E>D G>D F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110101010000,1,21141.99695,F>C D>G F>E F>I H>G I>H,False,broken_route;other_unused_edges,I H G,,,
+1110110011100,1,15716.548714,C>B E>B F>C G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110100000,1,7403.873956,E>D G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110100001,1,9750.815048,A>B E>D G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110100010,1,7704.557851,D>A E>D G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1110110101100,1,13943.729982,C>B E>B E>D G>D F>E F>I H>G I>H,False,other_unused_edges,I H G D,784.73268,30.0,120.0
+1111000000000,1,6927.701096,H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111010001000,1,5586.891329,E>B G>D H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111010011000,1,9654.611333,E>B F>C G>D H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111010100000,1,5586.891329,E>D G>D H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111010101100,1,12126.747355,C>B E>B E>D G>D H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111100001000,1,11296.104995,E>B F>E H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,
+1111110100000,1,9654.611333,E>D G>D F>E H>E F>I H>G I>H,False,branching;other_unused_edges,I H,,,

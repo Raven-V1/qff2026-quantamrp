@@ -1,0 +1,272 @@
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       2.7Gi       632Mi       367Mi       5.0Gi       4.9Gi
+Swap:          8.0Gi       4.0Ki       8.0Gi
+Sweep on validation missions only, INTERIM costs, constructed scenario, not a real geographic path.
+commit 34574dc, dirty False, 216 runs requested
+[  1/216] ps1.0_agg1.0_reps2     grid3x3_s11_m0 seed 11:  10.5 s, route B optimum yes
+[  2/216] ps1.0_agg1.0_reps2     grid3x3_s11_m0 seed 23:  12.9 s, route B optimum yes
+[  3/216] ps1.0_agg1.0_reps2     grid3x3_s11_m0 seed 37:  13.4 s, route B optimum yes
+[  4/216] ps1.0_agg1.0_reps2     grid3x3_s11_m1 seed 11:  13.2 s (+ exhaustive check 6.3 s), route B optimum no
+[  5/216] ps1.0_agg1.0_reps2     grid3x3_s11_m1 seed 23:  15.1 s, route B optimum yes
+[  6/216] ps1.0_agg1.0_reps2     grid3x3_s11_m1 seed 37:  16.3 s, route B optimum no
+[  7/216] ps1.0_agg1.0_reps2     grid3x3_s11_m2 seed 11:   9.2 s (+ exhaustive check 6.2 s), route B optimum no
+[  8/216] ps1.0_agg1.0_reps2     grid3x3_s11_m2 seed 23:  14.8 s, route B optimum no
+[  9/216] ps1.0_agg1.0_reps2     grid3x3_s11_m2 seed 37:  16.3 s, route B optimum no
+[ 10/216] ps1.0_agg1.0_reps2     grid3x3_s11_m3 seed 11:  10.2 s (+ exhaustive check 6.7 s), route B optimum yes
+[ 11/216] ps1.0_agg1.0_reps2     grid3x3_s11_m3 seed 23:  14.6 s, route B optimum yes
+[ 12/216] ps1.0_agg1.0_reps2     grid3x3_s11_m3 seed 37:  14.2 s, route B optimum no
+[ 13/216] ps1.0_agg1.0_reps3     grid3x3_s11_m0 seed 11: already complete, skipped
+[ 14/216] ps1.0_agg1.0_reps3     grid3x3_s11_m0 seed 23:  20.2 s, route B optimum yes
+[ 15/216] ps1.0_agg1.0_reps3     grid3x3_s11_m0 seed 37:  19.4 s, route B optimum yes
+[ 16/216] ps1.0_agg1.0_reps3     grid3x3_s11_m1 seed 11:  22.7 s, route B optimum no
+[ 17/216] ps1.0_agg1.0_reps3     grid3x3_s11_m1 seed 23:  17.7 s, route B optimum yes
+[ 18/216] ps1.0_agg1.0_reps3     grid3x3_s11_m1 seed 37:  25.8 s, route B optimum yes
+[ 19/216] ps1.0_agg1.0_reps3     grid3x3_s11_m2 seed 11:  18.4 s, route B optimum yes
+[ 20/216] ps1.0_agg1.0_reps3     grid3x3_s11_m2 seed 23:  17.5 s, route B optimum yes
+[ 21/216] ps1.0_agg1.0_reps3     grid3x3_s11_m2 seed 37:  16.8 s, route B optimum yes
+[ 22/216] ps1.0_agg1.0_reps3     grid3x3_s11_m3 seed 11:  30.8 s, route B optimum yes
+memory check 00:58:09 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.2Gi       274Mi       485Mi       4.9Gi       4.4Gi
+Swap:          8.0Gi       229Mi       7.8Gi
+memory check 00:58:11 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.2Gi       303Mi       490Mi       4.9Gi       4.5Gi
+Swap:          8.0Gi       229Mi       7.8Gi
+[ 23/216] ps1.0_agg1.0_reps3     grid3x3_s11_m3 seed 23:  32.4 s, route B optimum yes
+[ 24/216] ps1.0_agg1.0_reps3     grid3x3_s11_m3 seed 37:  24.0 s, route B optimum yes
+[ 25/216] ps1.0_agg0.25_reps2    grid3x3_s11_m0 seed 11:  14.0 s, route B optimum no
+[ 26/216] ps1.0_agg0.25_reps2    grid3x3_s11_m0 seed 23:  17.4 s, route B optimum yes
+[ 27/216] ps1.0_agg0.25_reps2    grid3x3_s11_m0 seed 37:  14.9 s, route B optimum yes
+[ 28/216] ps1.0_agg0.25_reps2    grid3x3_s11_m1 seed 11:  13.6 s, route B optimum yes
+[ 29/216] ps1.0_agg0.25_reps2    grid3x3_s11_m1 seed 23:  13.1 s, route B optimum yes
+[ 30/216] ps1.0_agg0.25_reps2    grid3x3_s11_m1 seed 37:  14.1 s, route B optimum yes
+[ 31/216] ps1.0_agg0.25_reps2    grid3x3_s11_m2 seed 11:  10.1 s, route B optimum no
+[ 32/216] ps1.0_agg0.25_reps2    grid3x3_s11_m2 seed 23:  11.2 s, route B optimum yes
+[ 33/216] ps1.0_agg0.25_reps2    grid3x3_s11_m2 seed 37:  12.4 s, route B optimum yes
+[ 34/216] ps1.0_agg0.25_reps2    grid3x3_s11_m3 seed 11:  12.0 s, route B optimum yes
+[ 35/216] ps1.0_agg0.25_reps2    grid3x3_s11_m3 seed 23:  16.0 s, route B optimum yes
+[ 36/216] ps1.0_agg0.25_reps2    grid3x3_s11_m3 seed 37:  27.6 s, route B optimum yes
+[ 37/216] ps1.0_agg0.25_reps3    grid3x3_s11_m0 seed 11:  26.0 s, route B optimum no
+[ 38/216] ps1.0_agg0.25_reps3    grid3x3_s11_m0 seed 23:  22.5 s, route B optimum yes
+[ 39/216] ps1.0_agg0.25_reps3    grid3x3_s11_m0 seed 37:  17.6 s, route B optimum yes
+[ 40/216] ps1.0_agg0.25_reps3    grid3x3_s11_m1 seed 11:  25.7 s, route B optimum yes
+[ 41/216] ps1.0_agg0.25_reps3    grid3x3_s11_m1 seed 23:  25.1 s, route B optimum no
+[ 42/216] ps1.0_agg0.25_reps3    grid3x3_s11_m1 seed 37:  38.6 s, route B optimum no
+[ 43/216] ps1.0_agg0.25_reps3    grid3x3_s11_m2 seed 11:  42.6 s, route B optimum yes
+[ 44/216] ps1.0_agg0.25_reps3    grid3x3_s11_m2 seed 23:  32.4 s, route B optimum no
+[ 45/216] ps1.0_agg0.25_reps3    grid3x3_s11_m2 seed 37:  34.8 s, route B optimum yes
+[ 46/216] ps1.0_agg0.25_reps3    grid3x3_s11_m3 seed 11:  26.4 s, route B optimum yes
+[ 47/216] ps1.0_agg0.25_reps3    grid3x3_s11_m3 seed 23:  29.1 s, route B optimum yes
+[ 48/216] ps1.0_agg0.25_reps3    grid3x3_s11_m3 seed 37:  25.1 s, route B optimum no
+[ 49/216] ps1.0_agg0.1_reps2     grid3x3_s11_m0 seed 11:  13.8 s, route B optimum no
+memory check 01:07:54 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.3Gi       495Mi       465Mi       4.6Gi       4.4Gi
+Swap:          8.0Gi       517Mi       7.5Gi
+[ 50/216] ps1.0_agg0.1_reps2     grid3x3_s11_m0 seed 23:  20.6 s, route B optimum no
+[ 51/216] ps1.0_agg0.1_reps2     grid3x3_s11_m0 seed 37:  18.5 s, route B optimum yes
+[ 52/216] ps1.0_agg0.1_reps2     grid3x3_s11_m1 seed 11:  15.4 s, route B optimum yes
+[ 53/216] ps1.0_agg0.1_reps2     grid3x3_s11_m1 seed 23:  17.5 s, route B optimum no
+[ 54/216] ps1.0_agg0.1_reps2     grid3x3_s11_m1 seed 37:  16.6 s, route B optimum yes
+[ 55/216] ps1.0_agg0.1_reps2     grid3x3_s11_m2 seed 11:  13.2 s, route B optimum yes
+[ 56/216] ps1.0_agg0.1_reps2     grid3x3_s11_m2 seed 23:  13.0 s, route B optimum yes
+[ 57/216] ps1.0_agg0.1_reps2     grid3x3_s11_m2 seed 37:  10.7 s, route B optimum yes
+[ 58/216] ps1.0_agg0.1_reps2     grid3x3_s11_m3 seed 11:  12.1 s, route B optimum yes
+[ 59/216] ps1.0_agg0.1_reps2     grid3x3_s11_m3 seed 23:  15.0 s, route B optimum yes
+[ 60/216] ps1.0_agg0.1_reps2     grid3x3_s11_m3 seed 37:  15.1 s, route B optimum yes
+[ 61/216] ps1.0_agg0.1_reps3     grid3x3_s11_m0 seed 11:  24.9 s, route B optimum no
+[ 62/216] ps1.0_agg0.1_reps3     grid3x3_s11_m0 seed 23:  20.8 s, route B optimum no
+[ 63/216] ps1.0_agg0.1_reps3     grid3x3_s11_m0 seed 37:  20.7 s, route B optimum yes
+[ 64/216] ps1.0_agg0.1_reps3     grid3x3_s11_m1 seed 11:  24.9 s, route B optimum yes
+[ 65/216] ps1.0_agg0.1_reps3     grid3x3_s11_m1 seed 23:  18.7 s, route B optimum yes
+[ 66/216] ps1.0_agg0.1_reps3     grid3x3_s11_m1 seed 37:  21.4 s, route B optimum no
+[ 67/216] ps1.0_agg0.1_reps3     grid3x3_s11_m2 seed 11:  23.0 s, route B optimum yes
+[ 68/216] ps1.0_agg0.1_reps3     grid3x3_s11_m2 seed 23:  18.5 s, route B optimum yes
+[ 69/216] ps1.0_agg0.1_reps3     grid3x3_s11_m2 seed 37:  20.7 s, route B optimum yes
+[ 70/216] ps1.0_agg0.1_reps3     grid3x3_s11_m3 seed 11:  25.2 s, route B optimum yes
+[ 71/216] ps1.0_agg0.1_reps3     grid3x3_s11_m3 seed 23:  24.8 s, route B optimum yes
+[ 72/216] ps1.0_agg0.1_reps3     grid3x3_s11_m3 seed 37:  18.6 s, route B optimum yes
+[ 73/216] ps0.3_agg1.0_reps2     grid3x3_s11_m0 seed 11:  12.2 s (+ exhaustive check 8.6 s), route B optimum no
+[ 74/216] ps0.3_agg1.0_reps2     grid3x3_s11_m0 seed 23:  14.8 s, route B optimum yes
+[ 75/216] ps0.3_agg1.0_reps2     grid3x3_s11_m0 seed 37:  17.8 s, route B optimum yes
+[ 76/216] ps0.3_agg1.0_reps2     grid3x3_s11_m1 seed 11:  15.8 s (+ exhaustive check 8.4 s), route B optimum no
+[ 77/216] ps0.3_agg1.0_reps2     grid3x3_s11_m1 seed 23:  18.9 s, route B optimum yes
+[ 78/216] ps0.3_agg1.0_reps2     grid3x3_s11_m1 seed 37:  16.3 s, route B optimum yes
+[ 79/216] ps0.3_agg1.0_reps2     grid3x3_s11_m2 seed 11:   9.9 s (+ exhaustive check 8.5 s), route B optimum yes
+[ 80/216] ps0.3_agg1.0_reps2     grid3x3_s11_m2 seed 23:  13.0 s, route B optimum yes
+[ 81/216] ps0.3_agg1.0_reps2     grid3x3_s11_m2 seed 37:  17.0 s, route B optimum no
+memory check 01:17:39 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.3Gi       404Mi       409Mi       4.6Gi       4.3Gi
+Swap:          8.0Gi       513Mi       7.5Gi
+[ 82/216] ps0.3_agg1.0_reps2     grid3x3_s11_m3 seed 11:  11.6 s (+ exhaustive check 8.5 s), route B optimum yes
+[ 83/216] ps0.3_agg1.0_reps2     grid3x3_s11_m3 seed 23:  13.8 s, route B optimum yes
+[ 84/216] ps0.3_agg1.0_reps2     grid3x3_s11_m3 seed 37:  16.6 s, route B optimum yes
+[ 85/216] ps0.3_agg1.0_reps3     grid3x3_s11_m0 seed 11:  19.9 s, route B optimum yes
+[ 86/216] ps0.3_agg1.0_reps3     grid3x3_s11_m0 seed 23:  23.5 s, route B optimum no
+[ 87/216] ps0.3_agg1.0_reps3     grid3x3_s11_m0 seed 37:  21.8 s, route B optimum no
+[ 88/216] ps0.3_agg1.0_reps3     grid3x3_s11_m1 seed 11:  26.1 s, route B optimum no
+[ 89/216] ps0.3_agg1.0_reps3     grid3x3_s11_m1 seed 23:  19.7 s, route B optimum yes
+[ 90/216] ps0.3_agg1.0_reps3     grid3x3_s11_m1 seed 37:  23.3 s, route B optimum no
+[ 91/216] ps0.3_agg1.0_reps3     grid3x3_s11_m2 seed 11:  19.9 s, route B optimum yes
+[ 92/216] ps0.3_agg1.0_reps3     grid3x3_s11_m2 seed 23:  19.7 s, route B optimum yes
+[ 93/216] ps0.3_agg1.0_reps3     grid3x3_s11_m2 seed 37:  17.3 s, route B optimum yes
+[ 94/216] ps0.3_agg1.0_reps3     grid3x3_s11_m3 seed 11:  21.9 s, route B optimum yes
+[ 95/216] ps0.3_agg1.0_reps3     grid3x3_s11_m3 seed 23:  21.3 s, route B optimum yes
+[ 96/216] ps0.3_agg1.0_reps3     grid3x3_s11_m3 seed 37:  18.8 s, route B optimum yes
+[ 97/216] ps0.3_agg0.25_reps2    grid3x3_s11_m0 seed 11:  13.8 s, route B optimum yes
+[ 98/216] ps0.3_agg0.25_reps2    grid3x3_s11_m0 seed 23:  15.4 s, route B optimum yes
+[ 99/216] ps0.3_agg0.25_reps2    grid3x3_s11_m0 seed 37:  17.4 s, route B optimum no
+[100/216] ps0.3_agg0.25_reps2    grid3x3_s11_m1 seed 11:  14.7 s, route B optimum no
+[101/216] ps0.3_agg0.25_reps2    grid3x3_s11_m1 seed 23:  16.2 s, route B optimum yes
+[102/216] ps0.3_agg0.25_reps2    grid3x3_s11_m1 seed 37:  12.9 s, route B optimum yes
+[103/216] ps0.3_agg0.25_reps2    grid3x3_s11_m2 seed 11:  11.7 s, route B optimum yes
+[104/216] ps0.3_agg0.25_reps2    grid3x3_s11_m2 seed 23:  12.6 s, route B optimum yes
+[105/216] ps0.3_agg0.25_reps2    grid3x3_s11_m2 seed 37:  16.5 s, route B optimum yes
+[106/216] ps0.3_agg0.25_reps2    grid3x3_s11_m3 seed 11:  13.9 s, route B optimum yes
+[107/216] ps0.3_agg0.25_reps2    grid3x3_s11_m3 seed 23:  16.1 s, route B optimum yes
+[108/216] ps0.3_agg0.25_reps2    grid3x3_s11_m3 seed 37:  14.8 s, route B optimum yes
+[109/216] ps0.3_agg0.25_reps3    grid3x3_s11_m0 seed 11:  21.1 s, route B optimum yes
+[110/216] ps0.3_agg0.25_reps3    grid3x3_s11_m0 seed 23:  17.1 s, route B optimum no
+[111/216] ps0.3_agg0.25_reps3    grid3x3_s11_m0 seed 37:  24.7 s, route B optimum yes
+[112/216] ps0.3_agg0.25_reps3    grid3x3_s11_m1 seed 11:  22.6 s, route B optimum no
+[113/216] ps0.3_agg0.25_reps3    grid3x3_s11_m1 seed 23:  20.7 s, route B optimum no
+memory check 01:27:24 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.4Gi       340Mi       428Mi       4.6Gi       4.3Gi
+Swap:          8.0Gi       513Mi       7.5Gi
+[114/216] ps0.3_agg0.25_reps3    grid3x3_s11_m1 seed 37:  21.4 s, route B optimum yes
+[115/216] ps0.3_agg0.25_reps3    grid3x3_s11_m2 seed 11:  35.2 s, route B optimum yes
+[116/216] ps0.3_agg0.25_reps3    grid3x3_s11_m2 seed 23:  23.1 s, route B optimum yes
+[117/216] ps0.3_agg0.25_reps3    grid3x3_s11_m2 seed 37:  21.1 s, route B optimum yes
+[118/216] ps0.3_agg0.25_reps3    grid3x3_s11_m3 seed 11:  23.2 s, route B optimum yes
+[119/216] ps0.3_agg0.25_reps3    grid3x3_s11_m3 seed 23:  31.1 s, route B optimum yes
+[120/216] ps0.3_agg0.25_reps3    grid3x3_s11_m3 seed 37:  28.7 s, route B optimum yes
+[121/216] ps0.3_agg0.1_reps2     grid3x3_s11_m0 seed 11:  12.7 s, route B optimum yes
+[122/216] ps0.3_agg0.1_reps2     grid3x3_s11_m0 seed 23:  14.6 s, route B optimum yes
+[123/216] ps0.3_agg0.1_reps2     grid3x3_s11_m0 seed 37:  15.7 s, route B optimum yes
+[124/216] ps0.3_agg0.1_reps2     grid3x3_s11_m1 seed 11:  12.9 s, route B optimum no
+[125/216] ps0.3_agg0.1_reps2     grid3x3_s11_m1 seed 23:  16.0 s, route B optimum yes
+[126/216] ps0.3_agg0.1_reps2     grid3x3_s11_m1 seed 37:  14.2 s, route B optimum yes
+[127/216] ps0.3_agg0.1_reps2     grid3x3_s11_m2 seed 11:  13.8 s, route B optimum no
+[128/216] ps0.3_agg0.1_reps2     grid3x3_s11_m2 seed 23:  11.1 s, route B optimum yes
+[129/216] ps0.3_agg0.1_reps2     grid3x3_s11_m2 seed 37:  13.4 s, route B optimum no
+[130/216] ps0.3_agg0.1_reps2     grid3x3_s11_m3 seed 11:   9.9 s, route B optimum yes
+[131/216] ps0.3_agg0.1_reps2     grid3x3_s11_m3 seed 23:  13.8 s, route B optimum yes
+[132/216] ps0.3_agg0.1_reps2     grid3x3_s11_m3 seed 37:  13.0 s, route B optimum yes
+[133/216] ps0.3_agg0.1_reps3     grid3x3_s11_m0 seed 11:  21.8 s, route B optimum no
+[134/216] ps0.3_agg0.1_reps3     grid3x3_s11_m0 seed 23:  30.0 s, route B optimum no
+[135/216] ps0.3_agg0.1_reps3     grid3x3_s11_m0 seed 37:  21.2 s, route B optimum yes
+[136/216] ps0.3_agg0.1_reps3     grid3x3_s11_m1 seed 11:  22.5 s, route B optimum no
+[137/216] ps0.3_agg0.1_reps3     grid3x3_s11_m1 seed 23:  21.4 s, route B optimum no
+[138/216] ps0.3_agg0.1_reps3     grid3x3_s11_m1 seed 37:  18.7 s, route B optimum yes
+[139/216] ps0.3_agg0.1_reps3     grid3x3_s11_m2 seed 11:  16.6 s, route B optimum yes
+[140/216] ps0.3_agg0.1_reps3     grid3x3_s11_m2 seed 23:  19.8 s, route B optimum yes
+[141/216] ps0.3_agg0.1_reps3     grid3x3_s11_m2 seed 37:  20.9 s, route B optimum yes
+[142/216] ps0.3_agg0.1_reps3     grid3x3_s11_m3 seed 11:  21.1 s, route B optimum yes
+[143/216] ps0.3_agg0.1_reps3     grid3x3_s11_m3 seed 23:  28.1 s, route B optimum yes
+[144/216] ps0.3_agg0.1_reps3     grid3x3_s11_m3 seed 37:  14.4 s, route B optimum yes
+memory check 01:37:17 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.3Gi       457Mi       411Mi       4.6Gi       4.3Gi
+Swap:          8.0Gi       526Mi       7.5Gi
+[145/216] ps0.1_agg1.0_reps2     grid3x3_s11_m0 seed 11:  12.0 s (+ exhaustive check 8.5 s), route B optimum yes
+[146/216] ps0.1_agg1.0_reps2     grid3x3_s11_m0 seed 23:  15.3 s, route B optimum yes
+[147/216] ps0.1_agg1.0_reps2     grid3x3_s11_m0 seed 37:  15.6 s, route B optimum no
+[148/216] ps0.1_agg1.0_reps2     grid3x3_s11_m1 seed 11:  13.9 s (+ exhaustive check 8.8 s), route B optimum yes
+[149/216] ps0.1_agg1.0_reps2     grid3x3_s11_m1 seed 23:  18.4 s, route B optimum no
+[150/216] ps0.1_agg1.0_reps2     grid3x3_s11_m1 seed 37:  17.8 s, route B optimum no
+[151/216] ps0.1_agg1.0_reps2     grid3x3_s11_m2 seed 11:  10.6 s (+ exhaustive check 8.2 s), route B optimum yes
+[152/216] ps0.1_agg1.0_reps2     grid3x3_s11_m2 seed 23:  11.1 s, route B optimum yes
+[153/216] ps0.1_agg1.0_reps2     grid3x3_s11_m2 seed 37:  13.7 s, route B optimum no
+[154/216] ps0.1_agg1.0_reps2     grid3x3_s11_m3 seed 11:  11.4 s (+ exhaustive check 8.5 s), route B optimum yes
+[155/216] ps0.1_agg1.0_reps2     grid3x3_s11_m3 seed 23:  14.9 s, route B optimum yes
+[156/216] ps0.1_agg1.0_reps2     grid3x3_s11_m3 seed 37:  13.8 s, route B optimum yes
+[157/216] ps0.1_agg1.0_reps3     grid3x3_s11_m0 seed 11:  24.3 s, route B optimum yes
+[158/216] ps0.1_agg1.0_reps3     grid3x3_s11_m0 seed 23:  20.3 s, route B optimum yes
+[159/216] ps0.1_agg1.0_reps3     grid3x3_s11_m0 seed 37:  22.8 s, route B optimum no
+[160/216] ps0.1_agg1.0_reps3     grid3x3_s11_m1 seed 11:  26.7 s, route B optimum yes
+[161/216] ps0.1_agg1.0_reps3     grid3x3_s11_m1 seed 23:  21.6 s, route B optimum no
+[162/216] ps0.1_agg1.0_reps3     grid3x3_s11_m1 seed 37:  21.0 s, route B optimum no
+[163/216] ps0.1_agg1.0_reps3     grid3x3_s11_m2 seed 11:  19.0 s, route B optimum yes
+[164/216] ps0.1_agg1.0_reps3     grid3x3_s11_m2 seed 23:  20.2 s, route B optimum yes
+[165/216] ps0.1_agg1.0_reps3     grid3x3_s11_m2 seed 37:  19.7 s, route B optimum yes
+[166/216] ps0.1_agg1.0_reps3     grid3x3_s11_m3 seed 11:  17.0 s, route B optimum yes
+[167/216] ps0.1_agg1.0_reps3     grid3x3_s11_m3 seed 23:  22.6 s, route B optimum yes
+[168/216] ps0.1_agg1.0_reps3     grid3x3_s11_m3 seed 37:  22.1 s, route B optimum yes
+[169/216] ps0.1_agg0.25_reps2    grid3x3_s11_m0 seed 11:  12.1 s, route B optimum yes
+[170/216] ps0.1_agg0.25_reps2    grid3x3_s11_m0 seed 23:  13.8 s, route B optimum yes
+[171/216] ps0.1_agg0.25_reps2    grid3x3_s11_m0 seed 37:  17.0 s, route B optimum yes
+[172/216] ps0.1_agg0.25_reps2    grid3x3_s11_m1 seed 11:  12.5 s, route B optimum yes
+[173/216] ps0.1_agg0.25_reps2    grid3x3_s11_m1 seed 23:  18.6 s, route B optimum no
+[174/216] ps0.1_agg0.25_reps2    grid3x3_s11_m1 seed 37:  16.6 s, route B optimum no
+[175/216] ps0.1_agg0.25_reps2    grid3x3_s11_m2 seed 11:  10.8 s, route B optimum no
+[176/216] ps0.1_agg0.25_reps2    grid3x3_s11_m2 seed 23:  13.0 s, route B optimum yes
+[177/216] ps0.1_agg0.25_reps2    grid3x3_s11_m2 seed 37:  11.3 s, route B optimum yes
+memory check 01:47:07 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.3Gi       424Mi       410Mi       4.6Gi       4.3Gi
+Swap:          8.0Gi       526Mi       7.5Gi
+[178/216] ps0.1_agg0.25_reps2    grid3x3_s11_m3 seed 11:  14.2 s, route B optimum yes
+[179/216] ps0.1_agg0.25_reps2    grid3x3_s11_m3 seed 23:  13.8 s, route B optimum yes
+[180/216] ps0.1_agg0.25_reps2    grid3x3_s11_m3 seed 37:  17.7 s, route B optimum yes
+[181/216] ps0.1_agg0.25_reps3    grid3x3_s11_m0 seed 11:  21.2 s, route B optimum no
+[182/216] ps0.1_agg0.25_reps3    grid3x3_s11_m0 seed 23:  22.4 s, route B optimum no
+[183/216] ps0.1_agg0.25_reps3    grid3x3_s11_m0 seed 37:  23.1 s, route B optimum no
+[184/216] ps0.1_agg0.25_reps3    grid3x3_s11_m1 seed 11:  18.9 s, route B optimum no
+[185/216] ps0.1_agg0.25_reps3    grid3x3_s11_m1 seed 23:  20.4 s, route B optimum yes
+[186/216] ps0.1_agg0.25_reps3    grid3x3_s11_m1 seed 37:  18.5 s, route B optimum no
+[187/216] ps0.1_agg0.25_reps3    grid3x3_s11_m2 seed 11:  23.4 s, route B optimum yes
+[188/216] ps0.1_agg0.25_reps3    grid3x3_s11_m2 seed 23:  22.8 s, route B optimum yes
+[189/216] ps0.1_agg0.25_reps3    grid3x3_s11_m2 seed 37:  18.9 s, route B optimum yes
+[190/216] ps0.1_agg0.25_reps3    grid3x3_s11_m3 seed 11:  17.4 s, route B optimum yes
+[191/216] ps0.1_agg0.25_reps3    grid3x3_s11_m3 seed 23:  26.6 s, route B optimum yes
+[192/216] ps0.1_agg0.25_reps3    grid3x3_s11_m3 seed 37:  32.8 s, route B optimum yes
+[193/216] ps0.1_agg0.1_reps2     grid3x3_s11_m0 seed 11:  15.0 s, route B optimum yes
+[194/216] ps0.1_agg0.1_reps2     grid3x3_s11_m0 seed 23:  15.6 s, route B optimum yes
+[195/216] ps0.1_agg0.1_reps2     grid3x3_s11_m0 seed 37:  17.3 s, route B optimum yes
+[196/216] ps0.1_agg0.1_reps2     grid3x3_s11_m1 seed 11:  14.7 s, route B optimum yes
+[197/216] ps0.1_agg0.1_reps2     grid3x3_s11_m1 seed 23:  16.7 s, route B optimum no
+[198/216] ps0.1_agg0.1_reps2     grid3x3_s11_m1 seed 37:  17.5 s, route B optimum no
+[199/216] ps0.1_agg0.1_reps2     grid3x3_s11_m2 seed 11:  12.6 s, route B optimum yes
+[200/216] ps0.1_agg0.1_reps2     grid3x3_s11_m2 seed 23:  14.7 s, route B optimum yes
+[201/216] ps0.1_agg0.1_reps2     grid3x3_s11_m2 seed 37:  16.4 s, route B optimum yes
+[202/216] ps0.1_agg0.1_reps2     grid3x3_s11_m3 seed 11:  14.5 s, route B optimum yes
+[203/216] ps0.1_agg0.1_reps2     grid3x3_s11_m3 seed 23:  16.1 s, route B optimum yes
+[204/216] ps0.1_agg0.1_reps2     grid3x3_s11_m3 seed 37:  15.1 s, route B optimum yes
+[205/216] ps0.1_agg0.1_reps3     grid3x3_s11_m0 seed 11:  23.7 s, route B optimum yes
+[206/216] ps0.1_agg0.1_reps3     grid3x3_s11_m0 seed 23:  24.6 s, route B optimum yes
+[207/216] ps0.1_agg0.1_reps3     grid3x3_s11_m0 seed 37:  24.4 s, route B optimum yes
+[208/216] ps0.1_agg0.1_reps3     grid3x3_s11_m1 seed 11:  14.8 s, route B optimum no
+memory check 01:56:57 UTC
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       3.3Gi       399Mi       450Mi       4.7Gi       4.3Gi
+Swap:          8.0Gi       526Mi       7.5Gi
+[209/216] ps0.1_agg0.1_reps3     grid3x3_s11_m1 seed 23:  27.7 s, route B optimum no
+[210/216] ps0.1_agg0.1_reps3     grid3x3_s11_m1 seed 37:  27.2 s, route B optimum yes
+[211/216] ps0.1_agg0.1_reps3     grid3x3_s11_m2 seed 11:  23.3 s, route B optimum no
+[212/216] ps0.1_agg0.1_reps3     grid3x3_s11_m2 seed 23:  19.4 s, route B optimum yes
+[213/216] ps0.1_agg0.1_reps3     grid3x3_s11_m2 seed 37:  23.5 s, route B optimum yes
+[214/216] ps0.1_agg0.1_reps3     grid3x3_s11_m3 seed 11:  19.3 s, route B optimum yes
+[215/216] ps0.1_agg0.1_reps3     grid3x3_s11_m3 seed 23:  19.8 s, route B optimum yes
+[216/216] ps0.1_agg0.1_reps3     grid3x3_s11_m3 seed 37:  25.7 s, route B optimum yes
+
+VALIDATION missions, constructed scenarios, INTERIM costs. Means over 12 runs per row.
+
+Top 5 by the pre-registered rule:
+Empty DataFrame
+Columns: [rank, setting, QUBO ok, B opt, P(opt), cost pref, valid, A opt, time s]
+Index: []
+
+Current setting and random control:
+ rank            setting  QUBO ok  B opt  P(opt)  cost pref  valid  A opt  time s
+ <NA> ps1.0_agg1.0_reps2        3 0.5000  0.0106     1.0063 0.0182 0.8333 13.3352
+ <NA> random_final_shots     <NA> 0.1667  0.0001     1.0384 0.0002 0.2500       -
+ <NA> random_total_shots     <NA> 0.7500  0.0002     0.9994 0.0003 1.0000       -
+
+Rejected (QUBO minimum invalid on some mission): ps0.1_agg0.1_reps2 (2/4 valid), ps0.1_agg0.1_reps3 (2/4 valid), ps0.1_agg0.25_reps2 (2/4 valid), ps0.1_agg0.25_reps3 (2/4 valid), ps0.1_agg1.0_reps2 (2/4 valid), ps0.1_agg1.0_reps3 (2/4 valid), ps0.3_agg0.1_reps2 (3/4 valid), ps0.3_agg0.1_reps3 (3/4 valid), ps0.3_agg0.25_reps2 (3/4 valid), ps0.3_agg0.25_reps3 (3/4 valid), ps0.3_agg1.0_reps2 (3/4 valid), ps0.3_agg1.0_reps3 (3/4 valid), ps1.0_agg0.1_reps2 (3/4 valid), ps1.0_agg0.1_reps3 (3/4 valid), ps1.0_agg0.25_reps2 (3/4 valid), ps1.0_agg0.25_reps3 (3/4 valid), ps1.0_agg1.0_reps2 (3/4 valid), ps1.0_agg1.0_reps3 (3/4 valid)
+
+215 runs made, 1 skipped, 68.5 minutes, peak process memory 0.25 GiB, run commits: 34574dc
+Run record: evidence/runs/20261128T020007Z_sweep_qaoa.json
+[watchdog] exit code 0, wall 4116.8 s, peak process memory 0.25 GiB, peak session memory 1.12 GiB, stopped: no

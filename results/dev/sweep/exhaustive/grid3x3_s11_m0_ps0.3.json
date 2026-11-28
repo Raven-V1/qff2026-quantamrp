@@ -1,0 +1,14 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "mission": "grid3x3_s11_m0",
+  "cost_label": "interim",
+  "penalty_scale": 0.3,
+  "penalty_weight_A": 779.8751844999999,
+  "check": {
+    "bit_strings": 8192,
+    "valid_bit_strings": 2,
+    "qubo_minimum": 396.42625000000044,
+    "qubo_minimum_count": 1,
+    "qubo_minimum_is_valid": false
+  }
+}

@@ -1,0 +1,8 @@
+Sweep on validation missions only, INTERIM costs, constructed scenario, not a real geographic path.
+commit 34574dc, dirty False, 1 runs requested
+[  1/1] ps1.0_agg1.0_reps3     grid3x3_s11_m0 seed 11:  30.4 s (+ exhaustive check 6.3 s), route B optimum yes
+Partial run: no summary written.
+
+1 runs made, 0 skipped, 0.6 minutes, peak process memory 0.25 GiB, run commits: 34574dc
+Run record: evidence/runs/20261128T005050Z_sweep_qaoa.json
+[watchdog] exit code 0, wall 39.9 s, peak process memory 0.24 GiB, peak session memory 1.10 GiB, stopped: no
