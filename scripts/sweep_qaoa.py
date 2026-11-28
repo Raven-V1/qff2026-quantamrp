@@ -43,6 +43,7 @@ from qff.provenance import git_state, sha256_file, write_run_record  # noqa: E40
 from qff.qaoa import exhaustive_check  # noqa: E402
 from qff.qubo import penalty_weight, variable_edges  # noqa: E402
 from qff.random_control import CONTROL_NOTE, random_counts  # noqa: E402
+from qff.routes import NO_FEASIBLE_ROUTE, best_route  # noqa: E402
 from qff.runs import (RUN_FILES, build_summary, plan, save_run, timing_record,  # noqa: E402
                       write_json_last)
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
@@ -356,7 +357,11 @@ def main() -> None:
         problems = [c.name for c in validate(scenario) if not c.ok]
         if problems:
             sys.exit(f"{name} rejected by the validator: {problems}")
-        missions[name] = (scenario, interim_edge_costs(scenario, per_m))
+        cost = interim_edge_costs(scenario, per_m)
+        if best_route(scenario, cost) is None:
+            sys.exit(f"{name}: {NO_FEASIBLE_ROUTE}. The pre-registered sweep ranking needs an "
+                     "optimum on every mission.")
+        missions[name] = (scenario, cost)
         scenario_files.append(rel(path))
 
     todo = [(s, m, seed) for s in settings for m in config["missions"] for seed in seeds

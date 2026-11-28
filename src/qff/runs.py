@@ -23,7 +23,8 @@ from qiskit import qasm3
 from qff.costs import COST_LABEL
 from qff.provenance import machine_specs
 from qff.qaoa import run_qaoa
-from qff.routes import TOLERANCE, best_route, route_cost, route_length_m, route_time_s
+from qff.routes import (NO_FEASIBLE_ROUTE, TOLERANCE, best_route, route_cost, route_length_m,
+                        route_time_s)
 from qff.scenarios import SCENARIO_NOTE, Scenario
 
 RUN_FILES = ("summary.json", "samples.csv", "history.csv", "circuit.qasm", "timing.json")
@@ -35,8 +36,8 @@ def plan(scenario: Scenario, cost: dict, settings: dict, seed: int) -> dict:
     started = time.perf_counter()
     exact = best_route(scenario, cost)
     exact_s = time.perf_counter() - started
-    if exact is None:
-        raise ValueError("no valid route exists under these costs; nothing to compare")
+    # exact is None when no route is feasible. QAOA still runs: whether it then
+    # returns no route is part of the result.
 
     # ---- quantum planner ----
     started = time.perf_counter()
@@ -49,8 +50,11 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
                   check: dict | None) -> dict:
     """The content of summary.json. `check` is the exhaustive check, if one was made."""
     run, exact = planned["run"], planned["exact"]
-    exact_cost = route_cost(exact, cost)
+    feasible = exact is not None
+    exact_cost = route_cost(exact, cost) if feasible else None
     samples, chosen = run["samples"], run["chosen"]
+    if chosen is not None and not feasible:
+        raise ValueError("a valid route was decoded although the exact search finds none")
     shots = int(samples["shots"].sum())
     violations_shots, violations_strings = Counter(), Counter()
     for row in samples[~samples["valid"]].itertuples():
@@ -60,8 +64,17 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
     # Shots on ANY valid route that costs as little as the exact optimum. Two
     # different routes with the same cost both count, as in qff.metrics.
     valid = samples[samples["valid"]]
-    cheapest = valid["cost_As"].astype(float) <= exact_cost + TOLERANCE
-    optimal_shots = int(valid.loc[cheapest, "shots"].sum())
+    optimal_shots = None  # no optimum exists on an infeasible mission
+    if feasible:
+        cheapest = valid["cost_As"].astype(float) <= exact_cost + TOLERANCE
+        optimal_shots = int(valid.loc[cheapest, "shots"].sum())
+    if feasible:
+        exact_optimum = {"route": exact, "cost_As": exact_cost,
+                         "length_m": route_length_m(scenario, exact),
+                         "time_s": route_time_s(scenario, exact)}
+    else:
+        exact_optimum = {"status": NO_FEASIBLE_ROUTE, "route": None, "cost_As": None,
+                         "length_m": None, "time_s": None}
 
     n = run["resources"]["qubits"]
     return {
@@ -74,9 +87,7 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
         "time_limit_s": scenario.mission.time_limit_s,
         "encoding": run["encoding"],
         "resources": run["resources"],
-        "exact_optimum": {
-            "route": exact, "cost_As": exact_cost,
-            "length_m": route_length_m(scenario, exact), "time_s": route_time_s(scenario, exact)},
+        "exact_optimum": exact_optimum,
         "qaoa": {
             "mission_valid": chosen is not None,
             "route": chosen["walk"].split() if chosen else None,
@@ -87,6 +98,8 @@ def build_summary(scenario: Scenario, cost: dict, seed: int, planned: dict,
             "cost_gap_vs_exact_percent":
                 100 * (chosen["cost_As"] - exact_cost) / exact_cost if chosen else None,
             "repair": "none applied",
+            # correct = QAOA also returns no route (written only for such missions)
+            **({} if feasible else {"status": NO_FEASIBLE_ROUTE, "correct": chosen is None}),
         },
         "samples": {
             "shots": shots,

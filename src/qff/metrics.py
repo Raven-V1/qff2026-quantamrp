@@ -16,6 +16,12 @@ makes it invalid), so each valid route corresponds to exactly one bit string.
 "Optimum" means ANY valid route whose cost is within TOLERANCE of the cheapest
 cost. Two different routes with the same cost are both optimal: P(optimum) counts
 the shots on all of them, and "is_optimum" and the optimum rank use the same rule.
+
+No feasible route: on some missions NO route satisfies the rules under the given
+costs (for example every route is over budget). Then there is no optimum, and
+everything measured against it (P(optimum), cost gap, rank, cost preference) is
+left empty (None). The result carries "status": "no feasible route". The correct
+answer on such a mission is to return no route (see route_correct).
 """
 
 from __future__ import annotations
@@ -25,7 +31,8 @@ from statistics import mean, stdev
 import pandas as pd
 
 from qff.qubo import bits_from_label, decode, variable_edges
-from qff.routes import TOLERANCE, best_route, feasible_routes, route_cost, route_time_s
+from qff.routes import (NO_FEASIBLE_ROUTE, TOLERANCE, best_route, feasible_routes, route_cost,
+                        route_time_s)
 from qff.scenarios import Scenario
 
 EdgeCost = dict[tuple[str, str], float]
@@ -63,7 +70,26 @@ def routes_differ_in_cost(metrics: dict) -> bool:
     averages of the cost preference.
     """
     costs = [r["cost_As"] for r in metrics["routes"]]
-    return max(costs) - min(costs) > TOLERANCE
+    return bool(costs) and max(costs) - min(costs) > TOLERANCE
+
+
+def is_feasible(metrics: dict) -> bool:
+    """False if the mission of this result has no feasible route."""
+    return metrics.get("status") != NO_FEASIBLE_ROUTE
+
+
+def route_correct(metrics: dict, key: str) -> bool:
+    """Is the answer of route_a or route_b (`key`) right for this mission?
+
+    feasible mission      right only if it is a minimum-cost valid route
+    no feasible route     right only if it returns no route at all
+    On an infeasible mission this is easy to satisfy: the decoder never accepts
+    an over-budget route, so random strings pass too. Report the two kinds of
+    mission separately.
+    """
+    if is_feasible(metrics):
+        return bool(metrics[key]["is_optimum"])
+    return not metrics[key]["found"]
 
 
 def _chosen(ordered: pd.DataFrame, optimal: set[str], optimum_cost: float) -> dict:
@@ -84,11 +110,11 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
     # The "all valid routes" side comes from listing every route that satisfies
     # the mission. This is the same set that trying all 2^n bit strings finds
     # (tests/test_metrics.py checks that), only much faster.
-    routes = feasible_routes(scenario, edge_cost)
-    if not routes:
-        raise ValueError("no valid route exists, so there is nothing to compare against")
-    optimum = best_route(scenario, edge_cost)
-    optimum_walk, optimum_cost = " ".join(optimum), route_cost(optimum, edge_cost)
+    routes = feasible_routes(scenario, edge_cost)  # empty list: no feasible route
+    optimum = best_route(scenario, edge_cost)      # then None
+    feasible = optimum is not None
+    optimum_walk = " ".join(optimum) if feasible else None
+    optimum_cost = route_cost(optimum, edge_cost) if feasible else None
 
     total = int(samples["shots"].sum())
     valid = samples[samples["valid"].astype(bool)]
@@ -128,7 +154,7 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
 
     by_cost = sorted(routes, key=lambda r: (round(route_cost(r, edge_cost), 9),
                                             round(route_time_s(scenario, r), 9), r))
-    return {
+    result = {
         "shots": total,
         "valid_shots": valid_shots,
         "valid_fraction": valid_shots / total,
@@ -145,6 +171,13 @@ def run_metrics(samples: pd.DataFrame, scenario: Scenario, edge_cost: EdgeCost) 
         "routes": [{"route": " ".join(r), "cost_As": route_cost(r, edge_cost),
                     "shots": int(shots_of.get(" ".join(r), 0))} for r in by_cost],
     }
+    if not feasible:
+        # No optimum exists, so "zero shots on it" would be misleading: leave empty.
+        result.update(status=NO_FEASIBLE_ROUTE, optimum_shots=None, p_optimum=None)
+        result["route_a"]["is_optimum"] = result["route_b"]["is_optimum"] = None
+    # The status key is written only for infeasible missions, so that files of
+    # earlier (all feasible) runs stay byte for byte the same when rescored.
+    return result
 
 
 def flatten(metrics: dict) -> dict:
@@ -175,5 +208,13 @@ def summarize(results: list[dict]) -> dict:
                          "std": stdev(values) if len(values) > 1 else None,
                          "n": len(values)}
     for name in FLAGS:
-        summary[name] = {"yes": sum(bool(f[name]) for f in flat), "n": len(flat)}
+        # None: the question has no answer (no optimum on an infeasible mission)
+        answers = [bool(f[name]) for f in flat if f[name] is not None]
+        summary[name] = {"yes": sum(answers), "n": len(answers)}
+    infeasible = sum(not is_feasible(r) for r in results)
+    if infeasible:  # added only then, for the same reason as the status key
+        summary["no_feasible_route"] = {"yes": infeasible, "n": len(results)}
+        for key in ("route_a", "route_b"):
+            summary[f"{key}_correct"] = {"yes": sum(route_correct(r, key) for r in results),
+                                         "n": len(results)}
     return summary

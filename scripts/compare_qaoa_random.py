@@ -26,11 +26,12 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from qff.metrics import FLAGS, SCALARS, decode_counts, flatten, run_metrics, summarize  # noqa: E402
+from qff.metrics import (FLAGS, SCALARS, decode_counts, flatten, is_feasible,  # noqa: E402
+                         run_metrics, summarize)
 from qff.provenance import sha256_file, write_run_record  # noqa: E402
 from qff.qubo import variable_edges  # noqa: E402
 from qff.random_control import CONTROL_NOTE, random_control, uniform_theory  # noqa: E402
-from qff.routes import TOLERANCE  # noqa: E402
+from qff.routes import NO_FEASIBLE_ROUTE, TOLERANCE  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario  # noqa: E402
 
 RUNS = ROOT / "results/dev/qaoa"
@@ -64,7 +65,8 @@ def score_run(folder: Path, scenario_files: dict, seeds: list[int]) -> tuple[dic
     require(int(samples["shots"].sum()) == summary["samples"]["shots"], run, "shot total differs")
     qaoa = run_metrics(samples, scenario, cost)
 
-    require(qaoa["optimum_route"] == " ".join(summary["exact_optimum"]["route"]), run,
+    saved_exact = summary["exact_optimum"]["route"]  # None: no feasible route
+    require(qaoa["optimum_route"] == (" ".join(saved_exact) if saved_exact else None), run,
             "exact optimum differs from summary.json (did the scenario change?)")
     saved_route = summary["qaoa"]["route"]
     require(qaoa["route_a"]["route"] == (" ".join(saved_route) if saved_route else None), run,
@@ -168,15 +170,17 @@ def main() -> None:
         for method, control in result["random_control"].items():
             table.append(table_row(result, method, control["shots"], seeds, control["summary"]))
 
+        optimum = (f"optimum {q['optimum_route']} ({q['optimum_cost_As']:.1f} A·s)"
+                   if is_feasible(q) else NO_FEASIBLE_ROUTE)
         print(f"\n{result['run']}: constructed scenario, {result['cost_label'].upper()} costs. "
-              f"{result['qubits']} qubits, {q['valid_routes_total']} valid routes, "
-              f"optimum {q['optimum_route']} ({q['optimum_cost_As']:.1f} A·s)")
+              f"{result['qubits']} qubits, {q['valid_routes_total']} valid routes, {optimum}")
         print(pd.DataFrame(printed_rows(result)).to_string(index=False))
         print("QAOA shots per valid route (cheapest first): "
               + " | ".join(f"{r['cost_As']:.1f}: {r['shots']}" for r in q["routes"]))
         chance = result["uniform_random_theory"]["chance_to_sample_the_optimum_at_least_once"]
         print("Exact chance that uniform random sampling sees the optimum at least once: "
-              + ", ".join(f"{name} {100 * value:.1f} %" for name, value in chance.items()))
+              + ", ".join(f"{name} " + ("-" if value is None else f"{100 * value:.1f} %")
+                          for name, value in chance.items()))
 
     pd.DataFrame(table).round(6).to_csv(TABLE, index=False)
     outputs.append(rel(TABLE))

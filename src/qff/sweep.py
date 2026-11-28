@@ -21,6 +21,7 @@ from itertools import product
 from pathlib import Path
 from statistics import mean, stdev
 
+from qff.metrics import is_feasible
 from qff.runs import RUN_FILES
 
 # The three settings the sweep varies, in the order used for names and tables.
@@ -66,7 +67,14 @@ def is_complete(folder: Path, expected: dict) -> bool:
 
 
 def optimum_scores(metrics: dict) -> dict:
-    """The pre-registered yes/no answers and P(optimum) from one metrics result."""
+    """The pre-registered yes/no answers and P(optimum) from one metrics result.
+
+    All empty (None) on a mission with no feasible route: there is no optimum,
+    and "route B equals the optimum" must not become true because both are None.
+    """
+    if not is_feasible(metrics):
+        return dict.fromkeys(("route_a_optimum", "route_b_optimum", "route_b_exact_walk",
+                              "p_optimum"))
     return {"route_a_optimum": int(metrics["route_a"]["is_optimum"]),
             "route_b_optimum": int(metrics["route_b"]["is_optimum"]),
             # stricter: the very same route as the exact search returns

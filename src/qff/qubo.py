@@ -22,6 +22,10 @@ value of H was such a selection: a route plus a loop through the waypoint. No
 route that visits each node once uses both directions of a pair, so the term adds
 exactly 0 to every valid route.
 
+H has NO budget term and NO time term. The mission's budget and time limit are
+checked only by the decoder, after measuring. So if the cheapest route is over
+budget, it can still be the lowest value of H, and the decoder rejects it.
+
 The penalties still do NOT forbid every invalid selection (for example a loop of
 three or more nodes that is separate from the route), so every bit string is
 decoded and checked.

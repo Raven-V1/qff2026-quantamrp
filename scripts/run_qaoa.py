@@ -30,7 +30,8 @@ sys.path.insert(0, str(ROOT / "src"))
 from qff.costs import COST_LABEL, interim_cost_per_m, interim_edge_costs  # noqa: E402
 from qff.provenance import sha256_file, write_run_record  # noqa: E402
 from qff.qaoa import exhaustive_check  # noqa: E402
-from qff.routes import TOLERANCE, feasible_routes, route_cost  # noqa: E402
+from qff.routes import (NO_FEASIBLE_ROUTE, TOLERANCE, feasible_routes,  # noqa: E402
+                        route_cost)
 from qff.runs import RUN_FILES, build_summary, plan, save_run, timing_record  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
 
@@ -84,8 +85,9 @@ def main() -> None:
 
     shots = summary["samples"]["shots"]
     optimal_shots = summary["samples"]["shots_on_exact_optimum"]
-    exact_walk, exact_cost = " ".join(exact), summary["exact_optimum"]["cost_As"]
+    exact_cost = summary["exact_optimum"]["cost_As"]  # None: no feasible route
     # each valid route is exactly one bit string; several may share the lowest cost
+    # (the list is empty when there is no feasible route)
     cheapest_routes = sum(route_cost(route, cost) <= exact_cost + TOLERANCE
                           for route in feasible_routes(scenario, cost))
     exact_s, planning_s = planned["exact_s"], planned["planning_s"]
@@ -96,14 +98,23 @@ def main() -> None:
           f"{r['two_qubit_gates']}, evaluations {r['optimizer_evaluations']}, shots {shots}")
     print(f"A = {run['encoding']['penalty_weight_A']:.1f} (sum of edge costs "
           f"{run['encoding']['sum_of_edge_costs']:.1f})")
-    print(f"exact : {exact_walk}   cost {exact_cost:.1f} A·s   ({exact_s * 1000:.1f} ms)")
-    if chosen:
+    if exact:
+        print(f"exact : {' '.join(exact)}   cost {exact_cost:.1f} A·s   ({exact_s * 1000:.1f} ms)")
+    else:
+        print(f"exact : {NO_FEASIBLE_ROUTE}   ({exact_s * 1000:.1f} ms)")
+    if not exact:
+        print(f"QAOA  : returned no route, which is correct: {NO_FEASIBLE_ROUTE}")
+    elif chosen:
         gap = summary["qaoa"]["cost_gap_vs_exact_percent"]
         print(f"QAOA  : {chosen['walk']}   cost {chosen['cost_As']:.1f} A·s   gap {gap:.2f} %   VALID")
     else:
         print("QAOA  : INVALID mission, no measured bit string is a valid route (no repair applied)")
-    print(f"valid shots {s['valid_shots']}/{shots}, shots on a minimum-cost route {optimal_shots} "
-          f"(uniform random would expect {cheapest_routes * shots / 2 ** n:.2f})")
+    if exact:
+        print(f"valid shots {s['valid_shots']}/{shots}, shots on a minimum-cost route "
+              f"{optimal_shots} (uniform random would expect "
+              f"{cheapest_routes * shots / 2 ** n:.2f})")
+    else:
+        print(f"valid shots {s['valid_shots']}/{shots} (there is no minimum-cost route)")
     print(f"violations (shots, a shot can have several): {s['violation_counts_shots']}")
     if check:
         print(f"all {check['bit_strings']} strings: {check['valid_bit_strings']} valid; "

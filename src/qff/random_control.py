@@ -11,6 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 from qff.metrics import decode_counts, run_metrics, summarize
+from qff.routes import NO_FEASIBLE_ROUTE
 from qff.scenarios import Scenario
 
 CONTROL_NOTE = "CONTROL BASELINE: uniform random bit strings, not data"
@@ -51,6 +52,9 @@ def uniform_theory(qubits: int, valid_routes: int, shot_budgets: dict[str, int],
     one of them in N shots is 1 - (chance to miss all of them N times).
     """
     one = 1 / 2 ** qubits  # chance of one given string in one shot
+    if valid_routes == 0:  # no feasible route: there is no optimum to hit
+        return {"status": NO_FEASIBLE_ROUTE, "valid_fraction": 0.0, "p_optimum": None,
+                "chance_to_sample_the_optimum_at_least_once": dict.fromkeys(shot_budgets)}
     p = optimal_routes * one
     return {"valid_fraction": valid_routes * one, "p_optimum": p,
             "chance_to_sample_the_optimum_at_least_once":

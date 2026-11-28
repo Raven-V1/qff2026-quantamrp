@@ -33,11 +33,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from qff.costs import COST_LABEL, interim_cost_per_m, interim_edge_costs  # noqa: E402
-from qff.metrics import decode_counts, routes_differ_in_cost, run_metrics  # noqa: E402
+from qff.metrics import (decode_counts, is_feasible, route_correct,  # noqa: E402
+                         routes_differ_in_cost, run_metrics)
 from qff.provenance import git_state, sha256_file, write_run_record  # noqa: E402
 from qff.qaoa import exhaustive_check  # noqa: E402
 from qff.qubo import variable_edges  # noqa: E402
 from qff.random_control import CONTROL_NOTE, random_counts  # noqa: E402
+from qff.routes import NO_FEASIBLE_ROUTE  # noqa: E402
 from qff.runs import RUN_FILES, build_summary, plan, save_run, timing_record  # noqa: E402
 from qff.scenarios import SCENARIO_NOTE, load_scenario, validate  # noqa: E402
 from qff.sweep import check_validation_only, mean_std, optimum_scores  # noqa: E402
@@ -49,6 +51,8 @@ METHODS = ("qaoa", "random_final_shots", "random_total_shots")
 AVERAGED = ("route_a_found", "route_a_optimum", "route_a_gap_percent",
             "route_b_optimum", "route_b_gap_percent", "p_optimum", "cost_preference",
             "valid_fraction", "runtime_s")
+# Columns that exist only when some mission has no feasible route.
+INFEASIBLE_COLUMNS = ("feasibility", "route_a_correct", "route_b_correct")
 
 
 def rel(path: Path) -> str:
@@ -72,21 +76,37 @@ def row_for(mission: str, seed: int, method: str, shots: int, m: dict,
         # cheapest first (equal costs: shorter time, then name)
         "shots_per_valid_route": " | ".join(f"{r['route']}: {r['shots']}" for r in m["routes"]),
         "runtime_s": runtime_s,
+        "feasibility": "feasible" if is_feasible(m) else NO_FEASIBLE_ROUTE,
+        # infeasible mission: correct only if no route was returned (qff.metrics)
+        "route_a_correct": int(route_correct(m, "route_a")),
+        "route_b_correct": int(route_correct(m, "route_b")),
     }
 
 
 def summary_rows(runs: pd.DataFrame) -> list[dict]:
-    """Per method: over all runs first ("all"), then mission by mission."""
+    """Per method: over all runs first ("all"), then mission by mission.
+
+    Route quality (found, optimum, gap, P(optimum), ...) is averaged over runs on
+    FEASIBLE missions only; the run time over all runs. If some mission has no
+    feasible route, extra columns count those runs and the correct answers.
+    """
     rows = []
+    any_infeasible = (runs["feasibility"] == NO_FEASIBLE_ROUTE).any()
     for scope in ("all", *runs["mission"].unique()):
         for method in METHODS:
             own = runs[(runs["method"] == method)
                        & ((scope == "all") | (runs["mission"] == scope))]
             row = {"missions": scope, "method": method, "cost_label": COST_LABEL,
                    "note": SCENARIO_NOTE, "n_runs": len(own)}
+            feasible = own[own["feasibility"] != NO_FEASIBLE_ROUTE]
             for name in AVERAGED:
-                values = [None if pd.isna(v) else float(v) for v in own[name]]
+                source = own if name == "runtime_s" else feasible
+                values = [None if pd.isna(v) else float(v) for v in source[name]]
                 row[f"{name}_mean"], row[f"{name}_std"], row[f"{name}_n"] = mean_std(values)
+            if any_infeasible:
+                row["n_runs_no_feasible_route"] = len(own) - len(feasible)
+                row["route_a_correct_runs"] = int(own["route_a_correct"].sum())
+                row["route_b_correct_runs"] = int(own["route_b_correct"].sum())
             rows.append(row)
     return rows
 
@@ -148,7 +168,10 @@ def main() -> None:
             rows += [row_for(mission, seed, method, m["shots"], m, None)
                      for method, m in control.items()]
             a = qaoa["route_a"]
-            if a["found"]:
+            if not is_feasible(qaoa):
+                verdict = "none returned, correct" if not a["found"] else "returned a route, WRONG"
+                answer = f"{NO_FEASIBLE_ROUTE} ({verdict})"
+            elif a["found"]:
                 answer = f"{a['route']}, gap {a['gap_percent']:.2f} %"
             else:
                 answer = "NONE (mission invalid, no repair)"
@@ -157,6 +180,9 @@ def main() -> None:
 
     runs = pd.DataFrame(rows)
     summary_table = pd.DataFrame(summary_rows(runs))
+    if not (runs["feasibility"] == NO_FEASIBLE_ROUTE).any():
+        # all feasible: same columns as the stage 5 files
+        runs = runs.drop(columns=list(INFEASIBLE_COLUMNS))
     runs.round(6).to_csv(OUT / "runs.csv", index=False)
     summary_table.round(6).to_csv(OUT / "summary.csv", index=False)
     outputs += [rel(OUT / "runs.csv"), rel(OUT / "summary.csv")]
@@ -176,6 +202,11 @@ def main() -> None:
                  f"{r[f'{name}_mean']:.5f} ({r[f'{name}_std']:.5f}, n={r[f'{name}_n']})")
                  for _, r in overall.iterrows()]
         print(f"  {name:20s} " + " | ".join(cells))
+    if "n_runs_no_feasible_route" in overall:
+        for _, r in overall.iterrows():
+            print(f"  {r['method']}: {r['n_runs_no_feasible_route']} of {r['n_runs']} runs on "
+                  f"missions with {NO_FEASIBLE_ROUTE}; route A correct on "
+                  f"{r['route_a_correct_runs']}, route B on {r['route_b_correct_runs']} of all runs")
     print("\nCost preference leaves out missions whose valid routes cost the same. "
           "Below 1 favours cheaper routes.")
     peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024 ** 2  # KiB -> GiB

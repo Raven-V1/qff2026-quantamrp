@@ -23,6 +23,7 @@ from qiskit_algorithms.optimizers import COBYLA
 from qiskit_algorithms.utils import algorithm_globals
 
 from qff.qubo import (bits_from_label, build_qubo, decode, penalty_weight, variable_edges)
+from qff.routes import NO_FEASIBLE_ROUTE
 from qff.scenarios import Scenario
 
 
@@ -65,6 +66,29 @@ def exhaustive_check(scenario: Scenario, edge_cost: dict, weight: float,
         "qubo_minimum_count": len(minima),
         "qubo_minimum_is_valid": all(decode_bits(scenario, b, edge_cost).valid for b in minima),
     }
+
+
+def judge_minimum(has_feasible_route: bool, minima: list[dict]) -> dict:
+    """Pass or fail of the exhaustive check for one mission (stage 8 definition).
+
+    `minima`: every bit string with the lowest H, each as {"valid": bool,
+    "violations": [...]}. A mission passes if either
+      (a) feasible routes exist and every minimum is a valid route, or
+      (b) no feasible route exists. Then the minimum cannot be valid; its
+          violations are reported, and whether the ONLY one is the budget (which
+          is expected, because H has no budget term).
+    """
+    if not minima:
+        raise ValueError("no minimum was given")
+    all_valid = all(m["valid"] for m in minima)
+    if has_feasible_route:
+        return {"case": "a: feasible routes exist", "passes": all_valid}
+    if any(m["valid"] for m in minima):
+        raise ValueError("a minimum is a valid route although no feasible route exists")
+    kinds = sorted({v for m in minima for v in m["violations"]})
+    return {"case": f"b: {NO_FEASIBLE_ROUTE}", "passes": True, "minimum_violations": kinds,
+            "only_violation_is_budget":
+                all(list(m["violations"]) == ["over_budget"] for m in minima)}
 
 
 def run_qaoa(scenario: Scenario, edge_cost: dict, settings: dict, seed: int) -> dict:

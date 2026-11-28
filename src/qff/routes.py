@@ -18,6 +18,10 @@ from qff.scenarios import Scenario, build_graph
 # Rounding slack when comparing sums of decimal numbers with a limit.
 TOLERANCE = 1e-9
 
+# The label for a mission on which NO route satisfies the rules under the given
+# costs. This is a result, not an error: the correct plan is "do not drive".
+NO_FEASIBLE_ROUTE = "no feasible route"
+
 
 def route_edges(route: list[str]) -> list[tuple[str, str]]:
     """['A', 'B', 'C'] -> [('A', 'B'), ('B', 'C')]."""
