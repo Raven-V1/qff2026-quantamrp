@@ -24,42 +24,45 @@ edge_conversion:
 
 # ELIGIBLE candidates, SIMPLEST FIRST. The order is part of the choice rule.
 # They may use terrain and distance_m only: what is known before the trip.
-# fit_rows: "all" = every training segment, moving or not (as in the existing
-# baselines); "moving" = training segments flagged as moving.
+#
+# fit_rows: moving = only training segments flagged as moving, for EVERY model.
+# Why: the primary metric scores moving segments, and every edge cost is a 2.5 m
+# driving window, so fitting on turning-in-place segments would train on a
+# different behaviour than the one scored and used.
 candidates:
   - name: mean
     inputs: []
-    fit_rows: all
+    fit_rows: moving
     rule: training mean charge (reference)
 
   - name: distance
     inputs: [distance_m]
-    fit_rows: all
+    fit_rows: moving
     rule: "a + b x distance_m, least squares (the challenge's distance-based reference)"
 
   - name: terrain_mean
     inputs: [terrain]
-    fit_rows: all
+    fit_rows: moving
     rule: training mean charge of the terrain, ignores distance
 
   - name: terrain_rate
     inputs: [terrain, distance_m]
-    fit_rows: moving     # charge per metre has no meaning without movement
+    fit_rows: moving     # (charge per metre also has no meaning without movement)
     rule: "training median charge per metre of the terrain x distance_m (the interim rule)"
 
   - name: linear_td
     inputs: [terrain, distance_m]
-    fit_rows: all
+    fit_rows: moving
     rule: "one 0/1 column per terrain + distance_m, one shared slope, least squares"
 
   - name: linear_txd
     inputs: [terrain, distance_m]
-    fit_rows: all
+    fit_rows: moving
     rule: "own intercept and own slope for each terrain, least squares"
 
   - name: forest_td
     inputs: [terrain, distance_m]
-    fit_rows: all
+    fit_rows: moving
     rule: random forest, same settings and preprocessing as the existing forest baseline
     settings: {n_estimators: 300, min_samples_leaf: 3}
     seeded: true         # fitted once per official seed
@@ -70,7 +73,7 @@ reference_only:
   label: "measured stand-ins, not available at planning time"
   models: [linear, forest]
   inputs: [terrain, distance_m, mean_speed_mps, mean_turn_mps, reverse_frac]
-  fit_rows: all
+  fit_rows: moving       # same rows as the candidates (see the note above them)
 
 metrics:
   primary:
@@ -98,6 +101,6 @@ choice:
 
 # Disclosure: what had already been seen on validation data when this was written.
 already_seen:
-  - "mean, distance, linear and forest baselines on this validation split, all segments (results/dev/baselines_val.csv)"
+  - "mean, distance, linear and forest baselines on this validation split, all segments (results/dev/baselines_val.csv). Those were fitted on ALL training rows, moving or not, so their numbers are not directly comparable with the models here"
   - "an exploratory forest on terrain + distance_m only, on the earlier provisional split (action plan, Nov 27)"
   - "the terrain_rate numbers as interim edge rates (training data only) and the planner validation runs that used them"
