@@ -16,6 +16,7 @@ from qff.evaluator import (DETERMINISTIC, FEASIBLE, INFEASIBLE, NOT_SCORABLE, PR
 from qff.planning import BESIDE, planner_costs
 from qff.routes import (TOLERANCE, best_route, feasible_routes, route_cost)
 from qff.scenarios import SCENARIO_NOTE, Scenario
+from qff.sweep import mean_std
 
 STATUSES = (FEASIBLE, INFEASIBLE, NOT_SCORABLE)
 POINT_COLUMNS = ["reference", "reference_label", "mission", "node_sequence", "predicted_cost_As",
@@ -131,6 +132,44 @@ def planner_scores(routes: pd.DataFrame, scenarios: dict, costs: dict) -> pd.Dat
     return pd.DataFrame(rows)
 
 
+def seed_summary(violations: pd.DataFrame, planner: pd.DataFrame) -> pd.DataFrame:
+    """Mean and sample std over the seeds of every count and planner score.
+
+    Only configurations with seeds (the quantum planner and the random controls);
+    the exact planners are deterministic. The per-seed values are in violations.csv
+    and the planner tables.
+    """
+    runs = []  # one row per (reference, configuration, seed, metric)
+    counts = [c for c in violations.columns
+              if c not in ("reference", "configuration", "seed", "missions")]
+    for row in violations[violations["seed"] != DETERMINISTIC].to_dict("records"):
+        runs += [(row["reference"], row["configuration"], row["seed"], name, row[name])
+                 for name in counts]
+    seeded = planner[planner["seed"] != DETERMINISTIC]
+    for (configuration, seed), own in seeded.groupby(["configuration", "seed"], sort=False):
+        feasible = own[own["feasible_predicted"]]
+        infeasible = own[~own["feasible_predicted"]]
+        gaps = feasible["gap_percent"].dropna()  # only where a route was returned
+        scores = {
+            "feasible_predicted_missions": len(feasible),
+            "feasible_optimum": int((feasible["optimum"] == True).sum()),  # noqa: E712
+            "feasible_mean_gap_percent": gaps.mean() if len(gaps) else None,
+            "infeasible_predicted_missions": len(infeasible),
+            "infeasible_correct": int((infeasible["correct"] == True).sum()),  # noqa: E712
+        }
+        runs += [("none (predicted costs)", configuration, seed, name, value)
+                 for name, value in scores.items()]
+    table = pd.DataFrame(runs, columns=["reference", "configuration", "seed", "metric", "value"])
+    rows = []
+    for keys, own in table.groupby(["reference", "configuration", "metric"], sort=False):
+        values = [None if pd.isna(v) else float(v) for v in own["value"]]
+        average, std, count = mean_std(values)
+        rows.append({**dict(zip(("reference", "configuration", "metric"), keys)),
+                     "mean": average, "std": std, "seeds_with_value": count})
+    return pd.DataFrame(rows, columns=["reference", "configuration", "metric", "mean", "std",
+                                       "seeds_with_value"])
+
+
 def route_points(judged: pd.DataFrame, scenarios: dict, costs: dict, rates: pd.DataFrame,
                  config: dict, label: str) -> pd.DataFrame:
     """Data of the per-route plot: every route within the time limit of each scored mission.
@@ -179,6 +218,7 @@ def evaluate(routes: pd.DataFrame, scenarios: dict[str, Scenario], split: dict, 
     judged = add_r_values(judged, config)
     pairs = all_pairs(judged, config)
     planner = planner_scores(routes, scenarios, costs)
+    violations = violation_counts(judged)
     tables = {
         "reference_rates": rates.assign(reference_label=label),
         "missions": missions,
@@ -187,7 +227,8 @@ def evaluate(routes: pd.DataFrame, scenarios: dict[str, Scenario], split: dict, 
            for status in STATUSES},
         "planner_feasible": planner[planner["feasible_predicted"]],
         "planner_infeasible": planner[~planner["feasible_predicted"]],
-        "violations": violation_counts(judged),
+        "violations": violations,
+        "seed_summary": seed_summary(violations, planner),
         "score_R": score_R(judged, config),
         "pairs": pairs,
         "pairs_summary": summarize_pairs(pairs),

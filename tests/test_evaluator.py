@@ -385,6 +385,21 @@ class ScoreTests(unittest.TestCase):
         self.assertEqual((row["valid_under_planner_costs"], row["valid_under_reference"]), (2, 1))
         self.assertEqual(row[f"violation_{OVER_BUDGET_REFERENCE}"], 1)
 
+    def test_mean_and_std_over_seeds(self):
+        """The stand-in returns S-T in every seed: valid under reference on 2 of
+        the 3 missions, never the predicted optimum (gap 50 % on the 2 feasible
+        ones), and correct on the infeasible one."""
+        t = self.tables["seed_summary"]
+        own = t[(t["configuration"] == PROPOSED)
+                & t["reference"].isin(["primary", "none (predicted costs)"])]
+        found = {r.metric: (r.mean, r.std) for r in own.itertuples()}
+        for metric, expected in (("valid_under_reference", 2), ("no_feasible_route", 1),
+                                 ("feasible_optimum", 0), ("feasible_mean_gap_percent", 50),
+                                 ("infeasible_correct", 1)):
+            self.assertAlmostEqual(found[metric][0], expected, msg=metric)
+            self.assertAlmostEqual(found[metric][1], 0.0, msg=metric)
+        self.assertEqual(set(t["configuration"]), {PROPOSED, *BESIDE})
+
     def test_route_points(self):
         points = self.tables["route_points"]
         self.assertEqual(len(points), 6)  # 2 routes x 3 missions, budget not applied

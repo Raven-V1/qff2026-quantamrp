@@ -123,6 +123,10 @@ def show(tables: dict, config: dict) -> None:
     block("Valid missions and violations, primary reference",
           tables["violations"].query("reference == @primary"),
           [c for c in tables["violations"].columns if c != "reference"])
+    block("Mean and sample std over seeds (primary reference and planner scores)",
+          tables["seed_summary"][tables["seed_summary"]["reference"].isin(
+              [primary, "none (predicted costs)"])],
+          ["reference", "configuration", "metric", "mean", "std", "seeds_with_value"])
     block("Score R, formula (3)", tables["score_R"],
           ["reference", "rule", "configuration", "seed", "R", "M", "feasible", "infeasible",
            "not_scorable", "std"] if "std" in tables["score_R"] else
