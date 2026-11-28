@@ -53,6 +53,25 @@ class QuboTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             penalty_weight(COST, 0.0)
 
+    def test_penalty_scale_multiplies_the_sum_only(self):
+        # sum of COST = 12, so A = scale x 12 + margin
+        self.assertEqual(penalty_weight(COST, 1.0, 1.0), penalty_weight(COST, 1.0))
+        self.assertAlmostEqual(penalty_weight(COST, 1.0, 0.3), 4.6)
+        self.assertAlmostEqual(penalty_weight(COST, 1.0, 0.1), 2.2)
+        self.assertAlmostEqual(penalty_weight(COST, 2.0, 2.0), 26.0)
+        for bad in (0.0, -0.1):
+            with self.assertRaises(ValueError):
+                penalty_weight(COST, 1.0, bad)
+
+    def test_a_small_penalty_scale_can_make_an_invalid_string_the_minimum(self):
+        # With A far below the costs, selecting nothing is cheaper than any route.
+        s = scenario(EDGES)
+        edges = variable_edges(s)
+        program = build_qubo(s, COST, penalty_weight(COST, 0.01, 0.01))
+        lowest = min(product((0, 1), repeat=len(edges)),
+                     key=lambda bits: program.objective.evaluate(list(bits)))
+        self.assertFalse(decode(s, {e for e, b in zip(edges, lowest) if b}, COST).valid)
+
     def test_qubo_equals_the_formula_for_every_bit_string(self):
         s = scenario(EDGES, waypoints=["A"])
         edges = variable_edges(s)

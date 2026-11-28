@@ -63,7 +63,12 @@ def run_qaoa(scenario: Scenario, edge_cost: dict, settings: dict, seed: int) -> 
     started = time.perf_counter()
 
     # ---- encoding: scenario -> QUBO -> Ising operator (sum of Z and ZZ terms) ----
-    weight = penalty_weight(edge_cost, settings["penalty_margin"])
+    # .get(key, default): older settings without these keys behave as before.
+    weight = penalty_weight(edge_cost, settings["penalty_margin"],
+                            settings.get("penalty_scale", 1.0))
+    aggregation = settings.get("aggregation", 1.0)
+    if not 0 < aggregation <= 1:
+        raise ValueError(f"aggregation must be above 0 and at most 1, got {aggregation}")
     program = build_qubo(scenario, edge_cost, weight)
     operator, offset = program.to_ising()
     # Divide by the largest coefficient so the circuit angles have a sensible size.
@@ -90,6 +95,13 @@ def run_qaoa(scenario: Scenario, edge_cost: dict, settings: dict, seed: int) -> 
         reps=reps,
         initial_point=initial_point,
         callback=remember,
+        # What number the optimizer tries to lower. 1.0: the average energy of all
+        # shots. Below 1.0: CVaR ("conditional value at risk"), the average of
+        # only the BEST share of the shots, for 0.25 the lowest-energy quarter. The
+        # optimizer then rewards circuits that produce some very good strings and
+        # ignores how bad the rest are. It changes only the training signal: the
+        # final route is still picked from all measured strings.
+        aggregation=aggregation,
         # The transpiler rewrites the circuit into a small set of basic gates, so
         # that depth and gate counts can be reported.
         transpiler=generate_preset_pass_manager(

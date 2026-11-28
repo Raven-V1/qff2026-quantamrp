@@ -10,7 +10,11 @@ reps: 2                     # number of cost + mixer layers (p)
 max_evaluations: 150        # COBYLA stops after at most this many circuit evaluations
 shots: 4096                 # measurements per circuit execution
 initial_angle_max: 1.0      # starting angles are drawn uniformly from [0, this]
-penalty_margin: 1.0         # A = sum of allowed edge costs + margin
+penalty_margin: 1.0         # A = penalty_scale x (sum of allowed edge costs) + margin
+penalty_scale: 1.0          # 1.0 = A above the sum of all costs (safe by construction);
+                            # below 1.0 the exhaustive check must show a valid QUBO minimum
+aggregation: 1.0            # what the optimizer scores: 1.0 = average of all shots;
+                            # below 1.0 = CVaR, only that best share of the shots (0.25 = 25 %)
 transpiler_level: 1
 basis_gates: [rz, sx, x, cx]
 exhaustive_check_max_qubits: 16   # try all 2^n strings as a check up to this size

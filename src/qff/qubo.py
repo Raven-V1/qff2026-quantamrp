@@ -7,8 +7,9 @@ Formulation (report Section 6, our own design, documented):
          + A x sum over nodes (edges out - edges in - b_v)^2    (flow conservation)
          + A x sum over waypoints (edges in - 1)^2              (waypoints)
     with b_v = +1 at the start, -1 at the end, 0 elsewhere;
-  - A larger than the sum of all edge costs, so that breaking either rule always
-    costs more than any saving it could buy.
+  - by default A is larger than the sum of all edge costs, so that breaking
+    either rule always costs more than any saving it could buy. The setting
+    penalty_scale can make A smaller; see penalty_weight below.
 
 The penalties do NOT forbid every invalid selection (for example a loop that is
 separate from the route), so every bit string is decoded and checked.
@@ -33,13 +34,21 @@ def variable_edges(scenario: Scenario) -> list[EdgeKey]:
     return [e.key for e in scenario.allowed_edges]
 
 
-def penalty_weight(edge_cost: dict[EdgeKey, float], margin: float) -> float:
-    """A = (sum of all allowed edge costs) + margin, with margin > 0."""
+def penalty_weight(edge_cost: dict[EdgeKey, float], margin: float, scale: float = 1.0) -> float:
+    """A = scale x (sum of all allowed edge costs) + margin, with scale, margin > 0.
+
+    With scale >= 1, A is larger than any saving a broken rule could buy. With
+    scale < 1 that argument no longer holds: the lowest value of H may be an
+    INVALID selection. A smaller A may be used only after checking every bit
+    string (qff.qaoa.exhaustive_check says whether the minimum is still valid).
+    """
     if margin <= 0:
-        raise ValueError("the margin must be positive: A has to exceed the sum of the costs")
+        raise ValueError("the margin must be positive")
+    if scale <= 0:
+        raise ValueError("the penalty scale must be positive")
     if min(edge_cost.values()) < 0:
         raise ValueError("the penalty argument needs nonnegative edge costs")
-    return sum(edge_cost.values()) + margin
+    return scale * sum(edge_cost.values()) + margin
 
 
 def build_qubo(scenario: Scenario, edge_cost: dict[EdgeKey, float], weight: float) -> QuadraticProgram:
