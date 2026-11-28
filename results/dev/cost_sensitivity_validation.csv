@@ -1,0 +1,17 @@
+scenario,note,rates,usable_budget_As,routes_within_time,valid_routes,cheapest_valid_route,cost_As,lowest_cost_ignoring_budget_As
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",forest_td (frozen),810.0,3,0,no feasible route,,1486.9714
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",linear_txd,810.0,3,0,no feasible route,,1781.49401
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",terrain_mean,810.0,3,0,no feasible route,,1450.27819
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",interim,810.0,3,2,I H E D A B,617.824895,617.824895
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",forest_td (frozen),1161.0,2,2,I H E D A,1080.50551,1080.50551
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",linear_txd,1161.0,2,2,I H E D A,944.54599,944.54599
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",terrain_mean,1161.0,2,2,I H E D A,1047.07248,1047.07248
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",interim,1161.0,2,2,I H E D A,890.324585,890.324585
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",forest_td (frozen),1026.0,2,1,I H E D,996.38711,996.38711
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",linear_txd,1026.0,2,1,I H E D,882.99996,882.99996
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",terrain_mean,1026.0,2,1,I H E D,1009.56554,1009.56554
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",interim,1026.0,2,2,I H G D,784.73268,784.73268
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",forest_td (frozen),882.0,2,0,no feasible route,,1338.86782
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",linear_txd,882.0,2,0,no feasible route,,1668.42131
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",terrain_mean,882.0,2,0,no feasible route,,1216.49905
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",interim,882.0,2,2,I H E D A,677.85456,677.85456

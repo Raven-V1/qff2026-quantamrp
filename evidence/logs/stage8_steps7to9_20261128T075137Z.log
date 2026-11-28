@@ -1,0 +1,183 @@
+
+== python scripts/select_predictor.py
+Target charge_As (A·s per 10 s, presumed units; a cost proxy, not energy). Fit: training. Score: VALIDATION (74 moving, 134 all). Seeds [11, 23, 37].
+Planned speed 0.25 m/s x window 10.0 s = 2.5 m per window.
+
+Distance (m) of MOVING TRAINING segments against the planning distance:
+   terrain  moving_train_segments  p5_m  p50_m  p95_m  planning_distance_m  share_of_training_below_planning_distance  extrapolation
+   ASPHALT                     33 1.435  6.921  7.874                  2.5                                      0.212          False
+  FLOORING                    117 0.763  2.226  2.345                  2.5                                      1.000           True
+       ICE                    146 1.351  3.549  6.017                  2.5                                      0.288          False
+SANDY_LOAM                     22 2.324  2.362  5.512                  2.5                                      0.591          False
+      SNOW                     42 1.183  2.387  6.294                  2.5                                      0.524          False
+Extrapolation (planning distance outside the 5th to 95th percentile): FLOORING
+
+Summary (rates in A·s per metre, mean over seeds):
+       model   moving MAE  moving RMSE  all MAE  all RMSE eligible within 5 %  ASPH  FLOOR   ICE  SANDY  SNOW
+        mean 24.78 ± 0.00        30.07    40.05     66.29      yes            27.69  27.69 27.69  27.69 27.69
+    distance 27.51 ± 0.00        32.35    41.07     59.50      yes            29.58  29.58 29.58  29.58 29.58
+terrain_mean 17.18 ± 0.00        23.28    34.64     57.29      yes            28.60  27.89 22.74  31.34 41.72
+terrain_rate 37.17 ± 0.00        50.39    77.69    105.05      yes             7.93  25.65 16.66  30.07 35.27
+   linear_td 18.83 ± 0.00        22.52    31.83     47.11      yes            41.07  25.88 27.01  34.68 43.80
+  linear_txd 10.61 ± 0.00        15.34    25.23     51.65      yes            50.24  14.55 24.17  31.56 42.19
+   forest_td  8.38 ± 0.05        12.10    16.91     32.43      yes        yes 31.42  24.31 26.49  30.77 44.56
+      linear 17.57 ± 0.00        21.36    28.13     45.76       no                -      -     -      -     -
+      forest  7.53 ± 0.02        11.25    16.90     34.81       no                -      -     -      -     -
+
+'measured stand-ins, not available at planning time': linear, forest (reference only, never chosen)
+
+Terrain cost order, cheapest first. Interim: ASPH < ICE < FLOOR < SANDY < SNOW
+Interim rates: ASPH 7.93, FLOOR 25.65, ICE 16.66, SANDY 30.07, SNOW 35.27
+  mean          ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  distance      ASPH = FLOOR = ICE = SANDY = SNOW        differs
+  terrain_mean  ICE < FLOOR < ASPH < SANDY < SNOW        differs
+  terrain_rate  ASPH < ICE < FLOOR < SANDY < SNOW        same as interim
+  linear_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+  linear_txd    FLOOR < ICE < SANDY < SNOW < ASPH        differs
+  forest_td     FLOOR < ICE < SANDY < ASPH < SNOW        differs
+
+RULE: best eligible primary MAE 8.3761 (forest_td); limit 8.7949; within the limit, simplest first: forest_td.
+RULE PICKS: forest_td   (nothing is frozen yet)
+
+Run record: evidence/runs/20261128T075149Z_select_predictor.json
+[watchdog] exit code 0, wall 12.2 s, peak process memory 0.18 GiB, peak session memory 1.20 GiB, stopped: no
+
+== python scripts/predictor_diagnostics.py
+POST HOC diagnostics (added after seeing validation scores; used for no choice)
+
+Moving TRAINING segments per terrain:
+   terrain  moving_train_segments  moving_train_recordings  near_from_m  near_to_m  near_segments  near_recordings  max_distance_m  correlation_distance_charge
+   ASPHALT                     33                        2          2.0        3.0              2                1           7.874                       -0.922
+  FLOORING                    117                        5          2.0        3.0             83                5           2.362                       -0.919
+       ICE                    146                        2          2.0        3.0             39                1           7.874                       -0.483
+SANDY_LOAM                     22                        5          2.0        3.0             13                3           5.512                       -0.104
+      SNOW                     42                       10          2.0        3.0             17                5           6.299                       -0.103
+
+forest_td rate (A·s/m, mean over seeds) by planning distance (m):
+distance_m    2.0    2.2    2.3    2.4    2.5    2.6    2.7    3.0
+terrain                                                           
+ASPHALT     56.21  33.34  28.19  32.50  31.42  30.59  28.85  25.85
+FLOORING    39.44  28.50  19.25  24.87  24.31  23.68  22.01  19.51
+ICE         33.94  27.84  19.78  27.39  26.49  25.91  23.63  20.69
+SANDY_LOAM  52.95  37.28  35.74  32.06  30.77  29.59  28.49  25.64
+SNOW        59.49  41.47  37.11  47.09  44.56  42.84  41.38  37.41
+
+Signed error on moving VALIDATION segments (predicted - measured, A·s):
+       model    terrain  n  mean_signed_error  predicted_total_over_measured_total  share_predicted_too_low
+terrain_rate        ALL 74             -4.309                                0.941                    0.554
+terrain_rate    ASPHALT 10            -66.345                                0.272                    1.000
+terrain_rate   FLOORING 39             -7.260                                0.880                    0.487
+terrain_rate        ICE  9             -1.068                                0.978                    0.556
+terrain_rate SANDY_LOAM  4            109.498                                2.379                    0.000
+terrain_rate       SNOW 12             16.612                                1.146                    0.583
+terrain_mean        ALL 74              1.415                                1.019                    0.432
+terrain_mean    ASPHALT 10            -19.611                                0.785                    0.800
+terrain_mean   FLOORING 39              8.983                                1.148                    0.308
+terrain_mean        ICE  9              7.577                                1.154                    0.000
+terrain_mean SANDY_LOAM  4             -1.047                                0.987                    0.500
+terrain_mean       SNOW 12             -9.461                                0.917                    0.833
+  linear_txd        ALL 74              3.788                                1.052                    0.351
+  linear_txd    ASPHALT 10             23.976                                1.263                    0.100
+  linear_txd   FLOORING 39              2.418                                1.040                    0.282
+  linear_txd        ICE  9              9.883                                1.201                    0.000
+  linear_txd SANDY_LOAM  4             -2.913                                0.963                    0.750
+  linear_txd       SNOW 12            -10.918                                0.904                    0.917
+   forest_td        ALL 74              1.153                                1.016                    0.351
+   forest_td    ASPHALT 10             -6.352                                0.930                    0.500
+   forest_td   FLOORING 39              3.415                                1.056                    0.308
+   forest_td        ICE  9             11.269                                1.229                    0.000
+   forest_td SANDY_LOAM  4             -3.268                                0.959                    0.750
+   forest_td       SNOW 12             -6.059                                0.947                    0.500
+Run record: evidence/runs/20261128T075218Z_predictor_diagnostics.json
+[watchdog] exit code 0, wall 29.3 s, peak process memory 0.18 GiB, peak session memory 1.20 GiB, stopped: no
+
+== python scripts/predicted_costs.py
+VALIDATION missions, PREDICTED costs (forest_td, frozen), constructed scenario, not a real geographic path.
+Rates A·s/m  predicted: ASPHALT 31.42, FLOORING 24.31, ICE 26.49, SANDY_LOAM 30.77, SNOW 44.56
+             interim:   ASPHALT 7.93, FLOORING 25.65, ICE 16.66, SANDY_LOAM 30.07, SNOW 35.27
+
+grid3x3_s11_m0: usable budget 810 A·s, 3 route(s) through the waypoints within the time limit
+  I H G D A B    predicted  1487.0 (over budget by 677.0)   interim  1016.5 (over budget by 206.5)
+  I H G D E B    predicted  1493.5 (over budget by 683.5)   interim   795.1 (valid)
+  I H E D A B    predicted  1564.6 (over budget by 754.6)   interim   617.8 (valid)
+  valid routes: predicted 0, interim 2
+  cheapest valid, predicted: no feasible route
+  cheapest valid, interim:   I H E D A B
+  differ: yes
+
+grid3x3_s11_m1: usable budget 1161 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D A      predicted  1080.5 (valid)   interim   890.3 (valid)
+  I H E B A      predicted  1123.4 (valid)   interim  1024.4 (valid)
+  valid routes: predicted 2, interim 2
+  cheapest valid, predicted: I H E D A
+  cheapest valid, interim:   I H E D A
+  differ: no
+
+grid3x3_s11_m2: usable budget 1026 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D        predicted   996.4 (valid)   interim   909.9 (valid)
+  I H G D        predicted  1205.4 (over budget by 179.4)   interim   784.7 (valid)
+  valid routes: predicted 1, interim 2
+  cheapest valid, predicted: I H E D
+  cheapest valid, interim:   I H G D
+  differ: yes
+
+grid3x3_s11_m3: usable budget 882 A·s, 2 route(s) through the waypoints within the time limit
+  I H E D A      predicted  1338.9 (over budget by 456.9)   interim   677.9 (valid)
+  I H G D A      predicted  1338.9 (over budget by 456.9)   interim   677.9 (valid)
+  valid routes: predicted 0, interim 2
+  cheapest valid, predicted: no feasible route
+  cheapest valid, interim:   I H E D A
+  differ: yes
+
+SENSITIVITY (same fixed budgets; exact solver; used for no choice):
+      scenario              rates  usable_budget_As  valid_routes cheapest_valid_route  cost_As
+grid3x3_s11_m0 forest_td (frozen)             810.0             0    no feasible route        -
+grid3x3_s11_m0         linear_txd             810.0             0    no feasible route        -
+grid3x3_s11_m0       terrain_mean             810.0             0    no feasible route        -
+grid3x3_s11_m0            interim             810.0             2          I H E D A B    617.8
+grid3x3_s11_m1 forest_td (frozen)            1161.0             2            I H E D A   1080.5
+grid3x3_s11_m1         linear_txd            1161.0             2            I H E D A    944.5
+grid3x3_s11_m1       terrain_mean            1161.0             2            I H E D A   1047.1
+grid3x3_s11_m1            interim            1161.0             2            I H E D A    890.3
+grid3x3_s11_m2 forest_td (frozen)            1026.0             1              I H E D    996.4
+grid3x3_s11_m2         linear_txd            1026.0             1              I H E D    883.0
+grid3x3_s11_m2       terrain_mean            1026.0             1              I H E D   1009.6
+grid3x3_s11_m2            interim            1026.0             2              I H G D    784.7
+grid3x3_s11_m3 forest_td (frozen)             882.0             0    no feasible route        -
+grid3x3_s11_m3         linear_txd             882.0             0    no feasible route        -
+grid3x3_s11_m3       terrain_mean             882.0             0    no feasible route        -
+grid3x3_s11_m3            interim             882.0             2            I H E D A    677.9
+Run record: evidence/runs/20261128T075222Z_predicted_costs.json
+[watchdog] exit code 0, wall 3.8 s, peak process memory 0.18 GiB, peak session memory 1.20 GiB, stopped: no
+
+== python scripts/check_exhaustive.py --costs predicted
+Exhaustive check, VALIDATION missions, PREDICTED costs, constructed scenario, not a real geographic path.
+penalty_scale 1.0, forbid_two_cycles True
+
+grid3x3_s11_m0: A = 4186.8, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1487.0: edges A>B D>A G>D H>G I>H   INVALID (over_budget)
+    walk I H G D A B: edge costs 1487.0 A·s, usable budget 810 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s11_m1: A = 3463.8, 2 of 8192 strings valid
+  valid routes: I H E D A = 1080.5 | I H E B A = 1123.4
+  QUBO minimum H = 1080.5: I H E D A   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s11_m2: A = 4378.4, 1 of 8192 strings valid
+  valid routes: I H E D = 996.4
+  QUBO minimum H = 996.4: I H E D   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s11_m3: A = 4602.7, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1338.9: edges D>A G>D H>G I>H   INVALID (over_budget)
+    walk I H G D A: edge costs 1338.9 A·s, usable budget 882 A·s
+  QUBO minimum H = 1338.9: edges D>A E>D H>E I>H   INVALID (over_budget)
+    walk I H E D A: edge costs 1338.9 A·s, usable budget 882 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+QUBO minimum valid on 2 of 4 validation missions; 2 have no feasible route. 4 of 4 pass: PASS
+Run record: evidence/runs/20261128T075302Z_check_exhaustive.json
+[watchdog] exit code 0, wall 39.7 s, peak process memory 0.18 GiB, peak session memory 1.20 GiB, stopped: no

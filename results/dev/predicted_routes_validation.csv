@@ -1,0 +1,10 @@
+scenario,note,route,length_m,time_s,time_limit_s,usable_budget_As,predicted_cost_As,valid_predicted,cheapest_valid_predicted,interim_cost_As,valid_interim,cheapest_valid_interim
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",I H G D A B,50.0,200.0,260.0,810.0,1486.9714,False,False,1016.45829,False,False
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",I H G D E B,50.0,200.0,260.0,810.0,1493.45971,False,False,795.059645,True,False
+grid3x3_s11_m0,"Constructed scenario, not a real geographic path",I H E D A B,50.0,200.0,260.0,810.0,1564.60209,False,False,617.824895,True,True
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",I H E D A,40.0,160.0,208.0,1161.0,1080.50551,True,True,890.324585,True,True
+grid3x3_s11_m1,"Constructed scenario, not a real geographic path",I H E B A,40.0,160.0,208.0,1161.0,1123.38526,True,False,1024.448135,True,False
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",I H E D,30.0,120.0,156.0,1026.0,996.38711,True,True,909.92761,True,False
+grid3x3_s11_m2,"Constructed scenario, not a real geographic path",I H G D,30.0,120.0,156.0,1026.0,1205.38136,False,False,784.73268,True,True
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",I H E D A,40.0,160.0,208.0,882.0,1338.86782,False,False,677.85456,True,True
+grid3x3_s11_m3,"Constructed scenario, not a real geographic path",I H G D A,40.0,160.0,208.0,882.0,1338.86782,False,False,677.85456,True,False

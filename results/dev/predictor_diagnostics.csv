@@ -1,0 +1,6 @@
+terrain,moving_train_segments,moving_train_recordings,near_from_m,near_to_m,near_segments,near_recordings,max_distance_m,correlation_distance_charge
+ASPHALT,33,2,2.0,3.0,2,1,7.874016,-0.921676
+FLOORING,117,5,2.0,3.0,83,5,2.362205,-0.918912
+ICE,146,2,2.0,3.0,39,1,7.874016,-0.482549
+SANDY_LOAM,22,5,2.0,3.0,13,3,5.511811,-0.103563
+SNOW,42,10,2.0,3.0,17,5,6.299213,-0.103323
