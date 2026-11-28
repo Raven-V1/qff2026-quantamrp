@@ -1,0 +1,358 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "cost_label": "predicted (forest_td@42b8583)",
+  "penalty_scale": 1.0,
+  "forbid_two_cycles": true,
+  "all_minima_valid": false,
+  "qubo_has_budget_term": false,
+  "all_missions_pass": true,
+  "missions": [
+    {
+      "mission": "grid3x3_s23_m0",
+      "qubits": 13,
+      "penalty_weight_A": 3872.59379,
+      "opposite_pairs": [
+        "C<->F"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 1,
+      "valid_routes": [
+        {
+          "route": "D A B E F I",
+          "cost_As": 1437.6033400000001
+        }
+      ],
+      "qubo_minimum": 1437.6033400000015,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "A>B",
+            "D>A",
+            "B>E",
+            "E>F",
+            "F>I"
+          ],
+          "sum_of_selected_costs_As": 1437.6033400000001,
+          "valid": true,
+          "violations": [],
+          "walk": "D A B E F I"
+        }
+      ],
+      "usable_budget_As": 1440.0,
+      "case": "a: feasible routes exist",
+      "passes": true
+    },
+    {
+      "mission": "grid3x3_s23_m1",
+      "qubits": 13,
+      "penalty_weight_A": 3883.51499,
+      "opposite_pairs": [
+        "B<->E",
+        "C<->F",
+        "D<->G"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 886.7978699999985,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "D>A",
+            "G>D",
+            "H>G"
+          ],
+          "sum_of_selected_costs_As": 886.7978700000001,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "H G D A"
+        }
+      ],
+      "usable_budget_As": 603.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "grid3x3_s23_m2",
+      "qubits": 13,
+      "penalty_weight_A": 3907.3447300000003,
+      "opposite_pairs": [
+        "D<->G",
+        "G<->H"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 1444.0916500000003,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "C>B",
+            "B>E",
+            "G>D",
+            "E>H",
+            "H>G"
+          ],
+          "sum_of_selected_costs_As": 1444.09165,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "C B E H G D"
+        }
+      ],
+      "usable_budget_As": 1152.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "grid3x3_s23_m3",
+      "qubits": 13,
+      "penalty_weight_A": 4284.09398,
+      "opposite_pairs": [
+        "A<->D",
+        "D<->E"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 929.6776199999986,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "B>C",
+            "E>B",
+            "D>E"
+          ],
+          "sum_of_selected_costs_As": 929.67762,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "D E B C"
+        }
+      ],
+      "usable_budget_As": 891.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "grid3x3_s37_m0",
+      "qubits": 13,
+      "penalty_weight_A": 3749.77396,
+      "opposite_pairs": [
+        "A<->B",
+        "A<->D",
+        "B<->C"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 1065.2194999999992,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "D>A",
+            "E>D",
+            "F>E",
+            "I>F"
+          ],
+          "sum_of_selected_costs_As": 1065.2195,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "I F E D A"
+        }
+      ],
+      "usable_budget_As": 990.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "grid3x3_s37_m1",
+      "qubits": 13,
+      "penalty_weight_A": 4501.21704,
+      "opposite_pairs": [
+        "B<->E",
+        "C<->F",
+        "F<->I"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 2,
+      "valid_routes": [
+        {
+          "route": "H I F E D A",
+          "cost_As": 1611.84665
+        },
+        {
+          "route": "H I F E B A",
+          "cost_As": 1618.3349600000001
+        }
+      ],
+      "qubo_minimum": 1611.8466499999995,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": true,
+      "minima": [
+        {
+          "selected_edges": [
+            "D>A",
+            "E>D",
+            "F>E",
+            "I>F",
+            "H>I"
+          ],
+          "sum_of_selected_costs_As": 1611.84665,
+          "valid": true,
+          "violations": [],
+          "walk": "H I F E D A"
+        }
+      ],
+      "usable_budget_As": 1683.0,
+      "case": "a: feasible routes exist",
+      "passes": true
+    },
+    {
+      "mission": "grid3x3_s37_m2",
+      "qubits": 13,
+      "penalty_weight_A": 3934.93847,
+      "opposite_pairs": [
+        "A<->B",
+        "D<->G",
+        "H<->I"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 1444.0916499999985,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "A>B",
+            "D>A",
+            "B>E",
+            "E>F",
+            "F>I"
+          ],
+          "sum_of_selected_costs_As": 1444.09165,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "D A B E F I"
+        }
+      ],
+      "usable_budget_As": 1152.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "grid3x3_s37_m3",
+      "qubits": 13,
+      "penalty_weight_A": 3931.17447,
+      "opposite_pairs": [
+        "D<->E",
+        "F<->I"
+      ],
+      "bit_strings": 8192,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 1037.625759999999,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "A>B",
+            "D>A",
+            "B>C",
+            "G>D"
+          ],
+          "sum_of_selected_costs_As": 1037.6257600000001,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "G D A B C"
+        }
+      ],
+      "usable_budget_As": 990.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    },
+    {
+      "mission": "showcase",
+      "qubits": 12,
+      "penalty_weight_A": 6009.71057119012,
+      "opposite_pairs": [
+        "R<->S"
+      ],
+      "bit_strings": 4096,
+      "valid_bit_strings": 0,
+      "valid_routes": [],
+      "qubo_minimum": 1609.9357822799575,
+      "qubo_minimum_count": 1,
+      "qubo_minimum_is_valid": false,
+      "minima": [
+        {
+          "selected_edges": [
+            "L>D",
+            "D>M",
+            "M>H"
+          ],
+          "sum_of_selected_costs_As": 1609.9357822799532,
+          "valid": false,
+          "violations": [
+            "over_budget"
+          ],
+          "walk": "L D M H"
+        }
+      ],
+      "usable_budget_As": 1450.0,
+      "case": "b: no feasible route",
+      "passes": true,
+      "minimum_violations": [
+        "over_budget"
+      ],
+      "only_violation_is_budget": true
+    }
+  ]
+}

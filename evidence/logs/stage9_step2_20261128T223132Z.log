@@ -1,0 +1,123 @@
+freeze c0f3bd1, HEAD 56147ad
+Exhaustive check, TEST missions, PREDICTED (FOREST_TD@42B8583) costs, constructed scenario, not a real geographic path.
+penalty_scale 1.0, forbid_two_cycles True
+
+grid3x3_s23_m0: A = 3872.6, 1 of 8192 strings valid
+  valid routes: D A B E F I = 1437.6
+  QUBO minimum H = 1437.6: D A B E F I   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s23_m1: A = 3883.5, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 886.8: edges D>A G>D H>G   INVALID (over_budget)
+    walk H G D A: edge costs 886.8 A·s, usable budget 603 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s23_m2: A = 3907.3, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1444.1: edges C>B B>E G>D E>H H>G   INVALID (over_budget)
+    walk C B E H G D: edge costs 1444.1 A·s, usable budget 1152 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s23_m3: A = 4284.1, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 929.7: edges B>C E>B D>E   INVALID (over_budget)
+    walk D E B C: edge costs 929.7 A·s, usable budget 891 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s37_m0: A = 3749.8, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1065.2: edges D>A E>D F>E I>F   INVALID (over_budget)
+    walk I F E D A: edge costs 1065.2 A·s, usable budget 990 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s37_m1: A = 4501.2, 2 of 8192 strings valid
+  valid routes: H I F E D A = 1611.8 | H I F E B A = 1618.3
+  QUBO minimum H = 1611.8: H I F E D A   VALID
+  PASS, case a: feasible routes exist
+
+grid3x3_s37_m2: A = 3934.9, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1444.1: edges A>B D>A B>E E>F F>I   INVALID (over_budget)
+    walk D A B E F I: edge costs 1444.1 A·s, usable budget 1152 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+grid3x3_s37_m3: A = 3931.2, 0 of 8192 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1037.6: edges A>B D>A B>C G>D   INVALID (over_budget)
+    walk G D A B C: edge costs 1037.6 A·s, usable budget 990 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+showcase: A = 6009.7, 0 of 4096 strings valid
+  valid routes: no feasible route
+  QUBO minimum H = 1609.9: edges L>D D>M M>H   INVALID (over_budget)
+    walk L D M H: edge costs 1609.9 A·s, usable budget 1450 A·s
+  PASS, case b: no feasible route, only violation is the budget: yes
+
+QUBO minimum valid on 2 of 9 test missions; 7 have no feasible route. 9 of 9 pass: PASS
+Run record: evidence/runs/20261128T223227Z_check_exhaustive.json
+missions read: TEST (grid3x3_s23_m0, grid3x3_s23_m1, grid3x3_s23_m2, grid3x3_s23_m3, grid3x3_s37_m0, grid3x3_s37_m1, grid3x3_s37_m2, grid3x3_s37_m3, showcase)
+Constructed scenario, not a real geographic path. QAOA: ON. No reference cost is read.
+commit 56147ad, dirty False
+grid3x3_s23_m0 simple_reference: no feasible route
+grid3x3_s23_m0 classical_control: D A B E F I
+grid3x3_s23_m0 proposed seed 11: D A B E F I, 11.6 s
+grid3x3_s23_m0 proposed seed 23: D A B E F I, 14.2 s
+grid3x3_s23_m0 proposed seed 37: D A B E F I, 16.6 s
+grid3x3_s23_m1 simple_reference: no feasible route
+grid3x3_s23_m1 classical_control: no feasible route
+grid3x3_s23_m1 proposed seed 11: no feasible route, 10.3 s
+grid3x3_s23_m1 proposed seed 23: no feasible route, 14.8 s
+grid3x3_s23_m1 proposed seed 37: no feasible route, 15.2 s
+grid3x3_s23_m2 simple_reference: no feasible route
+grid3x3_s23_m2 classical_control: no feasible route
+grid3x3_s23_m2 proposed seed 11: no feasible route, 11.1 s
+grid3x3_s23_m2 proposed seed 23: no feasible route, 13.5 s
+grid3x3_s23_m2 proposed seed 37: no feasible route, 11.4 s
+grid3x3_s23_m3 simple_reference: D A B C
+grid3x3_s23_m3 classical_control: no feasible route
+grid3x3_s23_m3 proposed seed 11: no feasible route, 11.1 s
+grid3x3_s23_m3 proposed seed 23: no feasible route, 13.4 s
+grid3x3_s23_m3 proposed seed 37: no feasible route, 17.8 s
+grid3x3_s37_m0 simple_reference: no feasible route
+grid3x3_s37_m0 classical_control: no feasible route
+grid3x3_s37_m0 proposed seed 11: no feasible route, 11.5 s
+grid3x3_s37_m0 proposed seed 23: no feasible route, 12.3 s
+grid3x3_s37_m0 proposed seed 37: no feasible route, 13.1 s
+grid3x3_s37_m1 simple_reference: H I F E B A
+grid3x3_s37_m1 classical_control: H I F E D A
+grid3x3_s37_m1 proposed seed 11: H I F E D A, 13.9 s
+grid3x3_s37_m1 proposed seed 23: H I F E D A, 14.9 s
+grid3x3_s37_m1 proposed seed 37: H I F E D A, 12.3 s
+grid3x3_s37_m2 simple_reference: no feasible route
+grid3x3_s37_m2 classical_control: no feasible route
+grid3x3_s37_m2 proposed seed 11: no feasible route, 10.3 s
+grid3x3_s37_m2 proposed seed 23: no feasible route, 14.9 s
+grid3x3_s37_m2 proposed seed 37: no feasible route, 13.0 s
+grid3x3_s37_m3 simple_reference: no feasible route
+grid3x3_s37_m3 classical_control: no feasible route
+grid3x3_s37_m3 proposed seed 11: no feasible route, 10.1 s
+grid3x3_s37_m3 proposed seed 23: no feasible route, 10.8 s
+grid3x3_s37_m3 proposed seed 37: no feasible route, 14.9 s
+showcase simple_reference: L D M H
+showcase classical_control: no feasible route
+showcase proposed seed 11: no feasible route, 8.3 s
+showcase proposed seed 23: no feasible route, 10.6 s
+showcase proposed seed 37: no feasible route, 8.1 s
+Run record: evidence/runs/20261128T223925Z_plan_missions.json
+
+NEXT: commit results/test before running evaluate_routes.py
+missions read: VALIDATION (grid3x3_s11_m1)
+Constructed scenario, not a real geographic path. QAOA: ON. No reference cost is read.
+commit 56147ad, dirty False
+grid3x3_s11_m1 simple_reference: no feasible route
+grid3x3_s11_m1 classical_control: I H E D A
+grid3x3_s11_m1 proposed seed 11: I H E D A, 12.2 s
+grid3x3_s11_m1 proposed seed 23: I H E B A, 15.2 s
+grid3x3_s11_m1 proposed seed 37: I H E D A, 16.5 s
+Run record: evidence/runs/20261128T224021Z_plan_missions.json
+
+NEXT: commit results/test/worked_example before running evaluate_routes.py
+peak memory of this session's cgroup (bytes): 1717821440
+oom_kill 0
+STEP 2 DONE

@@ -1,0 +1,130 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "cost_label": "predicted (forest_td@42b8583)",
+  "qaoa": {
+    "shots": 4096,
+    "valid_shots": 1,
+    "valid_fraction": 0.000244140625,
+    "optimum_route": "I H E D A",
+    "optimum_cost_As": 1080.50551,
+    "optimum_shots": 0,
+    "p_optimum": 0.0,
+    "route_a": {
+      "found": true,
+      "route": "I H E B A",
+      "cost_As": 1123.38526,
+      "shots": 1,
+      "gap_percent": 3.9684897118201703,
+      "is_optimum": false
+    },
+    "route_b": {
+      "found": true,
+      "route": "I H E B A",
+      "cost_As": 1123.38526,
+      "shots": 1,
+      "gap_percent": 3.9684897118201703,
+      "is_optimum": false
+    },
+    "valid_routes_total": 2,
+    "valid_routes_sampled": 1,
+    "optimum_rank": null,
+    "cost_preference": 1.019456386216455,
+    "routes": [
+      {
+        "route": "I H E D A",
+        "cost_As": 1080.50551,
+        "shots": 0
+      },
+      {
+        "route": "I H E B A",
+        "cost_As": 1123.38526,
+        "shots": 1
+      }
+    ]
+  },
+  "control_note": "CONTROL BASELINE: uniform random bit strings, not data",
+  "random_control": {
+    "random_final_shots": {
+      "shots": 4096,
+      "valid_shots": 1,
+      "valid_fraction": 0.000244140625,
+      "optimum_route": "I H E D A",
+      "optimum_cost_As": 1080.50551,
+      "optimum_shots": 1,
+      "p_optimum": 0.000244140625,
+      "route_a": {
+        "found": true,
+        "route": "I H E D A",
+        "cost_As": 1080.50551,
+        "shots": 1,
+        "gap_percent": 0.0,
+        "is_optimum": true
+      },
+      "route_b": {
+        "found": true,
+        "route": "I H E D A",
+        "cost_As": 1080.50551,
+        "shots": 1,
+        "gap_percent": 0.0,
+        "is_optimum": true
+      },
+      "valid_routes_total": 2,
+      "valid_routes_sampled": 1,
+      "optimum_rank": 1,
+      "cost_preference": 0.9805436137835452,
+      "routes": [
+        {
+          "route": "I H E D A",
+          "cost_As": 1080.50551,
+          "shots": 1
+        },
+        {
+          "route": "I H E B A",
+          "cost_As": 1123.38526,
+          "shots": 0
+        }
+      ]
+    },
+    "random_total_shots": {
+      "shots": 212992,
+      "valid_shots": 60,
+      "valid_fraction": 0.00028170072115384613,
+      "optimum_route": "I H E D A",
+      "optimum_cost_As": 1080.50551,
+      "optimum_shots": 33,
+      "p_optimum": 0.00015493539663461538,
+      "route_a": {
+        "found": true,
+        "route": "I H E D A",
+        "cost_As": 1080.50551,
+        "shots": 33,
+        "gap_percent": 0.0,
+        "is_optimum": true
+      },
+      "route_b": {
+        "found": true,
+        "route": "I H E D A",
+        "cost_As": 1080.50551,
+        "shots": 33,
+        "gap_percent": 0.0,
+        "is_optimum": true
+      },
+      "valid_routes_total": 2,
+      "valid_routes_sampled": 2,
+      "optimum_rank": 1,
+      "cost_preference": 0.9980543613783545,
+      "routes": [
+        {
+          "route": "I H E D A",
+          "cost_As": 1080.50551,
+          "shots": 33
+        },
+        {
+          "route": "I H E B A",
+          "cost_As": 1123.38526,
+          "shots": 27
+        }
+      ]
+    }
+  }
+}

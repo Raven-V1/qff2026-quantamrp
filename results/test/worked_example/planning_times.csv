@@ -1,0 +1,6 @@
+mission,configuration,seed,planning_s,cpu,logical_cores,memory_total_GB
+grid3x3_s11_m1,simple_reference,deterministic,0.00024423000286333263,Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz,4,7.7
+grid3x3_s11_m1,classical_control,deterministic,0.00021296799241099507,Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz,4,7.7
+grid3x3_s11_m1,proposed,11,12.181858837997424,Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz,4,7.7
+grid3x3_s11_m1,proposed,23,15.245033294995665,Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz,4,7.7
+grid3x3_s11_m1,proposed,37,16.54050954899867,Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz,4,7.7

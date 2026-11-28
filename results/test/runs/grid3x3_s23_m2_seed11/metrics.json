@@ -1,0 +1,100 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "cost_label": "predicted (forest_td@42b8583)",
+  "qaoa": {
+    "shots": 4096,
+    "valid_shots": 0,
+    "valid_fraction": 0.0,
+    "optimum_route": null,
+    "optimum_cost_As": null,
+    "optimum_shots": null,
+    "p_optimum": null,
+    "route_a": {
+      "found": false,
+      "route": null,
+      "cost_As": null,
+      "shots": 0,
+      "gap_percent": null,
+      "is_optimum": null
+    },
+    "route_b": {
+      "found": false,
+      "route": null,
+      "cost_As": null,
+      "shots": 0,
+      "gap_percent": null,
+      "is_optimum": null
+    },
+    "valid_routes_total": 0,
+    "valid_routes_sampled": 0,
+    "optimum_rank": null,
+    "cost_preference": null,
+    "routes": [],
+    "status": "no feasible route"
+  },
+  "control_note": "CONTROL BASELINE: uniform random bit strings, not data",
+  "random_control": {
+    "random_final_shots": {
+      "shots": 4096,
+      "valid_shots": 0,
+      "valid_fraction": 0.0,
+      "optimum_route": null,
+      "optimum_cost_As": null,
+      "optimum_shots": null,
+      "p_optimum": null,
+      "route_a": {
+        "found": false,
+        "route": null,
+        "cost_As": null,
+        "shots": 0,
+        "gap_percent": null,
+        "is_optimum": null
+      },
+      "route_b": {
+        "found": false,
+        "route": null,
+        "cost_As": null,
+        "shots": 0,
+        "gap_percent": null,
+        "is_optimum": null
+      },
+      "valid_routes_total": 0,
+      "valid_routes_sampled": 0,
+      "optimum_rank": null,
+      "cost_preference": null,
+      "routes": [],
+      "status": "no feasible route"
+    },
+    "random_total_shots": {
+      "shots": 167936,
+      "valid_shots": 0,
+      "valid_fraction": 0.0,
+      "optimum_route": null,
+      "optimum_cost_As": null,
+      "optimum_shots": null,
+      "p_optimum": null,
+      "route_a": {
+        "found": false,
+        "route": null,
+        "cost_As": null,
+        "shots": 0,
+        "gap_percent": null,
+        "is_optimum": null
+      },
+      "route_b": {
+        "found": false,
+        "route": null,
+        "cost_As": null,
+        "shots": 0,
+        "gap_percent": null,
+        "is_optimum": null
+      },
+      "valid_routes_total": 0,
+      "valid_routes_sampled": 0,
+      "optimum_rank": null,
+      "cost_preference": null,
+      "routes": [],
+      "status": "no feasible route"
+    }
+  }
+}

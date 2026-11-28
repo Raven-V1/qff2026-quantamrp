@@ -1,0 +1,65 @@
+{
+  "script": "scripts/plan_missions.py",
+  "finished_utc": "2026-11-28T22:40:21+00:00",
+  "repo": {
+    "commit": "56147adb6958794056b46fd9c81c2c568f6baffd",
+    "dirty": false
+  },
+  "borealtc_commit": "0146dcd9fa08c34a9075a80448ac04c0a947b568",
+  "python": "3.12.16",
+  "platform": "Linux-7.0.0-43-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit-learn": "1.9.1",
+    "pyyaml": "6.0.4",
+    "networkx": "3.7",
+    "matplotlib": "3.11.2",
+    "qiskit": "2.6.2",
+    "qiskit-aer": "0.18.4",
+    "qiskit-optimization": "0.7.0",
+    "qiskit-algorithms": "0.4.0"
+  },
+  "configs": {
+    "configs/evaluator.yaml": "1a48faa8ef91772cee6e28a562eaef9cc6321f3dd31ada1291e592323d38bd58",
+    "configs/predictor.yaml": "24175485c640f7e2fc26e3b6fb9ab49e18d5e3a83b206d9896c0362fed6775b9",
+    "configs/qaoa.yaml": "f5489b333e67a9c14f00d6ea9b21aad88316179e64d97736cd1b07c1f4c513c8",
+    "configs/seeds.yaml": "9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d",
+    "configs/mission_split.yaml": "e6cdc0269f192af9c5d546a349745a73d2baa180025065ec9717cda690b8b6c9",
+    "configs/scenarios/grid/grid3x3_s11_m1.yaml": "cb60422f61631b8f6f0ae574e9b860d2897ba7cb4a099509cf7b129d7d4bb73a"
+  },
+  "outputs": {
+    "results/test/worked_example/routes.csv": "df8a8899d96903bcd8a4578c09a78212cf421780ebb42de1bcf72598f2bc6082",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/summary.json": "bbf68d6c4e4ad279cf7df3558a9bfe74b16cc527201c3eebb799b5b3dfd491c9",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/samples.csv": "6977a9bc17764b94abe3e058cd96c2e28e2f35d5b9395c74bc5c0b55cc1df6aa",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/history.csv": "e2707d69808e1fee1876521ebb8c15425be87875ebcb6d0ab082e6dbe76545db",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/circuit.qasm": "dd5678b3616c5925f7c669c0319c297b2c4ae9c4eafd98f46459fbec24ab128a",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/timing.json": "fe5bb5c074cfcfc252baa46b2e3cdd19b86d34b927f997aa51f61dfb3559c875",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed11/metrics.json": "0ab0947ce5c0c4a8ac4f75f7e32bcae309349302b96b21743261dc924af3a623",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/summary.json": "a1021a66c4057cb1a85f7f6c862ea3df5a596429bbb923b04171756c2cb4831c",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/samples.csv": "34036e91ae98d5b1d47286480ffd72f8b695358c90ee5c8584c2034707237991",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/history.csv": "6b4c881038c03723a50e67aa135ad514c5fe353c46daf361bc9e6a1d2e8a08da",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/circuit.qasm": "888b7da41e6b918fb6a4c4ad2b483131493b6e0edf34fa7588927111461fdcec",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/timing.json": "35b873891fa1bb7912d578d24fbef503d1a239c898ad29a15792ab336d30c804",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed23/metrics.json": "93bafe240700b8cf54a5348340f3ed70711fbb00bb3c8164467f0710cc365bc1",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/summary.json": "e80fb6be0cb450e73e9fa6322d2a5f7aa884c734d788f99903839ea2aa1c5bd2",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/samples.csv": "4aae832e9f4960e4c981e66b4d768a58ba193dd2eecf76161510dd6e22f04402",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/history.csv": "37a52b6f3daacb705fc5d103c19c929e42c577c8fe01810f16a7c0589b1dc695",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/circuit.qasm": "d9922f40e1bbc45d3ddbbe04264ce3f978cad440d8f845ff08c04df8d4575995",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/timing.json": "ca08899c51ea774a1d1110c7238a64569d123cbcf8f918596800d99865471d12",
+    "results/test/worked_example/runs/grid3x3_s11_m1_seed37/metrics.json": "40e237eca7d91e5402487ebd461cf6ccaf75985b1241530350fd464753650d4c"
+  },
+  "extra": {
+    "stage9": true,
+    "mission_set": "validation",
+    "missions": [
+      "grid3x3_s11_m1"
+    ],
+    "qaoa": true,
+    "seeds": [
+      11,
+      23,
+      37
+    ]
+  }
+}

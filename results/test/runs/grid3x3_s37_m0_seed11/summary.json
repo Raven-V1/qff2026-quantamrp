@@ -1,0 +1,127 @@
+{
+  "note": "Constructed scenario, not a real geographic path",
+  "scenario": "grid3x3_s37_m0",
+  "seed": 11,
+  "cost_label": "predicted (forest_td@42b8583)",
+  "edge_costs_As": {
+    "A>B": 243.0757,
+    "B>A": 243.0757,
+    "A>D": 243.0757,
+    "D>A": 243.0757,
+    "B>C": 314.21808,
+    "C>B": 314.21808,
+    "F>C": 445.58164,
+    "E>D": 243.0757,
+    "D>G": 264.85002,
+    "F>E": 314.21808,
+    "E>H": 307.72977,
+    "I>F": 264.85002,
+    "G>H": 307.72977
+  },
+  "usable_budget_As": 990.0,
+  "time_limit_s": 208.0,
+  "encoding": {
+    "penalty_weight_A": 3749.77396,
+    "sum_of_edge_costs": 3748.77396,
+    "ising_scale": 5778.525825,
+    "ising_offset": 42184.45705,
+    "pauli_terms": 39,
+    "initial_point": [
+      0.12857020276919962,
+      0.49927786244011496,
+      0.6014983576233575,
+      0.028689008371944547
+    ],
+    "optimal_point": [
+      1.171898017202653,
+      1.5566261691035927,
+      0.5525486492038548,
+      0.04991070206393171
+    ],
+    "forbid_two_cycles": true
+  },
+  "resources": {
+    "qubits": 13,
+    "reps": 2,
+    "depth": 76,
+    "two_qubit_gates": 104,
+    "gate_counts": {
+      "barrier": 1,
+      "cx": 104,
+      "measure": 13,
+      "rz": 182,
+      "sx": 65
+    },
+    "basis_gates": [
+      "rz",
+      "sx",
+      "x",
+      "cx"
+    ],
+    "optimizer": "COBYLA",
+    "optimizer_evaluations": 42,
+    "circuit_executions": 43,
+    "shots_per_execution": 4096,
+    "backend": "qiskit StatevectorSampler (noiseless simulator)"
+  },
+  "exact_optimum": {
+    "status": "no feasible route",
+    "route": null,
+    "cost_As": null,
+    "length_m": null,
+    "time_s": null
+  },
+  "qaoa": {
+    "mission_valid": false,
+    "route": null,
+    "cost_As": null,
+    "length_m": null,
+    "time_s": null,
+    "bitstring": null,
+    "cost_gap_vs_exact_percent": null,
+    "repair": "none applied",
+    "status": "no feasible route",
+    "correct": true
+  },
+  "samples": {
+    "shots": 4096,
+    "distinct_bit_strings": 1670,
+    "valid_shots": 0,
+    "invalid_shots": 4096,
+    "shots_on_exact_optimum": null,
+    "violation_counts_shots": {
+      "other_unused_edges": 3724,
+      "broken_route": 2783,
+      "detached_cycle": 1873,
+      "missed_waypoint": 890,
+      "branching": 778,
+      "over_budget": 472,
+      "cycle_on_route": 416
+    },
+    "violation_counts_bit_strings": {
+      "other_unused_edges": 1610,
+      "broken_route": 1225,
+      "detached_cycle": 834,
+      "missed_waypoint": 515,
+      "branching": 326,
+      "cycle_on_route": 131,
+      "over_budget": 92
+    }
+  },
+  "uniform_random_reference": {
+    "expected_shots_on_one_given_string": 0.5,
+    "chance_to_see_a_given_string_at_least_once": 0.3934878513581517,
+    "expected_valid_shots": 0.0
+  },
+  "exhaustive_check": {
+    "bit_strings": 8192,
+    "valid_bit_strings": 0,
+    "qubo_minimum": 1065.2194999999992,
+    "qubo_minimum_count": 1,
+    "qubo_minimum_is_valid": false
+  },
+  "provenance": {
+    "commit": "56147adb6958794056b46fd9c81c2c568f6baffd",
+    "dirty": false
+  }
+}
