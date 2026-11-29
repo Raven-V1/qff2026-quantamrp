@@ -22,9 +22,7 @@
 Table 7.1. Software of the test planning run (`evidence/runs/20261128T223925Z_plan_missions.json`, clean commit `56147ad`, platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39). The last two columns are the versions pinned in those files. The saved `check_repro.py` run reports 9 checks: 0 FAIL, 0 WARN.
 <!-- END NUMBERS versions -->
 
-The planner runs on Qiskit's `StatevectorSampler`, a noiseless simulator: it computes the quantum state exactly and then draws shots from it. `qiskit-aer` is pinned and installed, but the planner does not use it. Only the installation test (`scripts/smoke_test.py`) and an optional timing script (`scripts/qaoa_timing_probe.py`) import it.
-
-TODO(Carlos): why `StatevectorSampler` rather than an Aer sampler? No reason is recorded in the repository, and the timing script's output is not committed.
+The planner uses **noiseless statevector simulation (Qiskit `StatevectorSampler`)**: the quantum state is computed exactly and shots are then drawn from it. No reason for this choice was recorded. At 12 to 13 qubits without a noise model it samples the ideal output distribution. The planner has used this sampler since its first version (commit `067472d`, November 27, 16:41 CST), before any planner result. `qiskit-aer` is pinned and installed, but the planner does not use it; only the installation test (`scripts/smoke_test.py`) and an optional timing script (`scripts/qaoa_timing_probe.py`) import it.
 
 ## 7.2 Building the QUBO
 

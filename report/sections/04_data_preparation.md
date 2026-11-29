@@ -46,7 +46,10 @@ $$
 
 The predictor may use only what is known before a trip: the terrain label and the distance (Section 5.1). The measured current is used for the label only.
 
-TODO(Carlos): why a 10 s window and a 0.5 m threshold? The repository records both values (`configs/data.yaml`) but not the reason for them.
+**How the two values were set.** Both entered the repository at commit `2358b75` (November 27, 14:14 CST), written during the AI-assisted build. That is before the first committed validation result (`eac146a`, 14:16 CST) and before every test run, and no other value was ever committed.
+
+- **10 s window.** Set as a default and not tuned. No reason is recorded, and no other value is recorded in the repository or in the project's action plan.
+- **0.5 m threshold.** The number was first used in an exploratory check of **all** recordings, before any split existed, so it included recordings that later went to test (recorded in the project's action plan, November 27). The check concluded that a per-distance cost needs a minimum-distance filter. No reason for the number 0.5 itself is recorded.
 
 ## 4.3 Recording-level split
 
@@ -149,7 +152,7 @@ Table 4.5. Attempts of the generator (`evidence/runs/20261128T224349Z_make_grid_
 Table 4.6. Every mission as stored in its scenario file. `Valid, interim`: routes within time and within the budget under the INTERIM rates that set the budgets. A·s are presumed units. Constructed scenarios, not real geographic paths.
 <!-- END NUMBERS missions -->
 
-TODO(Carlos): why these values of the budget factor, time limit factor and reserve share? `configs/grids.yaml` records them but not the reason.
+**How the three limit settings were set.** The budget factor (1.3), the time limit factor (1.3) and the reserve share (0.1) were set once, as defaults chosen by the AI assistant during the build (`configs/grids.yaml`, commit `7cdf24e`, November 27, 16:38 CST). That is before any grid mission had been routed by the planner and before every test run; the validation errors of the first predictor baselines (`eac146a`) already existed. The three values were not tuned, and we did not test other values.
 
 ## 4.5 Budgets rest on a different cost basis
 
