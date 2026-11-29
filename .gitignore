@@ -228,3 +228,7 @@ __marimo__/
 # BorealTC and organizer benchmark live here, not in git (see README)
 data/
 *.ipynb_checkpoints
+
+# PDF toolchain: its own virtual environment and the build output
+.venv-pdf/
+report/build/

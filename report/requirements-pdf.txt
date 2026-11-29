@@ -1,0 +1,27 @@
+# Versions resolved on Nov 28, 2026 (Python 3.12) for scripts/build_pdf.py.
+# Own environment, so that the pinned Qiskit environment (.venv) is untouched:
+#   python3.12 -m venv .venv-pdf
+#   .venv-pdf/bin/pip install -r report/requirements-pdf.txt
+brotli==1.2.1
+cffi==2.1.1
+contourpy==1.4.0
+cssselect2==0.10.1
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.11.2
+numpy==2.5.5
+packaging==26.4
+pillow==13.0.0
+pycparser==3.12
+pydyf==0.13.0
+pypandoc_binary==1.17
+pyparsing==3.3.3
+pyphen==0.18.1
+python-dateutil==4.0.0
+tinycss2==1.5.1
+tinyhtml5==2.1.0
+tzdata==2026.6
+weasyprint==70.0
+webencodings==0.6.1
+zopfli==0.4.3
