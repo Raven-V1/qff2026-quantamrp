@@ -50,7 +50,7 @@ We kept the budgets **as given** and did not recalibrate them. This was a choice
 - **Sandy loam is WEAK**: its primary reference rate rests on 1 test segment. It enters the status of all 9 missions and all 26 returned routes use a sandy loam edge (Section 10.11). Both sensitivities use the same segment.
 - **Asphalt** in the reference band is 9 segments, 8 of them from the single `MIXED` recording (Table 4.3).
 - **Small M.** There are 9 missions. The primary R averages only over missions where a reference optimum exists: 1 under the primary reference, 4 under `median_band`, 1 under `median_all_moving`. One mission can move it by 25 to 100 points. The value 100.0 of the distance planner under `median_all_moving` is one mission and is not evidence that distance is the better cost. The brief's M includes all official missions (Section 9.6).
-- **The r = 1 variant rewards returning nothing.** Under the primary reference its highest value, 77.8 ± 11.1, belongs to random sampling with final-run shots, which returned fewer routes than the other planners (Table 10.A).
+- **The r = 1 variant rewards returning nothing.** Under the primary reference its highest value, 77.8 ± 11.1, belongs to random sampling with final-run shots, the planner that returned a route least often (3 of its 27 runs; score in Table 10.A).
 - The rates hold for one planned speed and change sharply with it (Table 5.13).
 - The circuits ran without noise. No quantum hardware was used.
 

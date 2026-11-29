@@ -154,7 +154,10 @@ Table 12.5. Sentences brought up to date after the test runs (section, before, a
 
 ## 12.8 AI assistance and contributions
 
-The organizers allow AI assistance (Brandon, Discord, November 27, 2026), and ask that it be disclosed.
+The organizers allow AI assistance (Brandon, Discord, November 27, 2026). The official rules (`RULE.md`) require disclosure of reused code, manual interventions, patches, external tools and AI assistance.
 
 - **Claude (Anthropic), used through Claude Code and claude.ai, wrote most of the code, scripts, tests and report drafts, and proposed default parameter values**, including the window length, the moving threshold, the scenario limit factors and the simulator of Sections 4 and 7.
 - **Carlos Erick Velazquez Villaseñor**, the only team member, made the decisions recorded in the project's Decisions log, approved the pre-registered evaluator before anything was scored, and reviewed the results.
+- **Manual interventions:** the showcase mission was not generated: its file was designed with Carlos and approved by Carlos (Section 4.4); the test commands of stage 9 were started by hand in a fixed order (Section 12.1). Routes, costs and scores come from the scripts: the test files were reproduced by rerunning them (Table 7.4). No repair step was applied to the quantum output.
+- **Patches:** the repository contains no patch to a third-party package.
+- **External tools** besides the packages above: git and GitHub; Pandoc and WeasyPrint to build the PDF.

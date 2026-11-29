@@ -66,7 +66,9 @@ p.caption { font-size: 8.8pt; margin: 0.2em 0 0.7em; break-before: avoid; }
 figure { margin: 1em 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 22cm; }
 figure img[src*="scenario_"] { max-height: 9cm; }
-figure img[src*="pred_vs_ref"] { max-height: 9.5cm; }
+figure img[src*="pred_vs_ref_segments"] { max-height: 10.2cm; }
+/* nine small panels: this one needs more height to stay readable */
+figure img[src*="pred_vs_ref_routes"] { max-height: 15cm; }
 figcaption { font-size: 8.8pt; text-align: left; margin-top: 0.3em; }
 
 /* display formulas drawn by scripts/mathsvg.py */
