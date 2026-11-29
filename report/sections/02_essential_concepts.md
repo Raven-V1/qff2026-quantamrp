@@ -1,6 +1,6 @@
 # 2. Essential concepts
 
-> Draft. Written for a reader who knows basic programming but has not studied quantum computing. Descriptions of pipeline parts that are not yet run are plans.
+> Draft. Written for a reader who knows basic programming but has not studied quantum computing. The test runs and their results are in Section 10.
 
 ## 2.1 Learning a cost
 
@@ -20,7 +20,7 @@ All pieces cut from one recording stay in the same group. Pieces of the same rec
 
 To measure prediction error we report two numbers, both in the units of the cost. **MAE** (mean absolute error) is the average size of the miss. **RMSE** (root mean squared error) is similar but gives large misses more weight.
 
-Our current plan uses a classical predictor. Quantum machine learning is optional in this challenge and we do not plan to use it.
+We used a classical predictor (Section 5). Quantum machine learning is optional in this challenge and we did not use it.
 
 ## 2.2 Graphs and optimization
 
@@ -65,7 +65,7 @@ A **quantum circuit** is a sequence of operations, called **gates**, applied to 
 
 One run of the circuit followed by measurement is a **shot**. It returns one string. Because outcomes are random, we run many shots and count how often each string appears.
 
-A quantum computer does not hand us every answer at once. Each shot reveals only one string. We plan to run the circuits on a **simulator**, an ordinary program on a laptop that imitates a quantum computer.
+A quantum computer does not hand us every answer at once. Each shot reveals only one string. We ran the circuits on a **simulator**, an ordinary program on a laptop that imitates a quantum computer, here without noise (Section 7; test results in Section 10).
 
 ## 2.6 QAOA
 
@@ -85,13 +85,13 @@ QAOA is **approximate**. With a limited number of repetitions it gives no guaran
 
 The challenge requires that the quantum output affect which route is selected. Adding a quantum circuit after a classical method has already picked the route does not count.
 
-Our planned selection rule is fixed before any reference cost is looked at:
+Our selection rule was fixed before any reference cost was looked at (Section 6.11):
 
 1. Take only the strings measured from the final circuit.
 2. **Decode** each one, turning its chosen edges into an ordered route if possible.
 3. Discard strings that break a rule, and record them as **invalid**.
 4. Among the remaining routes, choose the one with the lowest predicted cost.
-5. If none remains, record the mission as invalid. If we then apply a classical **repair**, we report validity and cost both before and after it.
+5. If none remains, record the mission as invalid. No classical **repair** step was applied.
 
 The classical code checks and ranks measured strings. Except in a declared repair step, it cannot introduce a route that the circuit did not produce.
 
@@ -99,7 +99,7 @@ One limitation follows. On a very small problem, many shots may include a large 
 
 ## 2.8 Open questions
 
-1. How should we show how much the tuned circuit contributes compared with picking strings at random? A random-string comparison with the same number of shots is one option, not yet adopted.
+How much does the tuned circuit contribute compared with picking strings at random? We compared it with uniformly random strings at two shot budgets (Section 6.11); the test comparison is in Section 10.
 
 ## Sources
 

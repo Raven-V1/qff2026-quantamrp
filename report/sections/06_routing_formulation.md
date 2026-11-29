@@ -1,6 +1,6 @@
 # 6. Routing formulation
 
-> Draft. The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The planner results quoted in this section come from **validation missions with interim edge costs**, produced before the cost predictor was frozen (Section 5). The planner has not yet been run with the frozen predicted costs, and no test result is given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
+> Draft. The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The planner results quoted in this section come from **validation missions with interim edge costs**, produced before the cost predictor was frozen (Section 5). The planner was later run with the frozen predicted costs on the test missions; those results are in Section 10, and none are given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
 
 ## 6.1 From predictions to a route
 
@@ -108,7 +108,7 @@ $$
 
 The bound can be computed before any route is known. The frozen planner uses $A = \sum_e \hat{c}_e + 1$. Section 6.13 reports what happened when we tried smaller values.
 
-The argument needs $\hat{c}_e \ge 0$. Some models, such as linear regression, can output negative numbers. How to handle that must be fixed before testing (open question).
+The argument needs $\hat{c}_e \ge 0$. Some models, such as linear regression, can output negative numbers. This was settled before the test runs: only a predictor whose rates are positive for every terrain was eligible (Section 5.5), and the code refuses any other rate (Section 5.2).
 
 ## 6.8 What the penalties do not guarantee, and the fix we adopted
 
@@ -311,10 +311,9 @@ The scenarios are not real geographic paths. Their size is limited so that the c
 
 Our rules: waypoints in any order, no node visited twice, budget checked in predicted-cost units as allowance minus reserve.
 
-1. How should negative predicted costs be handled? The current code refuses them.
-2. The frozen predictor changed the edge costs, and therefore $A$. The exhaustive check with those costs passes on the validation missions (Table 5.17); its result on the test missions is in Table 10.4.
-3. A loop of three or more nodes can still be the minimum on some mission. The decoder records such selections as invalid. The planner is frozen, so such a case would be reported as it is.
-4. What causes the bias between equal routes (Section 6.14)?
+1. The frozen predictor changed the edge costs, and therefore $A$. The exhaustive check with those costs passed on the validation missions (Table 5.17) and on the test missions (Table 10.4).
+2. A loop of three or more nodes can still be the minimum on some mission. This did not happen at the minimum on any test mission (Table 10.4); the decoder would record such a selection as invalid.
+3. What causes the bias between equal routes (Section 6.14)?
 
 ## Sources
 

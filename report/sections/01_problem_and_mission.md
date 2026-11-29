@@ -15,7 +15,7 @@ We then compare the chosen routes with classical (non-quantum) methods on identi
 
 ## 1.2 Practical motivation
 
-A planner that only minimizes distance ignores the ground the robot drives on. If terrain changes the effort needed per metre, a planner that predicts that effort can prefer a different route. Whether this helps on our scenario missions is a question for our experiments. This section does not assume the answer.
+A planner that only minimizes distance ignores the ground the robot drives on. If terrain changes the effort needed per metre, a planner that predicts that effort can prefer a different route. Whether this helps on our scenario missions was the question of our experiments (results in Section 10). This section does not assume the answer.
 
 ## 1.3 What a mission contains
 
@@ -65,7 +65,7 @@ C^{\text{opt}}_i / C^{\text{route}}_i & \text{if the route for mission } i \text
 \tag{1.1}
 $$
 
-Here $M$ is the number of evaluation missions, $C^{\text{opt}}_i$ is the positive reference cost of the best valid route for mission $i$, and $C^{\text{route}}_i$ is the reference cost of our route. A failed mission counts as zero, so it cannot disappear from the result. How the reference cost of an edge is computed will be fixed before the test run.
+Here $M$ is the number of evaluation missions, $C^{\text{opt}}_i$ is the positive reference cost of the best valid route for mission $i$, and $C^{\text{route}}_i$ is the reference cost of our route. A failed mission counts as zero, so it cannot disappear from the result. How the reference cost of an edge is computed was fixed before the test runs (Section 9.4).
 
 ## 1.5 The comparison
 
@@ -99,10 +99,7 @@ Rules we set, because no common package defines them:
 - The start and the destination are different nodes.
 - There are no constraints beyond those listed in Section 1.4.
 
-Still to be fixed before the test run:
-
-1. How the reference cost of an edge is computed, so that routes can be evaluated.
-2. How predicted costs per time window become the final costs per edge.
+Two choices were still open when this section was first drafted, and both were fixed before the test runs: the reference cost of an edge (Section 9.4) and the conversion of predicted costs per time window into costs per edge (Section 5.2). The test results are in Section 10.
 
 ## Sources
 
