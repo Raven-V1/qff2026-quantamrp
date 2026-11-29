@@ -1,36 +1,57 @@
 # QuantaMRP: Rover Energy (Qiskit Fall Fest 2026, Challenge 1)
 
+**Team:** QuantaMRP. **Challenge:** 1, Rover Energy. **Project title:** QuantaMRP: Challenge 1, Rover Energy. **Repository:** https://github.com/Raven-V1/qff2026-quantamrp
+
 Terrain traversal-cost prediction from the BorealTC robot dataset, connected to a Qiskit QAOA route optimizer, compared with classical references on identical missions. The organizers confirmed on Nov 27, 2026 that there is no common benchmark package, so the route scenarios and the cost proxy are our own design, documented. The route graphs are constructed scenarios, not real geographic paths.
 
-> Status: work in progress. Sections marked TBD are filled before the submission deadline (Mon Nov 30, 2026, 8:00 AM CST).
+> Status: code, results and report are in place. Open items are marked TODO(Carlos). Submission deadline: Mon Nov 30, 2026, 8:00 AM CST.
 
 ## Team
 
 | Member | Contribution |
 |---|---|
-| Carlos Erick Velazquez Villaseñor | All work (solo team) |
+| Carlos Erick Velazquez Villaseñor | Only team member: decisions, approval of the evaluator before scoring, review of results. Code, scripts, tests and report drafts were mostly written with AI assistance (see Attribution) |
 
 ## Quick start (clean environment)
+
+Linux, Python 3.12:
 
 ```bash
 git clone https://github.com/Raven-V1/qff2026-quantamrp
 cd qff2026-quantamrp
 bash scripts/setup_mint.sh   # venv, dependencies, BorealTC download, Qiskit smoke test
+source .venv/bin/activate
+# setup rewrites two tracked files: restore them, then use the recorded versions
+git checkout -- requirements-lock.txt manifests/borealtc_commit.txt
+git -C data/BorealTC fetch --depth 1 origin $(cat manifests/borealtc_commit.txt)
+git -C data/BorealTC checkout $(cat manifests/borealtc_commit.txt)
+pip install -r requirements-lock.txt
+python scripts/check_repro.py
 ```
+
+This sequence has not been tried from a new clone on a second machine.
+
+## Software and hardware
+
+- Pipeline environment `.venv`: Python 3.12.16, qiskit 2.6.2, qiskit-aer 0.18.4 (installed, not used by the planner), qiskit-optimization 0.7.0, qiskit-algorithms 0.4.0. All versions: `requirements-lock.txt`.
+- Separate PDF environment `.venv-pdf` (pins in `report/requirements-pdf.txt`), so that the pipeline environment is not changed.
+- All results were produced on one laptop: Intel Core i3-7020U, 4 logical cores, 7.7 GB memory, Linux. No quantum hardware: noiseless statevector simulation (Qiskit StatevectorSampler).
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | `src/` | Pipeline code (data, predictor, QUBO/QAOA planner, classical controls, evaluation) |
-| `notebooks/` | Exploration and worked example |
+| `scripts/` | One command per pipeline step, the report scripts and the PDF build |
 | `configs/` | Configurations and seeds; `configs/scenarios/` holds one YAML file per constructed route scenario |
 | `tests/` | Unit tests (tiny hand-checkable graphs, never used for results) |
 | `manifests/` | Dataset commit, split assignments, hashes |
-| `artifacts/` | Frozen model and fitted preprocessing |
-| `results/` | Metrics tables, routes, predictions |
-| `evidence/` | Logs, circuit drawings, invalid and repaired outputs |
-| `report/solution.pdf` | Solution document |
+| `results/` | Metrics tables, routes, predictions, QAOA runs with their circuits; `results/test/` holds the test results |
+| `evidence/` | Logs and run records |
+| `report/` | Report sections, figures, `appendix_tables.md` |
+| `docs/` | Quotes of the official challenge definitions |
+
+There are no notebooks: the worked example is section 8 of the report, produced by scripts. No model file is saved: the frozen predictor is `configs/predictor.yaml` (rates per terrain), and the scripts refit the forest from the data.
 
 ## Data
 
@@ -49,9 +70,9 @@ This runs, in order, stopping at the first failure:
 | Step | Command | Writes |
 |---|---|---|
 | 0. Checks | `python scripts/check_repro.py` | nothing; exits 1 if seeds, pinned versions, BorealTC commit or file hashes differ |
+| 0b. Unit tests | `python -m unittest discover tests` | nothing |
 | 1. Segments and split | `python scripts/build_segments.py` | `manifests/borealtc_files.csv`, `manifests/split.csv`, `results/dev/segments.csv` |
 | 2. Baselines | `python scripts/run_baselines.py` | `results/dev/baselines_val.csv` |
-| 0b. Unit tests | `python -m unittest discover tests` | nothing |
 | 3. Scenarios | `python scripts/make_grid_scenarios.py`, `python scripts/validate_scenario.py`, `python scripts/draw_scenario.py` | `configs/scenarios/grid/`, `results/dev/grid_scenarios.csv`, `report/figures/scenario_*.svg` and `.png`, `results/scenarios/*.graphml` |
 | 4. Interim edge costs | `python scripts/interim_costs.py` | `results/dev/interim_cost_per_m.csv`, `results/dev/interim_edge_costs.csv` |
 | 5. One QAOA run (development, pre-freeze settings) | `python scripts/run_qaoa.py --config configs/qaoa_pre_freeze.yaml` | `results/dev/qaoa/<scenario>_seed<seed>/` (summary, every measured bit string, optimizer history, circuit) |
@@ -70,7 +91,7 @@ This runs, in order, stopping at the first failure:
 
 The full console output is saved to `evidence/logs/`. Each step also writes a run record to `evidence/runs/` with the repo commit (and whether it had uncommitted changes), the BorealTC commit, Python and package versions, and SHA-256 hashes of its configs and outputs. Two runs reproduce each other when their output hashes match.
 
-Checked Nov 27, 2026: steps 1 and 2 give byte-identical outputs on a second machine (Python 3.13, newer numpy, pandas and scikit-learn) as on the development laptop (Python 3.12).
+Checked early on Nov 27, 2026: steps 1 and 2 gave byte-identical outputs on a second machine (Python 3.13, newer numpy, pandas and scikit-learn) as on the development laptop (Python 3.12). That was before the split was rebalanced and frozen (`4ab5899`), and no later step has been repeated on another machine.
 
 ## Evaluation on the test missions (stage 9, run once)
 
@@ -103,7 +124,13 @@ To check that everything above, and the 12 frozen validation QAOA runs, can be r
 
 ## Frozen version
 
+Final version: the commit printed in section 12.4 of the submitted PDF. TODO(Carlos): tag that commit after the video link is in.
+
+Official seeds: 11, 23, 37.
+
 Planner: frozen at commit `4fba9b0` (Nov 27, 2026), named at the top of `configs/qaoa.yaml`. Settings from before the freeze are kept in `configs/qaoa_pre_freeze.yaml`.
+
+Predictor: `forest_td`, frozen at `42b8583` (`configs/predictor.yaml`). Evaluator and test code: frozen at `c0f3bd1` (`configs/evaluator.yaml`). All frozen commits and file fingerprints (written by `scripts/report_numbers_repro.py`):
 
 <!-- BEGIN REPRO frozen -->
 | Commit | What it fixed |
@@ -133,18 +160,37 @@ Planner: frozen at commit `4fba9b0` (Nov 27, 2026), named at the top of `configs
 
 ## Report and video
 
-- Report: `report/solution.pdf` (TBD)
-- Video: TBD (link must play without sign-in)
+- Report: `QuantaMRP_Challenge01_report.pdf`. It is not stored in git: build it (below) into `report/build/`; the same file goes into the submission folder.
+- Tables left out of the PDF: `report/appendix_tables.md`.
+- Video: VIDEO_URL (TODO(Carlos): record, upload, and test that it plays without sign-in).
+
+Report commands (they read saved files only; none of them scores anything again):
+
+```bash
+python scripts/report_numbers.py              # section 3
+python scripts/report_numbers_predictor.py    # section 5
+python scripts/report_numbers_test.py         # sections 5.11, 8 and 10
+python scripts/report_numbers_setup.py        # sections 4, 7, 8 and 9
+python scripts/report_numbers_summary.py      # summary tables of section 10
+python scripts/report_numbers_repro.py        # section 12 and the hash list above (needs .venv-pdf)
+python3.12 -m venv .venv-pdf
+.venv-pdf/bin/pip install -r report/requirements-pdf.txt
+.venv-pdf/bin/python scripts/build_pdf.py     # PDF and report/appendix_tables.md
+```
 
 ## Known limitations
 
-TBD.
+- Route graphs are constructed scenarios, not real geographic paths. The cost is a charge proxy in presumed units, not energy. No measured battery saving, no Mars data, no quantum advantage is claimed.
+- Under the primary reference no returned route is valid, the primary score R is 0.0 for every planner (one mission) and savings are not defined. Random sampling with the same total shots did as well as QAOA under predicted costs.
+- Budgets were set from interim rates and kept as given; most missions have no route within budget at the planned speed.
+- The sandy loam reference rate rests on 1 test segment; most asphalt reference segments come from one recording; the number of missions is small.
+- One laptop, noiseless simulation, 12 to 13 qubits. Details: report section 11.5.
 
 ## Attribution
 
-- BorealTC dataset: LaRocque et al., "Proprioception Is All You Need: Terrain Classification for Boreal Forests", IROS 2024. Repository MIT license; data folder CC0 1.0.
-- Qiskit, Qiskit Aer, qiskit-optimization, qiskit-algorithms (Apache 2.0).
-- AI assistance: Claude (Anthropic) was used for planning, code scaffolding and review; details listed in report section 12.
+- BorealTC dataset: LaRocque et al., "Proprioception Is All You Need: Terrain Classification for Boreal Forests", IROS 2024. Repository MIT license (notice in `THIRD_PARTY_NOTICES.md`); data folder CC0 1.0. No BorealTC code is reused.
+- Qiskit, Qiskit Aer, qiskit-optimization, qiskit-algorithms (Apache 2.0) and the other libraries listed with their licenses in report section 12.2.
+- AI assistance (allowed by the organizers): Claude (Anthropic), used through Claude Code and claude.ai, wrote most of the code, scripts, tests and report drafts and proposed default parameter values. Carlos made the decisions recorded in the project's Decisions log, approved the pre-registered evaluator before scoring and reviewed the results (report section 12.8).
 
 ## License
 
