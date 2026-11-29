@@ -8,7 +8,8 @@
 so that the pinned Qiskit environment .venv stays untouched).
 
 Steps:
-    1. join the section files in the order of their names;
+    1. join the section files in the order of their names, leaving out the tables
+       listed in scripts/appendix.py, which are copied to report/appendix_tables.md;
     2. draw every display formula ($$...$$ or a ```latex block) as an SVG in
        report/build/math/ and turn inline $...$ into plain text (scripts/mathsvg.py);
     3. pandoc: Markdown -> one HTML file with a table of contents (report/pdf.css);
@@ -32,6 +33,7 @@ from weasyprint import HTML
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import appendix  # noqa: E402
 import mathsvg  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -136,7 +138,10 @@ def main() -> None:
     (BUILD / "math").mkdir(parents=True, exist_ok=True)
     for old in (BUILD / "math").glob("*.svg"):
         old.unlink()
-    text = "\n\n".join(convert_math(f.read_text(encoding="utf-8"), f.stem[:2]) for f in files)
+    appendix.write()
+    text = "\n\n".join(
+        convert_math(appendix.strip(f.read_text(encoding="utf-8"), f.name), f.stem[:2])
+        for f in files)
 
     metadata = [f"--metadata=title:{TITLE}", f"--metadata=subtitle:{SUBTITLE}",
                 "--metadata=lang:en", *(f"--metadata=author:{line}" for line in TITLE_LINES)]

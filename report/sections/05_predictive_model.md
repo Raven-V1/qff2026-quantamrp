@@ -397,7 +397,7 @@ Table 5.17. Exhaustive check with predicted costs, frozen formulation. No quantu
 
 ## 5.11 Test errors (stage 9)
 
-Added after the evaluator was frozen and the test routes were saved. Nothing in 5.1 to 5.10 used these segments, and nothing was changed after seeing them.
+Added after the evaluator was frozen and the test routes were saved. Nothing in 5.1 to 5.10 used these segments, and nothing was changed after seeing them. The errors are in Table 10.D, overall and per terrain, and Figure 10.1 plots every test segment.
 
 <!-- BEGIN NUMBERS test_errors -->
 | Model | Segments | Terrain | n | MAE A·s | RMSE A·s |
@@ -411,10 +411,6 @@ Added after the evaluator was frozen and the test routes were saved. Nothing in 
 
 Table 5.18. TEST segment errors over all terrains (stage 9, after the freeze), mean and sample std over seeds 11, 23, 37. Per terrain: Table 10.17.
 <!-- END NUMBERS test_errors -->
-
-![Predicted against measured charge, test segments](../figures/pred_vs_ref_segments_test.svg)
-
-Figure 5.1. Predicted (forest_td) against measured charge of every TEST segment.
 
 ## Sources
 

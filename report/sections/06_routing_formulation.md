@@ -142,18 +142,14 @@ where $H$ is (6.5). Each pair counts once. In the code this is the setting `forb
 
 We adopted this term **after seeing the validation results**. It corrects a weakness of the formulation that this section had already predicted; it is not a tuning choice.
 
-Two other extensions were considered and are not used:
-
-1. Penalize choosing two edges that leave the same node, and give no variable to edges leaving $t$. The added term is
+Two other extensions were considered and are not used. One adds variables that record the order of visits; it can also exclude detached cycles but needs more qubits. The other gives no variable to edges leaving $t$ and penalizes choosing two edges that leave the same node, which excludes cycles that touch the route but not detached ones, with the added term
 
 $$
 A \sum_{v \in V} \; \sum_{\substack{e, f \in \text{out}(v) \\ e < f}} x_e \, x_f
 \tag{6.9}
 $$
 
-   Here $e < f$ counts each pair once. It needs no extra qubits and excludes cycles that touch the route. Detached cycles remain possible.
-
-2. Add variables that record the order of visits, which can also exclude detached cycles but needs more qubits.
+where $e < f$ counts each pair once.
 
 ## 6.9 Decoding and validity checks
 
@@ -193,26 +189,7 @@ An allowance in proxy units is a benchmark effort budget, not a battery-energy b
 
 Because $H$ has no budget term, a mission with no route within budget still has a lowest value of $H$: a selection that breaks the budget, which the decoder rejects. The correct result is then "no feasible route". This happens on some validation missions with the frozen predicted costs (Section 5.9).
 
-**Time.** The limit (6.11) uses a different quantity, so it can change which route is best. There are two options:
-
-- **Check after decoding (used by the planner).** No extra qubits, but the circuit is not steered toward routes that are fast enough.
-- **Add slack bits to the QUBO (not implemented).** Pick a time step $\delta$, round edge times up to $\tau'_e = \lceil \tau_e / \delta \rceil$ and the limit down to $T' = \lfloor T / \delta \rfloor \ge 1$. Add $A \, \Pi(x, z)$ to $H$, where
-
-$$
-\Pi(x, z) = \left( \sum_{e \in E_a} \tau'_e \, x_e + \sum_{k=0}^{K-1} d_k z_k - T' \right)^{2}
-\tag{6.12}
-$$
-
-$$
-K = \lfloor \log_2 T' \rfloor + 1,
-\qquad
-d_k = 2^{k} \;\; (k < K - 1),
-\qquad
-d_{K-1} = T' - \left( 2^{K-1} - 1 \right)
-\tag{6.13}
-$$
-
-The $z_k$ are extra binary **slack** variables whose weighted sum can take every whole value from 0 to $T'$. So $\Pi$ can be zero exactly when the rounded route time is at most $T'$. This costs $K$ extra qubits, and rounding may reject a route that is only just fast enough.
+**Time.** The limit (6.11) uses a different quantity, so it can change which route is best. The planner checks it after decoding: no extra qubits, but the circuit is not steered toward routes that are fast enough. The alternative, **not implemented**, is to round edge times to whole time steps and add binary **slack** variables with a squared penalty. It costs extra qubits, and rounding may reject a route that is only just fast enough.
 
 ## 6.11 Final route selection: two rules and a control
 
@@ -265,47 +242,30 @@ QAOA produces valid routes far more often per shot than random strings do. This 
 
 ## 6.13 Tuning sweep: no clearly better setting
 
-Before the freeze we tried 18 settings (three penalty scales, three ways of scoring the shots, two or three repetitions) on the four validation missions with three seeds: 216 runs, without the two-node-loop penalty (commit `34574dc`, interim costs). The ranking rule was written down before the first run; its main score was whether route B had the minimum cost.
+Before the freeze we tried 18 settings (three penalty scales, three ways of scoring the shots, two or three repetitions) on the four validation missions with three seeds: 216 runs, without the two-node-loop penalty (commit `34574dc`, interim costs). The ranking rule, written before the first run, had route B finding the minimum cost as its main score.
 
-- The rule required the minimum of $H$ to be a valid route on every validation mission. **All 18 settings failed**, because of the loop on `grid3x3_s11_m0` (Section 6.8), so the rule ranked nothing. At penalty scale 0.1, mission `grid3x3_s11_m1` failed as well.
+- It also required the minimum of $H$ to be a valid route on every validation mission. **All 18 settings failed**, because of the loop on `grid3x3_s11_m0` (Section 6.8), so the rule ranked nothing. At penalty scale 0.1, mission `grid3x3_s11_m1` failed as well.
 - We corrected one scoring definition while the sweep was running, before reading any summary: every valid route of minimum cost counts as the optimum, not only one of them.
-- Looking afterwards and ignoring the requirement, the best setting picked a minimum-cost route with rule B in 11 of 12 runs, the setting in use in 6 of 12, and random strings with the same total shots in 9 of 12.
-- The 11 of 12 is not convincing. Only three missions carry a cost difference, each with two valid routes. With no preference at all, there would be roughly a 30 % chance that at least one of 18 settings reaches 11 of 12 (an approximation that treats the settings as independent).
+- Looking afterwards and ignoring the requirement, the best setting picked a minimum-cost route with rule B in 11 of 12 runs, the setting in use in 6 of 12, and random strings with the same total shots in 9 of 12. The 11 of 12 is not convincing: only three missions carry a cost difference, and with no preference at all there would be roughly a 30 % chance that at least one of 18 settings reaches it (treating the settings as independent).
 
 We therefore kept the settings already in use and ran **no new sweep**. The validation set is too small to separate settings.
 
 ## 6.14 A bias we saw between two equal routes
 
-On validation mission `grid3x3_s11_m3` the two valid routes, I, H, E, D, A and I, H, G, D, A, have the same predicted cost (677.9 A·s, presumed). A planner that responds only to cost has no reason to prefer either one. Random strings measure each with the same probability.
+On validation mission `grid3x3_s11_m3` the two valid routes, I, H, E, D, A and I, H, G, D, A, have the same predicted cost (677.9 A·s, presumed), so a planner that responds only to cost has no reason to prefer either.
 
 - In the sweep, over all 52 runs of this mission that measured a valid route, I, H, E, D, A received 43.2 % of the valid shots. In 11 runs the shots leaned strongly to I, H, G, D, A (more than 2.58 standard deviations from an even split), and in no run strongly to the other. We added this diagnostic after seeing the sweep results.
 - With the frozen planner, I, H, G, D, A received more shots in all three seeds: 42 of 79, 53 of 83 and 86 of 138 valid shots.
 
-So the circuit can favour one route for reasons that have nothing to do with cost. We have not investigated the cause. It means that a lopsided shot count between two routes is not, by itself, evidence that the planner prefers cheaper routes. On this mission route A takes I, H, E, D, A only because of the alphabetical tie-break.
+So the circuit can favour one route for reasons that have nothing to do with cost. We have not investigated the cause. A lopsided shot count between two routes is therefore not, by itself, evidence that the planner prefers cheaper routes. On this mission route A takes I, H, E, D, A only because of the alphabetical tie-break.
 
 ## 6.15 Why this matches the mission
 
-| Mission rule | Where it is handled |
-|---|---|
-| Low total cost | Cost term in (6.5) |
-| Allowed directions, no blocked edges | One variable per allowed directed edge |
-| Start, destination, connectivity | Flow penalty (6.3) and decoder |
-| Required waypoints | Waypoint penalty (6.4) and decoder |
-| No cycles | Two-node loops penalized (6.7); every cycle detected by the decoder |
-| Budget with reserve | Check (6.10) after decoding |
-| Time limit | Check (6.11) after decoding |
-
-Table 6.6. How each mission rule enters the method.
+The cost term of (6.5) asks for a low total cost. Allowed directions and blocked edges are built into the variables, one per allowed directed edge. Start, destination, connectivity and required waypoints are pushed by the penalties (6.3) and (6.4) and checked by the decoder. Two-node loops are penalized (6.7), and the decoder detects every cycle. The budget with its reserve (6.10) and the time limit (6.11) are checked after decoding.
 
 ## 6.16 Scenarios (our own design, documented)
 
-Each mission is a constructed scenario stored in one file under `configs/scenarios/`:
-
-- node positions in metres, and directed edges with a terrain class and a blocked flag;
-- edge lengths computed from the node positions;
-- start, destination, waypoints, effort allowance, reserve and time limit.
-
-The scenarios are not real geographic paths. Their size is limited so that the circuit can be simulated on our laptop (at most 16 qubits, one per allowed directed edge).
+Each mission is a constructed scenario stored in one file under `configs/scenarios/` (Section 4.4): node positions in metres, directed edges with a terrain class and a blocked flag, and the start, destination, waypoints, allowance, reserve and time limit. Edge lengths are computed from the node positions. The scenarios are not real geographic paths. Their size is limited so that the circuit can be simulated on our laptop (at most 16 qubits, one per allowed directed edge).
 
 ## 6.17 Open questions
 

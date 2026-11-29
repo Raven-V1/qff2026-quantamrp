@@ -22,10 +22,11 @@
 Table 7.1. Software of the test planning run (`evidence/runs/20261128T223925Z_plan_missions.json`, clean commit `56147ad`, platform Linux-7.0.0-43-generic-x86_64-with-glibc2.39). The last two columns are the versions pinned in those files. The saved `check_repro.py` run reports 9 checks: 0 FAIL, 0 WARN.
 <!-- END NUMBERS versions -->
 
-The planner uses **noiseless statevector simulation (Qiskit `StatevectorSampler`)**: the quantum state is computed exactly and shots are then drawn from it. No reason for this choice was recorded. At 12 to 13 qubits without a noise model it samples the ideal output distribution. The planner has used this sampler since its first version (commit `067472d`, November 27, 16:41 CST), before any planner result. `qiskit-aer` is pinned and installed, but the planner does not use it; only the installation test (`scripts/smoke_test.py`) and an optional timing script (`scripts/qaoa_timing_probe.py`) import it.
+Software versions are listed in Section 12. The planner uses **noiseless statevector simulation (Qiskit `StatevectorSampler`)**: the quantum state is computed exactly and shots are then drawn from it. No reason for this choice was recorded. At 12 to 13 qubits without a noise model it samples the ideal output distribution. The planner has used this sampler since its first version (commit `067472d`, November 27, 16:41 CST), before any planner result. `qiskit-aer` is pinned and installed, but the planner does not use it; only the installation test (`scripts/smoke_test.py`) and an optional timing script (`scripts/qaoa_timing_probe.py`) import it.
 
 ## 7.2 Building the QUBO
 
+<!-- BEGIN APPENDIX code_map -->
 | Step | Function or class | File |
 |---|---|---|
 | One variable per allowed edge | `variable_edges` | `src/qff/qubo.py` |
@@ -38,8 +39,9 @@ The planner uses **noiseless statevector simulation (Qiskit `StatevectorSampler`
 | Check of all bit strings | `exhaustive_check`, `try_all_bit_strings`, `judge_minimum` | `src/qff/qaoa.py` |
 
 Table 7.A. Where each step of Section 6 lives.
+<!-- END APPENDIX code_map -->
 
-The rules are first written as equality constraints; the converter replaces each one by $A$ times the square of its violation, which is the penalty of Equation 6.5. The frozen settings are a penalty scale of 1.0 (so $A$ exceeds the sum of all edge costs), an aggregation of 1.0 (the optimizer lowers the average over all shots) and `forbid_two_cycles` on. Before the circuit is built, the operator is divided by its largest coefficient, which keeps the angles at a sensible size and does not move the minimum.
+The rules are first written as equality constraints; the converter replaces each one by $A$ times the square of its violation, which is the penalty of Equation 6.5. The frozen settings (Table 6.4) are a penalty scale of 1.0 (so $A$ exceeds the sum of all edge costs), an aggregation of 1.0 (the optimizer lowers the average over all shots) and `forbid_two_cycles` on. Before the circuit is built, the operator is divided by its largest coefficient, which keeps the angles at a sensible size and does not move the minimum.
 
 **The two-node-loop penalty is a fix of the formulation.** The validation sweep showed that the lowest value of $H$ could be a route plus a loop that goes to a waypoint and straight back (Section 6.8). The added term is zero for every valid route, needs no extra qubit and leaves the penalty argument of Section 6.7 intact. It changes only which invalid selections are penalized. We added it **after seeing the validation results** (commit `1a1c397`), before the planner was frozen.
 
@@ -103,6 +105,8 @@ Only bit strings measured from the final circuit are candidates. Each is decoded
 The exact classical planners (`best_route` in `src/qff/routes.py`) list every route that visits no node twice, keep those that satisfy the rules, and return the cheapest.
 
 ## 7.5 Circuit cost
+
+The circuit sizes and times of the test runs are summarised in Table 10.E.
 
 <!-- BEGIN NUMBERS resources -->
 | Mission | Qubits | Pauli terms | Depth | Two-qubit gates | Evaluations (seeds 11, 23, 37) | Mean time s | Time range s |

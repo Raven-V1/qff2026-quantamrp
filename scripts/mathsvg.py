@@ -31,7 +31,7 @@ from matplotlib.path import Path as Outline  # noqa: E402
 from matplotlib.textpath import TextPath  # noqa: E402
 from matplotlib.transforms import Affine2D  # noqa: E402
 
-SIZE = 11.0         # the body font size of report/pdf.css
+SIZE = 10.0         # the body font size of report/pdf.css
 SMALL = 0.72 * SIZE  # labels under braces and under sums
 matplotlib.rcParams["mathtext.fontset"] = "stix"
 matplotlib.rcParams["svg.hashsalt"] = "quantamrp"  # same input, same SVG bytes

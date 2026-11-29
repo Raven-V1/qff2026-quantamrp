@@ -2,16 +2,16 @@
 
 @page {
   size: A4;
-  margin: 2cm;
+  margin: 1.7cm;
   @bottom-center {
     content: counter(page) " / " counter(pages);
     font: 9pt "Liberation Serif", "DejaVu Serif", serif;
   }
 }
 
-html { font-size: 11pt; background: white; }
+html { font-size: 10pt; background: white; }
 body {
-  font: 11pt/1.35 "Liberation Serif", "DejaVu Serif", serif;
+  font: 10pt/1.28 "Liberation Serif", "DejaVu Serif", serif;
   color: black;
   max-width: none;
   margin: 0;
@@ -23,17 +23,20 @@ body {
 header#title-block-header { text-align: center; margin-bottom: 1.2em; }
 header#title-block-header h1.title { font-size: 20pt; margin: 0 0 0.2em; }
 header#title-block-header p { margin: 0.15em 0; }
-nav#TOC { break-after: page; font-size: 10pt; }
+/* contents: two columns, so that title and contents fit on one page */
+nav#TOC { break-after: page; font-size: 7.6pt; line-height: 1.22; }
+nav#TOC > ul { columns: 2; column-gap: 18pt; }
 nav#TOC ul { list-style: none; padding-left: 0; margin: 0; }
-nav#TOC ul ul { padding-left: 1.4em; }
+nav#TOC ul ul { padding-left: 1.2em; }
 nav#TOC a { color: black; text-decoration: none; }
 nav#TOC a::after { content: leader(".") target-counter(attr(href), page); }
 
 h1, h2, h3 { line-height: 1.2; break-after: avoid; }
-h1 { font-size: 16pt; margin: 1.4em 0 0.6em; }
-h2 { font-size: 13pt; margin: 1.1em 0 0.4em; }
-h3 { font-size: 11pt; margin: 0.9em 0 0.3em; }
-p { margin: 0.5em 0; orphans: 2; widows: 2; }
+h1 { font-size: 15pt; margin: 1.1em 0 0.5em; }
+h2 { font-size: 12pt; margin: 0.8em 0 0.3em; }
+h3 { font-size: 10pt; margin: 0.7em 0 0.2em; }
+p { margin: 0.4em 0; orphans: 2; widows: 2; }
+ul, ol { margin: 0.4em 0; }
 a { color: #1a4f8b; overflow-wrap: anywhere; }
 blockquote { margin: 0.6em 0; padding: 0 0 0 0.8em; border-left: 2pt solid #999; color: #333; }
 
@@ -49,8 +52,8 @@ pre {
 pre code { font-size: 1em; }
 
 /* tables: readable by default, smaller only when there are many columns */
-table { border-collapse: collapse; margin: 0.6em auto 0.3em; font-size: 9.5pt; max-width: 100%; }
-th, td { border: 0.5pt solid #999; padding: 2pt 4pt; vertical-align: top; }
+table { border-collapse: collapse; margin: 0.4em auto 0.2em; font-size: 8.8pt; line-height: 1.2; max-width: 100%; }
+th, td { border: 0.5pt solid #999; padding: 1.2pt 4pt; vertical-align: top; }
 th { background: #eeeeee; font-weight: bold; }
 tr { break-inside: avoid; }
 table.wide { font-size: 8pt; width: 100%; font-family: "DejaVu Sans Condensed", "DejaVu Sans", sans-serif; }
@@ -58,14 +61,16 @@ table.wider { font-size: 6.5pt; width: 100%; font-family: "DejaVu Sans Condensed
 table.wide th, table.wide td, table.wider th, table.wider td { padding: 1.5pt 2pt; }
 table.wider th { font-size: 6pt; }
 table code { font-size: 0.95em; }
-p.caption { font-size: 9.5pt; margin: 0.2em 0 1em; break-before: avoid; }
+p.caption { font-size: 8.8pt; margin: 0.2em 0 0.7em; break-before: avoid; }
 
 figure { margin: 1em 0; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 22cm; }
-figcaption { font-size: 9.5pt; text-align: left; margin-top: 0.3em; }
+figure img[src*="scenario_"] { max-height: 9cm; }
+figure img[src*="pred_vs_ref"] { max-height: 9.5cm; }
+figcaption { font-size: 8.8pt; text-align: left; margin-top: 0.3em; }
 
 /* display formulas drawn by scripts/mathsvg.py */
-.equation { display: flex; align-items: center; margin: 0.7em 0; break-inside: avoid; }
+.equation { display: flex; align-items: center; margin: 0.45em 0; break-inside: avoid; }
 .equation .formula { flex: 1; min-width: 0; text-align: center; }
 .equation img { max-width: 100%; }
 .equation .eqno { margin-left: 8pt; white-space: nowrap; }

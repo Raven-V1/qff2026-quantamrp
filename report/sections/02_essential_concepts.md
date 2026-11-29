@@ -85,21 +85,9 @@ QAOA is **approximate**. With a limited number of repetitions it gives no guaran
 
 The challenge requires that the quantum output affect which route is selected. Adding a quantum circuit after a classical method has already picked the route does not count.
 
-Our selection rule was fixed before any reference cost was looked at (Section 6.11):
+Our selection rule was fixed before any reference cost was looked at (Section 6.11). It takes only the strings measured from the final circuit, turns each into an ordered route if possible, records strings that break a rule as **invalid**, and returns the remaining route with the lowest predicted cost. If none remains, the mission is recorded as invalid. No classical **repair** step was applied. The classical code only checks and ranks measured strings; it cannot introduce a route that the circuit did not produce.
 
-1. Take only the strings measured from the final circuit.
-2. **Decode** each one, turning its chosen edges into an ordered route if possible.
-3. Discard strings that break a rule, and record them as **invalid**.
-4. Among the remaining routes, choose the one with the lowest predicted cost.
-5. If none remains, record the mission as invalid. No classical **repair** step was applied.
-
-The classical code checks and ranks measured strings. Except in a declared repair step, it cannot introduce a route that the circuit did not produce.
-
-One limitation follows. On a very small problem, many shots may include a large share of all possible strings, and then the ranking step could find a good route even from random strings. A route found this way is not evidence that quantum computing helped. We claim no quantum advantage.
-
-## 2.8 Open questions
-
-How much does the tuned circuit contribute compared with picking strings at random? We compared it with uniformly random strings at two shot budgets (Section 6.11); the test comparison is in Section 10.
+One limitation follows. On a very small problem, many shots may include a large share of all possible strings, and then the ranking step could find a good route even from random strings. A route found this way is not evidence that quantum computing helped. We therefore compare with uniformly random strings at two shot budgets (Section 6.11; test results in Section 10). We claim no quantum advantage.
 
 ## Sources
 

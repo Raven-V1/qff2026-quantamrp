@@ -1,6 +1,18 @@
 # 10. Results on the test missions
 
-> Draft. All tables are written by `scripts/report_numbers_test.py` from `results/test/`; do not edit text between the markers by hand. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed units (A·s), not energy: no battery saving has been measured, and no quantum advantage is claimed. The definitions are our own design, documented (`configs/evaluator.yaml`), fixed before any test route or test reference cost was computed.
+> Draft. Numbered tables are written by `scripts/report_numbers_test.py` and lettered tables and the summary sentences by `scripts/report_numbers_summary.py`, both from `results/test/`; do not edit text between the markers by hand. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy. The test protocol is in Section 9.
+
+The per-seed and per-sensitivity tables of this section are not in the PDF. They are in the file `report/appendix_tables.md` of our repository: <https://github.com/Raven-V1/qff2026-quantamrp/blob/main/report/appendix_tables.md>.
+
+**The result in short.**
+
+<!-- BEGIN SUMMARY headline -->
+- **Prediction.** On moving test segments the mean absolute error (MAE) of `forest_td` is 16.19 A·s, against 29.52 for the training mean and 30.80 for the distance model (Table 10.D).
+- **Feasibility.** A route within the budget exists on 2 of 9 missions under predicted costs and on 1 under the primary reference (4 under `median_band`, 1 under `median_all_moving`).
+- **QAOA against the exact answer.** On the 2 missions with a route under predicted costs, QAOA returned the cheapest one in 6 of 6 runs. Uniform random strings with the same total number of shots did so in 6 of 6, and with the final-run shots only in 3 of 6. **No quantum advantage is shown.**
+- **Score R (primary).** 0.0 for the distance planner, the exact control and every QAOA seed, over the M = 1 mission where a reference optimum exists.
+- **Savings.** Not defined: no mission has two valid routes to compare (n = 0).
+<!-- END SUMMARY headline -->
 
 ## 10.1 Reference rates
 
@@ -57,6 +69,10 @@ Table 10.3. Number of the 9 missions with at least one route within the budget.
 
 ## 10.3 Exhaustive check of the QUBO
 
+<!-- BEGIN SUMMARY exhaustive -->
+For each of the 9 missions every bit string was tried with the predicted costs, without any quantum circuit. All 9 missions pass: on 2 the lowest value of $H$ is a valid route, and on the other 7 no route is within the budget, where $H$ (which has no budget term) is lowest on a route that is over budget.
+<!-- END SUMMARY exhaustive -->
+
 <!-- BEGIN NUMBERS exhaustive -->
 | Mission | Qubits | Valid bit strings | Case | QUBO minimum | Outcome |
 |---|---:|---:|---:|---:|---:|
@@ -74,6 +90,10 @@ Table 10.4. Exhaustive check with predicted costs: 9 of 9 pass. H has no budget 
 <!-- END NUMBERS exhaustive -->
 
 ## 10.4 Routes
+
+<!-- BEGIN SUMMARY routes -->
+Missions for which a route was returned. Distance planner (exact): 3 of 9 missions; Exact control, predicted costs: 2 of 9 missions; QAOA, route A (proposed): 2 of 9 missions with each of the 3 seeds. Under the primary reference **none of these routes is valid**: each one is over budget under reference costs. Nothing was repaired.
+<!-- END SUMMARY routes -->
 
 <!-- BEGIN NUMBERS routes -->
 | Mission | Configuration | Seed | Mission status | Route | Own cost A·s | forest_td cost A·s | Reference cost A·s | Distance m | Duration s | Valid, predicted | Valid, reference | Violations |
@@ -238,6 +258,33 @@ Table 10.7. Valid missions over all missions and each violation type, primary re
 
 ## 10.5 Score R
 
+<!-- BEGIN SUMMARY score -->
+| Reference | Planner | R, `primary` | R, `ours_infeasible_r0` | R, `ours_correct_no_route_r1` |
+|---|---:|---:|---:|---:|
+| `primary` | Distance planner (exact) | 0.0 | 0.0 | 55.6 |
+| `primary` | Exact control, predicted costs | 0.0 | 0.0 | 66.7 |
+| `primary` | **QAOA, route A (proposed)** | 0.0 ± 0.0 | 0.0 ± 0.0 | 66.7 ± 0.0 |
+| `primary` | QAOA, route B | 0.0 ± 0.0 | 0.0 ± 0.0 | 66.7 ± 0.0 |
+| `primary` | Random, final-run shots | 0.0 ± 0.0 | 0.0 ± 0.0 | 77.8 ± 11.1 |
+| `primary` | Random, all shots | 0.0 ± 0.0 | 0.0 ± 0.0 | 66.7 ± 0.0 |
+| `median_band` | Distance planner (exact) | 25.0 | 11.1 | 44.4 |
+| `median_band` | Exact control, predicted costs | 25.0 | 11.1 | 66.7 |
+| `median_band` | **QAOA, route A (proposed)** | 25.0 ± 0.0 | 11.1 ± 0.0 | 66.7 ± 0.0 |
+| `median_band` | QAOA, route B | 33.3 ± 14.4 | 14.8 ± 6.4 | 70.4 ± 6.4 |
+| `median_band` | Random, final-run shots | 8.3 ± 14.4 | 3.7 ± 6.4 | 59.3 ± 6.4 |
+| `median_band` | Random, all shots | 25.0 ± 0.0 | 11.1 ± 0.0 | 66.7 ± 0.0 |
+| `median_all_moving` | Distance planner (exact) | 100.0 | 11.1 | 77.8 |
+| `median_all_moving` | Exact control, predicted costs | 0.0 | 0.0 | 77.8 |
+| `median_all_moving` | **QAOA, route A (proposed)** | 0.0 ± 0.0 | 0.0 ± 0.0 | 77.8 ± 0.0 |
+| `median_all_moving` | QAOA, route B | 33.3 ± 57.7 | 3.7 ± 6.4 | 81.5 ± 6.4 |
+| `median_all_moving` | Random, final-run shots | 0.0 ± 0.0 | 0.0 ± 0.0 | 85.2 ± 6.4 |
+| `median_all_moving` | Random, all shots | 0.0 ± 0.0 | 0.0 ± 0.0 | 77.8 ± 0.0 |
+
+Table 10.A. Score R, formula (3), 0 to 100. Seeded planners: mean ± sample std over seeds 11, 23, 37. `primary` counts the missions where a reference optimum exists (M = 1 for `primary`, 4 for `median_band`, 1 for `median_all_moving`); the two `ours_` rules are our own sensitivities over M = 9. `ours_correct_no_route_r1` gives r = 1 for returning nothing on an infeasible mission, so it rewards silence. Constructed scenarios, not real geographic paths.
+<!-- END SUMMARY score -->
+
+With the primary reference only one mission has a reference optimum, so the primary R rests on that single mission. It leaves out the other missions, although the brief says that M includes all official missions (Section 9.6).
+
 <!-- BEGIN NUMBERS score -->
 | Reference | Configuration | Seed | primary | ours_infeasible_r0 | ours_correct_no_route_r1 |
 |---|---:|---:|---:|---:|---:|
@@ -300,6 +347,10 @@ Table 10.8. Score R, formula (3). `primary` counts the missions where a referenc
 <!-- END NUMBERS score -->
 
 ## 10.6 Savings (positive = the compared route is cheaper)
+
+<!-- BEGIN SUMMARY savings -->
+**Matched missions: n = 0** for both pairs (`simple_reference` to `proposed` and `simple_reference` to `classical_control`), for every seed and all three reference variants. A mission counts only if both routes are returned and valid under reference, and no mission met this. Savings are therefore **not defined**, which is not the same as zero. Sign convention: positive would mean that the compared route is cheaper than the distance planner's route.
+<!-- END SUMMARY savings -->
 
 <!-- BEGIN NUMBERS savings_summary -->
 | Reference | Kind | Pair | Seed | Missions | Matched (n) | Mean, savings_percent_positive_means_compared_route_cheaper |
@@ -367,6 +418,17 @@ Table 10.10. Savings, formula (2), on matched valid missions. Primary reference,
 <!-- END NUMBERS savings -->
 
 ## 10.7 Optimality gap, not savings (positive = QAOA dearer)
+
+<!-- BEGIN SUMMARY gap -->
+| Routes priced with | Matched missions per seed | Missions | Gap %, mean ± std over seeds |
+|---|---:|---:|---:|
+| predicted costs | 2 | 9 | 0.00 ± 0.00 |
+| reference `primary` | 0 | 9 | not defined |
+| reference `median_band` | 1 | 9 | 0.00 ± 0.00 |
+| reference `median_all_moving` | 0 | 9 | not defined |
+
+Table 10.B. Optimality gap from the exact classical control to QAOA route A on identical predicted costs. This is NOT a saving. Sign: positive = QAOA dearer. Under a reference, a mission is matched only if both routes are valid under it.
+<!-- END SUMMARY gap -->
 
 <!-- BEGIN NUMBERS gap_summary -->
 | Reference | Kind | Pair | Seed | Missions | Matched (n) | Mean, gap_percent_positive_means_QAOA_dearer |
@@ -452,7 +514,21 @@ Table 10.11. Optimality gap from the exact classical control to QAOA on identica
 Table 10.12. Optimality gap from the exact classical control to QAOA on identical predicted costs. This is NOT a saving. Primary reference and predicted costs. Sign: positive = QAOA dearer than the exact route.
 <!-- END NUMBERS gap -->
 
+A gap of zero under predicted costs means that QAOA returned a route as cheap as the exact one on the matched missions. It says nothing about the missions where no route was returned, and random strings reach the same result with enough shots (Table 10.C).
+
 ## 10.8 Planner scores under predicted costs
+
+<!-- BEGIN SUMMARY versus_random -->
+| Planner (predicted costs) | 2 missions with a route: route returned | cheapest route returned | 7 missions without: correctly none |
+|---|---:|---:|---:|
+| Exact control, predicted costs | 2 of 2 | 2 of 2 | 7 of 7 |
+| **QAOA, route A (proposed)** | 6 of 6 | 6 of 6 | 21 of 21 |
+| QAOA, route B | 6 of 6 | 5 of 6 | 21 of 21 |
+| Random, final-run shots | 3 of 6 | 3 of 6 | 21 of 21 |
+| Random, all shots | 6 of 6 | 6 of 6 | 21 of 21 |
+
+Table 10.C. Planner behaviour under predicted costs, counted in runs (one per mission, and per seed where the planner has seeds). A correct 'no route' is automatic: the decoder never accepts a route over budget, so random strings get it too. In the QAOA runs on the missions with a route, 161 of 24576 final shots were valid. Constructed scenarios, not real geographic paths.
+<!-- END SUMMARY versus_random -->
 
 <!-- BEGIN NUMBERS planner_feasible -->
 | Mission | Configuration | Seed | Status | Optimum | gap_percent_positive_means_dearer_than_exact | Correct |
@@ -587,6 +663,25 @@ Table 10.14. Planner scores on missions infeasible under PREDICTED costs. Correc
 
 ## 10.9 Prediction errors
 
+<!-- BEGIN SUMMARY errors -->
+| Segments | Terrain | n | MAE mean | MAE distance | MAE forest_td | RMSE mean | RMSE distance | RMSE forest_td |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| all | all terrains | 174 | 41.87 | 41.00 | 24.55 ± 0.10 | 60.69 | 55.84 | 37.42 ± 0.13 |
+| all | ASPHALT | 33 | 38.78 | 36.73 | 24.30 ± 0.17 | 54.86 | 49.57 | 29.60 ± 0.07 |
+| all | FLOORING | 51 | 22.79 | 21.60 | 11.69 ± 0.06 | 28.30 | 26.80 | 18.67 ± 0.15 |
+| all | ICE | 33 | 16.41 | 22.65 | 5.31 ± 0.10 | 17.54 | 23.34 | 6.63 ± 0.12 |
+| all | SANDY_LOAM | 13 | 149.01 | 128.35 | 67.80 ± 0.89 | 154.48 | 133.51 | 71.74 ± 0.87 |
+| all | SNOW | 44 | 53.76 | 54.63 | 41.31 ± 0.28 | 64.00 | 63.08 | 54.06 ± 0.28 |
+| moving | all terrains | 147 | 29.52 | 30.80 | 16.19 ± 0.07 | 38.81 | 39.07 | 23.57 ± 0.07 |
+| moving | ASPHALT | 31 | 34.49 | 33.72 | 24.46 ± 0.18 | 49.57 | 46.22 | 29.84 ± 0.09 |
+| moving | FLOORING | 50 | 21.13 | 20.30 | 11.58 ± 0.08 | 24.35 | 24.12 | 18.70 ± 0.17 |
+| moving | ICE | 33 | 16.41 | 22.65 | 5.31 ± 0.10 | 17.54 | 23.34 | 6.63 ± 0.12 |
+| moving | SANDY_LOAM | 1 | 17.07 | 11.34 | 4.10 ± 0.49 | 17.07 | 11.34 | 4.10 ± 0.49 |
+| moving | SNOW | 32 | 51.75 | 53.41 | 26.99 ± 0.17 | 57.33 | 58.88 | 33.13 ± 0.15 |
+
+Table 10.D. Errors on TEST segments in presumed A·s per 10 s segment. `all` is the official set, `moving` is shown beside it. `forest_td`: mean ± sample std over seeds 11, 23, 37; the two baselines do not depend on the seed.
+<!-- END SUMMARY errors -->
+
 <!-- BEGIN NUMBERS errors -->
 | Model | Segments | Terrain | n | MAE A·s | RMSE A·s |
 |---|---:|---:|---:|---:|---:|
@@ -670,6 +765,23 @@ Figure 10.2. Predicted against reference route cost, test missions (constructed 
 
 ## 10.10 Quantum resources and times
 
+<!-- BEGIN SUMMARY circuit -->
+| Quantity | Value |
+|---|---:|
+| QAOA runs (9 missions x 3 seeds) | 27 |
+| Qubits | 12 to 13 |
+| QAOA repetitions | 2 |
+| Transpiled circuit depth | 73 to 100 |
+| Two-qubit gates | 92 to 128 |
+| Optimizer evaluations per run | 36 to 67 |
+| Shots per circuit execution | 4096 |
+| Shots per run, all executions | 151552 to 278528 |
+| QAOA run time s: mean; range; total | 12.6; 8.1 to 17.8; 340 |
+| Exact classical planning time s: mean | 0.00017 |
+
+Table 10.E. Circuit cost and time of the test runs, noiseless statevector simulation (Qiskit StatevectorSampler), on Intel(R) Core(TM) i3-7020U CPU @ 2.30GHz with 7.7 GB memory. Times differ between runs. Per mission: Table 7.3; per run: Table 10.18.
+<!-- END SUMMARY circuit -->
+
 <!-- BEGIN NUMBERS qaoa -->
 | Mission | Seed | Qubits | Depth | Two-qubit gates | Optimizer evaluations | Circuit executions | Shots each | Valid final shots | Shots on the predicted optimum | Run time s |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -723,6 +835,10 @@ Table 10.20. Training time of the predictors (once per seed).
 <!-- END NUMBERS timing -->
 
 ## 10.11 Dependence on the sandy loam reference
+
+<!-- BEGIN SUMMARY sandy -->
+The primary sandy loam reference rate rests on **1 test segment from 1 recording** and is flagged WEAK. It enters the status of 9 of 9 missions (they have a sandy loam edge that may be used), and 26 of 26 returned routes (all planners and seeds) use a sandy loam edge. No reference optimum uses one. Both sensitivities use the same single segment, so they do not check it.
+<!-- END SUMMARY sandy -->
 
 <!-- BEGIN NUMBERS sandy -->
 The primary sandy loam reference rests on 1 segment(s) from 1 recording(s).
