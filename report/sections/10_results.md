@@ -260,7 +260,7 @@ Table 10.7. Valid missions over all missions and each violation type, primary re
 
 <!-- BEGIN SUMMARY score -->
 | Reference | Planner | R, `primary` | R, `ours_infeasible_r0` | R, `ours_correct_no_route_r1` |
-|---|---:|---:|---:|---:|
+|---|---|---:|---:|---:|
 | `primary` | Distance planner (exact) | 0.0 | 0.0 | 55.6 |
 | `primary` | Exact control, predicted costs | 0.0 | 0.0 | 66.7 |
 | `primary` | **QAOA, route A (proposed)** | 0.0 ± 0.0 | 0.0 ± 0.0 | 66.7 ± 0.0 |
@@ -665,7 +665,7 @@ Table 10.14. Planner scores on missions infeasible under PREDICTED costs. Correc
 
 <!-- BEGIN SUMMARY errors -->
 | Segments | Terrain | n | MAE mean | MAE distance | MAE forest_td | RMSE mean | RMSE distance | RMSE forest_td |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---|---:|---:|---:|---:|---:|---:|---:|
 | all | all terrains | 174 | 41.87 | 41.00 | 24.55 ± 0.10 | 60.69 | 55.84 | 37.42 ± 0.13 |
 | all | ASPHALT | 33 | 38.78 | 36.73 | 24.30 ± 0.17 | 54.86 | 49.57 | 29.60 ± 0.07 |
 | all | FLOORING | 51 | 22.79 | 21.60 | 11.69 ± 0.06 | 28.30 | 26.80 | 18.67 ± 0.15 |
@@ -767,7 +767,7 @@ Figure 10.2. Predicted against reference route cost, test missions (constructed 
 
 <!-- BEGIN SUMMARY circuit -->
 | Quantity | Value |
-|---|---:|
+|---|---|
 | QAOA runs (9 missions x 3 seeds) | 27 |
 | Qubits | 12 to 13 |
 | QAOA repetitions | 2 |

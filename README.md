@@ -105,7 +105,31 @@ To check that everything above, and the 12 frozen validation QAOA runs, can be r
 
 Planner: frozen at commit `4fba9b0` (Nov 27, 2026), named at the top of `configs/qaoa.yaml`. Settings from before the freeze are kept in `configs/qaoa_pre_freeze.yaml`.
 
-Predictor, final commit and configuration hashes: TBD.
+<!-- BEGIN REPRO frozen -->
+| Commit | What it fixed |
+|---|---|
+| [`4ab5899`](https://github.com/Raven-V1/qff2026-quantamrp/commit/4ab5899) | Recording-level split (`manifests/split.csv`) |
+| [`4fba9b0`](https://github.com/Raven-V1/qff2026-quantamrp/commit/4fba9b0) | QAOA planner and its settings |
+| [`42b8583`](https://github.com/Raven-V1/qff2026-quantamrp/commit/42b8583) | Cost predictor `forest_td` |
+| [`c36802d`](https://github.com/Raven-V1/qff2026-quantamrp/commit/c36802d) | Evaluator definition approved |
+| [`c0f3bd1`](https://github.com/Raven-V1/qff2026-quantamrp/commit/c0f3bd1) | **Freeze** of evaluator, planning, plot and report code |
+| [`92ed045`](https://github.com/Raven-V1/qff2026-quantamrp/commit/92ed045) | Test routes (before any reference cost) |
+| [`922fcad`](https://github.com/Raven-V1/qff2026-quantamrp/commit/922fcad) | Test reference rates |
+| [`f457919`](https://github.com/Raven-V1/qff2026-quantamrp/commit/f457919) | Test scores, errors and figures |
+| [`31d5cb8`](https://github.com/Raven-V1/qff2026-quantamrp/commit/31d5cb8) | Evidence: `run_all.sh` and the repetition check |
+
+| File | SHA-256 |
+|---|---|
+| `configs/seeds.yaml` | `9fb753f43fdfb40d36e462f664b67495bea75bb1b31066cc3b3c1eca70a84a2d` |
+| `configs/mission_split.yaml` | `e6cdc0269f192af9c5d546a349745a73d2baa180025065ec9717cda690b8b6c9` |
+| `configs/qaoa.yaml` | `f5489b333e67a9c14f00d6ea9b21aad88316179e64d97736cd1b07c1f4c513c8` |
+| `configs/predictor.yaml` | `24175485c640f7e2fc26e3b6fb9ab49e18d5e3a83b206d9896c0362fed6775b9` |
+| `configs/evaluator.yaml` | `1a48faa8ef91772cee6e28a562eaef9cc6321f3dd31ada1291e592323d38bd58` |
+| `configs/data.yaml` | `00934fa5ff8f64e2eb62713bb7ae293c4a12e9aa9e4bfe328c365b62d9764d30` |
+| `configs/grids.yaml` | `2b18f877559dccf1fad1b884ca7873965f2be780fdad14ba89d366ff51b457b1` |
+| `manifests/split.csv` | `db37301e3b4b29f314bb65c99f09d251d8ec135f474cff24d8e266290464165a` |
+| `manifests/borealtc_files.csv` | `06571f2a4ea7dc14cff53d94e6ce861b1a885b6a16baf97af6a60cbf240ea774` |
+<!-- END REPRO frozen -->
 
 ## Report and video
 

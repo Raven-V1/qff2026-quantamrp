@@ -9,7 +9,7 @@ We use **BorealTC**, recorded with a Husky A200 wheeled ground robot by the Bore
 - Repository: https://github.com/norlab-ulaval/BorealTC
 - Official challenge subset: branch `python`, folder `data/borealtc`. The separate Vulpi collection is not used.
 - Version: the commit in Table 3.1, also stored in `manifests/borealtc_commit.txt`.
-- License: the challenge brief cites the repository's **MIT License**, Copyright (c) 2024 the BorealTC authors. The README inside `data/borealtc` states **CC0 1.0 Universal** for the dataset. We credit both. The MIT copyright and license notice must accompany the submission (to be added when it is packaged).
+- License: the challenge brief cites the repository's **MIT License**, Copyright (c) 2024 the BorealTC authors. The README inside `data/borealtc` states **CC0 1.0 Universal** for the dataset. We credit both. The MIT copyright and license notice is in `THIRD_PARTY_NOTICES.md`.
 - Citation: D. LaRocque, W. Guimont-Martin, D.-A. Duclos, P. Giguère, F. Pomerleau, "Proprioception Is All You Need: Terrain Classification for Boreal Forests", IROS 2024. DOI: 10.1109/IROS58592.2024.10801407.
 
 The raw data are not copied into our repository. `manifests/borealtc_files.csv` records the size, row count and SHA-256 fingerprint of every file we read, so anyone can confirm they have the same files.

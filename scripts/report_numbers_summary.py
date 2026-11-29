@@ -17,6 +17,7 @@ file belong to the frozen script scripts/report_numbers_test.py.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -25,7 +26,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from report_numbers import md_table, require  # noqa: E402
+from report_numbers import md_table as plain_table, require  # noqa: E402
 
 TEST = ROOT / "results/test"
 SECTION = ROOT / "report/sections/10_results.md"
@@ -46,6 +47,19 @@ RULES = ["primary", "ours_infeasible_r0", "ours_correct_no_route_r1"]
 TERRAINS = ["ALL", "ASPHALT", "FLOORING", "ICE", "SANDY_LOAM", "SNOW"]
 MODELS = ["mean", "distance", "forest_td"]
 SCENARIOS = "Constructed scenarios, not real geographic paths."
+
+
+# a cell that reads as a number: 12, 0.5 ± 0.1, 6 of 6, 12 to 13, not defined
+NUMERIC = re.compile(r"^(-?\d[\d.]*( (±|of|to) -?\d[\d.]*)?|not defined)$")
+
+
+def md_table(header: list[str], rows: list[list]) -> str:
+    """Numbers aligned to the right, columns that hold words to the left."""
+    lines = plain_table(header, rows).split("\n")
+    marks = ["---:" if i and all(NUMERIC.match(str(row[i])) for row in rows) else "---"
+             for i in range(len(header))]
+    lines[1] = "|" + "|".join(marks) + "|"  # line 1 sets the alignment of each column
+    return "\n".join(lines)
 
 
 def read(name: str) -> pd.DataFrame:

@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import html
 import re
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import unquote
@@ -131,6 +132,16 @@ def missing_images(page: str) -> list[str]:
     return sorted({s for s in sources if not (BUILD / unquote(s)).is_file()})
 
 
+def report_commit() -> str:
+    """The commit the PDF is built from, for section 12. Untracked files are ignored."""
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                              check=True).stdout.strip()
+    dirty = git("status", "--porcelain", "--untracked-files=no")
+    return f"`{git('rev-parse', '--short', 'HEAD')}`" + (
+        " with uncommitted changes" if dirty else "")
+
+
 def main() -> None:
     files = sorted(SECTIONS.glob("*.md"))
     if not files:
@@ -139,9 +150,10 @@ def main() -> None:
     for old in (BUILD / "math").glob("*.svg"):
         old.unlink()
     appendix.write()
+    commit = report_commit()
     text = "\n\n".join(
         convert_math(appendix.strip(f.read_text(encoding="utf-8"), f.name), f.stem[:2])
-        for f in files)
+        for f in files).replace("REPORT_COMMIT", commit)
 
     metadata = [f"--metadata=title:{TITLE}", f"--metadata=subtitle:{SUBTITLE}",
                 "--metadata=lang:en", *(f"--metadata=author:{line}" for line in TITLE_LINES)]
