@@ -116,6 +116,8 @@ Table 12.3. Fingerprints of the configuration and manifest files. Where the test
 Table 12.4. Changes of the last preparation step, made before any test output existed.
 <!-- END REPRO before_freeze -->
 
+**A setting to disclose, not a change:** the moving threshold of 0.5 m (`2358b75`, November 27, 14:14 CST) was set once, without a recorded reason for the number, after an exploratory check on all recordings, test recordings included, and was never changed. Predictions, budgets, routes and both sets of prediction errors depend on it; the primary reference rates do not (full statement in Section 4.2).
+
 ## 12.6 Changes after results
 
 **No frozen code, model, configuration or result was changed after any test result was seen**, and nothing was tuned or scored again because of one. The one edit to a frozen file after the freeze commit, the hash block added to `configs/evaluator.yaml` (`56147ad`), was made before the test runs. What changed afterwards is the report, its tooling and the README:
