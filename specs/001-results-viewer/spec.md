@@ -8,6 +8,14 @@
 
 **Input**: User description: "A public, read-only website that shows the frozen QuantaMRP results (Challenge 1, Rover Energy): the test missions, the routes each planner returned, the prediction errors and the honest negative result, with the report available, so the project can be shown as a portfolio piece and used as the demo in the video. This is stage 8c of the hackathon plan, postponed before the deadline."
 
+## Clarifications
+
+### Session 2026-12-01
+
+- Q: Where will the project video be hosted? → A: YouTube, unlisted (FR-016).
+- Q: Should the site carry the Belvenar Analytics brand? → A: Yes, the Belvenar name and visual style (FR-017).
+- Q: The 7 committed run logs show the Linux username in a home path. → A: Keep them as they are; evidence stays untouched. FR-015 applies to the built site, which does not include the logs.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Visitors: (a) a recruiter or reviewer with basic programming knowledge and no quantum background, who has a few minutes; (b) a technical reader who wants to check a specific number against the repository. The video uses the viewer as its live demo.
@@ -116,8 +124,8 @@ A visitor follows mission `grid3x3_s11_m1` step by step, shown apart from the te
 - **FR-013**: The viewer MUST disclose AI assistance and credit the BorealTC dataset and the main libraries, with licenses.
 - **FR-014**: The site content MUST be rebuilt from the repository by one command, and two builds of the same commit MUST be identical.
 - **FR-015**: The site MUST contain no personal paths, secrets or raw BorealTC data.
-- **FR-016**: The viewer MUST link to the project video once it exists. [NEEDS CLARIFICATION: where will the video be hosted? (a) YouTube unlisted, (b) a file inside the site, (c) somewhere else]
-- **FR-017**: The site MUST carry the project name QuantaMRP and the author's name. [NEEDS CLARIFICATION: should the site also carry the Belvenar Analytics brand (name and visual style), or stay a plain QuantaMRP project page?]
+- **FR-016**: The viewer MUST link to the project video once it exists. The video is hosted on YouTube as unlisted and MUST play for a visitor who is signed out; the video file itself is not part of the site.
+- **FR-017**: The site MUST carry the project name QuantaMRP, the author's name and the Belvenar Analytics name, and MUST follow the Belvenar visual design system (dark default, restrained accent colors, consistent type).
 
 ### Key Entities
 
