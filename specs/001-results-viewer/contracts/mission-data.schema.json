@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QuantaMRP mission data exported for the viewer",
+  "type": "object",
+  "required": ["mission", "mission_set", "note", "source_commit", "budget", "references", "graph", "results"],
+  "properties": {
+    "mission": {"type": "string"},
+    "mission_set": {"enum": ["test", "validation"]},
+    "note": {"const": "Constructed scenario, not a real geographic path"},
+    "source_commit": {"const": "f457919"},
+    "budget": {
+      "type": "object",
+      "required": ["usable_budget_As", "time_limit_s", "source"],
+      "properties": {
+        "usable_budget_As": {"type": "number"},
+        "time_limit_s": {"type": "number"},
+        "source": {"type": "string"}
+      }
+    },
+    "references": {
+      "type": "object",
+      "description": "Keyed by reference name: primary, median_band, median_all_moving",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "optimum_route", "optimum_cost_As", "weak_terrains", "source"],
+        "properties": {
+          "status": {"enum": ["reference_feasible", "reference_infeasible", "not_scorable"]},
+          "optimum_route": {"type": ["array", "null"], "items": {"type": "string"}},
+          "optimum_cost_As": {"type": ["number", "null"]},
+          "weak_terrains": {"type": "array", "items": {"type": "string"}},
+          "source": {"type": "string"}
+        }
+      }
+    },
+    "graph": {
+      "type": "object",
+      "required": ["nodes", "edges", "source"],
+      "properties": {
+        "nodes": {"type": "array", "items": {"type": "object", "required": ["id", "x", "y", "role"]}},
+        "edges": {"type": "array", "items": {"type": "object", "required": ["from", "to", "terrain", "length_m", "blocked"]}},
+        "source": {"type": "string"}
+      }
+    },
+    "results": {
+      "type": "array",
+      "description": "One item per row of judged_routes.csv for this mission",
+      "items": {
+        "type": "object",
+        "required": ["reference", "configuration", "seed", "status", "node_sequence", "predicted_cost_As", "reference_cost_As", "distance_m", "duration_s", "valid_planner", "valid_reference", "violations", "source"],
+        "properties": {
+          "reference": {"type": "string"},
+          "configuration": {"type": "string"},
+          "seed": {"type": "string", "description": "11, 23, 37 or deterministic"},
+          "status": {"type": "string"},
+          "node_sequence": {"type": ["array", "null"], "items": {"type": "string"}},
+          "predicted_cost_As": {"type": ["number", "null"]},
+          "reference_cost_As": {"type": ["number", "null"]},
+          "distance_m": {"type": ["number", "null"]},
+          "duration_s": {"type": ["number", "null"]},
+          "valid_planner": {"type": "boolean"},
+          "valid_reference": {"type": "boolean"},
+          "violations": {"type": "array", "items": {"type": "string"}},
+          "source": {"type": "string"}
+        }
+      }
+    }
+  }
+}
