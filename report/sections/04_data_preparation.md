@@ -1,6 +1,6 @@
 # 4. Data preparation
 
-> Draft. This section follows the data from the BorealTC files to labelled segments, the frozen split and the missions. Section 3 defines the data and the target; here we give the implementation and the record of decisions. The cost proxy, split, route graphs and budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. Tables are written by `scripts/report_numbers_setup.py`; do not edit text between the markers by hand.
+> This section follows the data from the BorealTC files to labelled segments, the frozen split and the missions. Section 3 defines the data and the target; here we give the implementation and the record of decisions. The cost proxy, split, route graphs and budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. Tables are written by `scripts/report_numbers_setup.py`; do not edit text between the markers by hand.
 
 ## 4.1 Source data and fingerprints
 

@@ -1,6 +1,6 @@
 # 12. Reproduction and attribution
 
-> Draft. How to repeat the work, what was repeated, what changed and when, and who and what contributed. Tables between markers are written by `scripts/report_numbers_repro.py`. The route graphs are constructed scenarios, not real geographic paths.
+> How to repeat the work, what was repeated, what changed and when, and who and what contributed. Tables between markers are written by `scripts/report_numbers_repro.py`. The route graphs are constructed scenarios, not real geographic paths.
 
 ## 12.1 Commands
 

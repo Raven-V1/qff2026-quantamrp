@@ -1,6 +1,6 @@
 # 11. Discussion
 
-> Draft. Our reading of the results of Section 10. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy.
+> Our reading of the results of Section 10. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy.
 
 ## 11.1 The main result
 

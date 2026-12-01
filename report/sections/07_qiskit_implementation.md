@@ -1,6 +1,6 @@
 # 7. Qiskit implementation
 
-> Draft. How the formulation of Section 6 runs in code, what it costs, and how a run can be traced and repeated. The planner is frozen at commit `4fba9b0`. The route graphs are constructed scenarios, not real geographic paths. Nothing here is evidence of a quantum advantage. Tables and the code excerpt are written by `scripts/report_numbers_setup.py`.
+> How the formulation of Section 6 runs in code, what it costs, and how a run can be traced and repeated. The planner is frozen at commit `4fba9b0`. The route graphs are constructed scenarios, not real geographic paths. Nothing here is evidence of a quantum advantage. Tables and the code excerpt are written by `scripts/report_numbers_setup.py`.
 
 ## 7.1 Software
 

@@ -1,6 +1,6 @@
 # 1. Problem and mission
 
-> Draft. The organizers confirmed on Discord (November 27, 2026) that there is no common Challenge 1 benchmark package; its mention in the challenge brief was an oversight. The cost proxy, data split, route scenarios, missions and checks described in this report are therefore **our own design, documented**.
+> The organizers confirmed on Discord (November 27, 2026) that there is no common Challenge 1 benchmark package; its mention in the challenge brief was an oversight. The cost proxy, data split, route scenarios, missions and checks described in this report are therefore **our own design, documented**.
 
 ## 1.1 The rover task
 

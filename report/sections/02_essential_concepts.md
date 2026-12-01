@@ -1,6 +1,6 @@
 # 2. Essential concepts
 
-> Draft. Written for a reader who knows basic programming but has not studied quantum computing. The test runs and their results are in Section 10.
+> Written for a reader who knows basic programming but has not studied quantum computing. The test runs and their results are in Section 10.
 
 ## 2.1 Learning a cost
 

@@ -1,6 +1,6 @@
 # 8. Worked example
 
-> Draft. Mission `grid3x3_s11_m1` is a VALIDATION mission, used during development; it is shown apart from the test results. It was chosen after the validation development tables had been seen. Its reference rates are the stage 9 rates (Table 10.1). The route graph is a constructed scenario, not a real geographic path. Costs are a charge proxy in presumed A·s, not energy. Tables 8.1 to 8.4 are written by `scripts/report_numbers_test.py` and the tables with letters by `scripts/report_numbers_setup.py`.
+> Mission `grid3x3_s11_m1` is a VALIDATION mission, used during development; it is shown apart from the test results. It was chosen after the validation development tables had been seen. Its reference rates are the stage 9 rates (Table 10.1). The route graph is a constructed scenario, not a real geographic path. Costs are a charge proxy in presumed A·s, not energy. Tables 8.1 to 8.4 are written by `scripts/report_numbers_test.py` and the tables with letters by `scripts/report_numbers_setup.py`.
 
 The main point of this example: **a route that is within the budget under predicted costs need not be within it under reference costs.**
 

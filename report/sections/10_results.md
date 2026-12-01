@@ -1,6 +1,6 @@
 # 10. Results on the test missions
 
-> Draft. Numbered tables are written by `scripts/report_numbers_test.py` and lettered tables and the summary sentences by `scripts/report_numbers_summary.py`, both from `results/test/`; do not edit text between the markers by hand. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy. The test protocol is in Section 9.
+> Numbered tables are written by `scripts/report_numbers_test.py` and lettered tables and the summary sentences by `scripts/report_numbers_summary.py`, both from `results/test/`; do not edit text between the markers by hand. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy. The test protocol is in Section 9.
 
 The per-seed and per-sensitivity tables of this section are not in the PDF. They are in the file `report/appendix_tables.md` of our repository: <https://github.com/Raven-V1/qff2026-quantamrp/blob/main/report/appendix_tables.md>.
 

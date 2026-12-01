@@ -4,7 +4,7 @@
 
 Terrain traversal-cost prediction from the BorealTC robot dataset, connected to a Qiskit QAOA route optimizer, compared with classical references on identical missions. The organizers confirmed on Nov 27, 2026 that there is no common benchmark package, so the route scenarios and the cost proxy are our own design, documented. The route graphs are constructed scenarios, not real geographic paths.
 
-> Status: code, results and report are in place. Open items are marked TODO(Carlos). Submission deadline: Mon Nov 30, 2026, 8:00 AM CST.
+> Status (Dec 1, 2026): code, results and report are complete and frozen. The hackathon deadline (Mon Nov 30, 2026, 8:00 AM CST) passed without a submission. Open items: the video, a static results viewer, and making the repository public. Open items are marked TODO.
 
 ## Team
 
@@ -124,7 +124,7 @@ To check that everything above, and the 12 frozen validation QAOA runs, can be r
 
 ## Frozen version
 
-Final version: the commit printed in section 12.4 of the submitted PDF. TODO(Carlos): tag that commit after the video link is in.
+Final version: the commit printed in section 12.4 of the submitted PDF. TODO: tag that commit after the video link is in.
 
 Official seeds: 11, 23, 37.
 
@@ -162,7 +162,7 @@ Predictor: `forest_td`, frozen at `42b8583` (`configs/predictor.yaml`). Evaluato
 
 - Report: `QuantaMRP_Challenge01_report.pdf`. It is not stored in git: build it (below) into `report/build/`; the same file goes into the submission folder.
 - Tables left out of the PDF: `report/appendix_tables.md`.
-- Video: VIDEO_URL (TODO(Carlos): record, upload, and test that it plays without sign-in).
+- Video: VIDEO_URL (TODO: a narrated screen recording with a demo of one mission, made with AI assistance; Carlos does not appear on camera, so it does not meet the challenge's on-camera rule. Test that it plays without sign-in).
 
 Report commands (they read saved files only; none of them scores anything again):
 

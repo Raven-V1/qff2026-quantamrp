@@ -1,6 +1,6 @@
 # 5. Predictive model
 
-> Draft. The predictor is frozen (`configs/predictor.yaml`). Every score in 5.1 to 5.10 comes from **training and validation** recordings, written before any test segment was scored. The test errors, computed afterwards on the frozen model, are in 5.11. The cost proxy, the conversion to edge costs, the selection rule, the missions and their budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. All result numbers inside the tables and the generated paragraphs are written by `scripts/report_numbers_predictor.py` from files in the repository.
+> The predictor is frozen (`configs/predictor.yaml`). Every score in 5.1 to 5.10 comes from **training and validation** recordings, written before any test segment was scored. The test errors, computed afterwards on the frozen model, are in 5.11. The cost proxy, the conversion to edge costs, the selection rule, the missions and their budgets are **our own design, documented**. The route graphs are constructed scenarios, not real geographic paths. All result numbers inside the tables and the generated paragraphs are written by `scripts/report_numbers_predictor.py` from files in the repository.
 
 ## 5.1 Inputs and output
 

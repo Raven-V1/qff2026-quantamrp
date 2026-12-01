@@ -1,6 +1,6 @@
 # 6. Routing formulation
 
-> Draft. The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The planner results quoted in this section come from **validation missions with interim edge costs**, produced before the cost predictor was frozen (Section 5). The planner was later run with the frozen predicted costs on the test missions; those results are in Section 10, and none are given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
+> The route optimizer described here is implemented (`src/qff/`) and its settings are frozen at commit `4fba9b0` (Nov 27, 2026). The planner results quoted in this section come from **validation missions with interim edge costs**, produced before the cost predictor was frozen (Section 5). The planner was later run with the frozen predicted costs on the test missions; those results are in Section 10, and none are given here. The graphs, missions and cost proxy are **our own design, documented**; the graphs are constructed scenarios, not real geographic paths.
 
 ## 6.1 From predictions to a route
 

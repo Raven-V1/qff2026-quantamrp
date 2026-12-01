@@ -1,6 +1,6 @@
 # 9. Experimental design
 
-> Draft. How the test comparison was set up, fixed before the test runs. Results are in Section 10 and none are given here. The definitions are **our own design, documented** in `configs/evaluator.yaml`, because there is no common evaluator. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy. Tables and lists between markers are written by `scripts/report_numbers_setup.py`.
+> How the test comparison was set up, fixed before the test runs. Results are in Section 10 and none are given here. The definitions are **our own design, documented** in `configs/evaluator.yaml`, because there is no common evaluator. The route graphs are constructed scenarios, not real geographic paths. Costs are a charge proxy in presumed A·s, not energy. Tables and lists between markers are written by `scripts/report_numbers_setup.py`.
 
 ## 9.1 Order of work
 
