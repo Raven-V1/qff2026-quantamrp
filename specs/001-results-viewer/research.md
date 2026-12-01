@@ -33,6 +33,10 @@ All decisions made 2026-12-01. No open NEEDS CLARIFICATION items.
   (embedded timestamps); with `SOURCE_DATE_EPOCH=1764633600`, two builds were byte-identical
   (39 pages, 0.8 MB).
 - **Alternatives considered**: leaving the PDF out of the determinism check (weakens SC-005).
+- **Update 2026-12-01**: the timestamp and the commit printed in report section 12 are now taken
+  from the last commit that changed an input of the PDF (`PDF_INPUTS` in `scripts/build_pdf.py`),
+  not from HEAD. Otherwise committing the built `site/` changed HEAD and therefore the PDF, so a
+  rebuild never matched the committed site.
 
 ## R4. Colors and contrast
 

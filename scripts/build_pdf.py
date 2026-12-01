@@ -23,6 +23,7 @@ report/build/ is not stored in git.
 from __future__ import annotations
 
 import html
+import os
 import re
 import subprocess
 import sys
@@ -136,14 +137,28 @@ def missing_images(page: str) -> list[str]:
     return sorted({s for s in sources if not (BUILD / unquote(s)).is_file()})
 
 
+# Everything the PDF is made from. The PDF names the last commit that changed one of these,
+# and takes its timestamp from that commit, so commits that change other files (such as
+# the built results viewer in site/) leave the PDF byte-identical.
+PDF_INPUTS = ["report", "scripts/build_pdf.py", "scripts/mathsvg.py", "scripts/appendix.py",
+              "site_src/video_url.txt"]
+
+
+def git(*args: str) -> str:
+    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
+                          check=True).stdout.strip()
+
+
 def report_commit() -> str:
-    """The commit the PDF is built from, for section 12. Untracked files are ignored."""
-    def git(*args: str) -> str:
-        return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True,
-                              check=True).stdout.strip()
-    dirty = git("status", "--porcelain", "--untracked-files=no")
-    return f"`{git('rev-parse', '--short', 'HEAD')}`" + (
-        " with uncommitted changes" if dirty else "")
+    """The last commit that changed a PDF input, for section 12. Untracked files are ignored."""
+    dirty = git("status", "--porcelain", "--untracked-files=no", "--", *PDF_INPUTS)
+    commit = git("log", "-1", "--format=%h", "--", *PDF_INPUTS)
+    return f"`{commit}`" + (" with uncommitted changes" if dirty else "")
+
+
+def input_timestamp() -> str:
+    """Unix time of that commit. WeasyPrint writes it instead of "now" (SOURCE_DATE_EPOCH)."""
+    return git("log", "-1", "--format=%ct", "--", *PDF_INPUTS)
 
 
 def main() -> None:
@@ -154,6 +169,8 @@ def main() -> None:
     for old in (BUILD / "math").glob("*.svg"):
         old.unlink()
     appendix.write()
+    # A fixed timestamp makes two builds byte-identical (research.md R3 of the viewer spec).
+    os.environ.setdefault("SOURCE_DATE_EPOCH", input_timestamp())
     commit = report_commit()
     text = "\n\n".join(
         convert_math(appendix.strip(f.read_text(encoding="utf-8"), f.name), f.stem[:2])
