@@ -1,6 +1,6 @@
 # Project video: how it was made
 
-`QuantaMRP_Challenge01_video.mp4` (about 3 min 30 s, 1920 x 1080, 30 fps) is a narrated screen recording
+`QuantaMRP_Challenge01_video.mp4` (about 3 min 50 s, 1920 x 1080, 30 fps) is a narrated screen recording
 of the results viewer, made with AI assistance (Claude, Anthropic). Carlos does not appear on camera. The
 video file itself is not stored in this repository; it is published on YouTube (link in the README once
 uploaded).

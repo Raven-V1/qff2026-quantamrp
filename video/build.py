@@ -19,7 +19,7 @@ SHOTS, AUD, CAP, OUT = V / "shots", V / "audio", V / "captions", V / "scenes"
 for d in (AUD, CAP, OUT):
     d.mkdir(exist_ok=True)
 W, H, FPS = 1920, 1080, 30
-PAD_BEFORE, PAD_AFTER = 0.6, 0.9
+PAD_BEFORE, PAD_AFTER = 0.7, 1.2
 FONT = "/tmp/vid/fonts/IBMPlexSans-Regular-Latin1.ttf"
 BOLD = "/tmp/vid/fonts/IBMPlexSans-Bold-Latin1.ttf"
 MONO = "/tmp/vid/fonts/IBMPlexMono-Regular-Latin1.ttf"
@@ -53,15 +53,15 @@ def caption_png(text, path):
     """Bottom caption band: Gray 100 at 85 % opacity, white Plex Sans, at most 3 lines."""
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    font = ImageFont.truetype(FONT, 38)
-    lines = textwrap.wrap(text, width=78)
-    line_h = 52
-    band_h = line_h * len(lines) + 44
-    top = H - band_h - 40
+    font = ImageFont.truetype(FONT, 36)
+    lines = textwrap.wrap(text, width=82)
+    line_h = 48
+    band_h = line_h * len(lines) + 40
+    top = H - band_h - 16
     draw.rectangle([120, top, W - 120, top + band_h], fill=(22, 22, 22, 218))
     for i, line in enumerate(lines):
         w = draw.textlength(line, font=font)
-        draw.text(((W - w) / 2, top + 22 + i * line_h), line, font=font, fill=(244, 244, 244, 255))
+        draw.text(((W - w) / 2, top + 18 + i * line_h), line, font=font, fill=(244, 244, 244, 255))
     img.save(path)
 
 
@@ -117,10 +117,79 @@ def card(kind, path):
     img.save(path, quality=95)
 
 
+MOVE_START, MOVE_TIME = 0.4, 2.6   # camera moves only at the start of a scene, then holds
+
+
 def ease(t_expr, dur):
-    """Smoothstep from 0 to 1 over the scene (after the pad), as an ffmpeg expression."""
-    u = f"clip(({t_expr}-{PAD_BEFORE})/({dur}-{PAD_BEFORE}-{PAD_AFTER}),0,1)"
+    """Smoothstep from 0 to 1 between MOVE_START and MOVE_START + MOVE_TIME, as an ffmpeg expression."""
+    u = f"clip(({t_expr}-{MOVE_START})/{MOVE_TIME},0,1)"
     return f"({u})*({u})*(3-2*({u}))"
+
+
+def smooth(t):
+    u = min(1.0, max(0.0, (t - MOVE_START) / MOVE_TIME))
+    return u * u * (3 - 2 * u)
+
+
+def fades(total):
+    """Fade in from and out to Gray 100 at every scene edge, so sections read as separate beats."""
+    return f"fade=t=in:st=0:d=0.35:color=0x161616,fade=t=out:st={total - 0.35:.3f}:d=0.35:color=0x161616"
+
+
+def zoom_frames(path, total):
+    """Raw RGB frames of a smooth zoom into the "How it works" column.
+
+    Drawn with Pillow at sub-pixel precision (ffmpeg's zoompan rounds to whole pixels,
+    which makes a slow zoom shake). The visible rectangle moves in a straight line from
+    the whole page to the target, so the zoom heads for the column, not the centre.
+    """
+    src = Image.open(SHOTS / "landing2x.jpg").convert("RGB")
+    full = (0.0, 0.0, 3840.0, 2160.0)
+    target = (2020.0, 274.5, 3580.0, 1152.0)   # 16:9 window around the right column, ending at the hero's lower edge
+    frames = int(round(total * FPS))
+    # Frames go straight into ffmpeg through a pipe (raw frames would need several GB on disk).
+    enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                            "-s", f"{W}x{H}", "-framerate", str(FPS), "-i", "-",
+                            "-c:v", "libx264", "-crf", "12", "-preset", "veryfast", "-pix_fmt", "yuv420p",
+                            str(path)], stdin=subprocess.PIPE)
+    held = None
+    for f in range(frames):
+        e = smooth(f / FPS)
+        if e >= 1.0 and held is not None:
+            enc.stdin.write(held)   # the zoom has ended: repeat the last frame
+            continue
+        box = tuple(a + (b - a) * e for a, b in zip(full, target))
+        frame = src.transform((W, H), Image.Transform.EXTENT, box, Image.Resampling.BICUBIC).tobytes()
+        if e >= 1.0:
+            held = frame
+        enc.stdin.write(frame)
+    enc.stdin.close()
+    if enc.wait() != 0:
+        raise SystemExit("zoom encode failed")
+    return frames
+
+
+def divider_card(scene, path):
+    img = Image.new("RGB", (W, H), (22, 22, 22))
+    d = ImageDraw.Draw(img)
+    for i, colour in enumerate([(15, 98, 254), (120, 169, 255), (71, 219, 217)]):
+        d.rectangle([160 + i * 34, 430, 160 + i * 34 + 24, 454], fill=colour)
+    d.text((160, 480), scene["num"], font=ImageFont.truetype(MONO, 40), fill=(120, 169, 255))
+    d.text((160, 530), scene["label"], font=ImageFont.truetype(BOLD, 96), fill=(244, 244, 244))
+    d.text((160, 660), scene["sub"], font=ImageFont.truetype(FONT, 40), fill=(198, 198, 198))
+    img.save(path, quality=95)
+
+
+def chime(path, total):
+    """A soft two-note chime under each section card, then silence."""
+    run(["ffmpeg", "-y", "-v", "error",
+         "-f", "lavfi", "-i", "sine=frequency=659.25:sample_rate=22050:duration=1.6",
+         "-f", "lavfi", "-i", "sine=frequency=987.77:sample_rate=22050:duration=1.6",
+         "-filter_complex",
+         "[0:a]volume=0.10,afade=t=out:st=0.05:d=1.5:curve=exp[a];"
+         "[1:a]adelay=180,volume=0.07,afade=t=out:st=0.25:d=1.3:curve=exp[b];"
+         f"[a][b]amix=inputs=2:normalize=0,apad,atrim=duration={total}[o]",
+         "-map", "[o]", str(path)])
 
 
 def overlay_chain(caps, first_label):
@@ -133,7 +202,22 @@ def overlay_chain(caps, first_label):
     return chain, label
 
 
+DIVIDER_TIME = 2.6
+
+
 def encode(scene):
+    if scene["kind"] == "divider":
+        total = DIVIDER_TIME
+        wav = AUD / f"{scene['id']}.wav"
+        chime(wav, total)
+        src = V / f"card_{scene['id']}.jpg"
+        divider_card(scene, src)
+        tmp, final = OUT / f"{scene['id']}.tmp.mp4", OUT / f"{scene['id']}.mp4"
+        run(["ffmpeg", "-y", "-v", "error", "-framerate", str(FPS), "-i", str(src), "-vf",
+             f"format=yuv420p,loop=-1:1,trim=duration={total},setpts=PTS-STARTPTS,{fades(total)}",
+             "-t", str(total), *ENC, str(tmp)])
+        tmp.rename(final)
+        return final, wav, total
     wav = voice(scene)
     total = round(duration(wav) + PAD_BEFORE + PAD_AFTER, 2)
     caps = captions(scene, total)
@@ -145,21 +229,16 @@ def encode(scene):
     if kind == "card":
         src = V / f"card_{scene['card']}.jpg"
         card(scene["card"], src)
-        base = f"[0:v]format=yuv420p,loop=-1:1,trim=duration={total},fade=t=in:st=0:d=0.5,setpts=PTS-STARTPTS[b]"
-        if scene["card"] == "end":
-            base = base.replace("[b]", f",fade=t=out:st={total - 0.8}:d=0.8[b]")
+        base = f"[0:v]format=yuv420p,loop=-1:1,trim=duration={total},setpts=PTS-STARTPTS[b]"
         inputs = ["-framerate", str(FPS), "-i", str(src)]
         # The cards carry their own text; only the opening card gets captions too.
         if scene["card"] == "end":
             caps, cap_inputs = [], []
     elif kind == "pan" and scene.get("zoom_right"):
-        src = SHOTS / "landing2x.jpg"
-        frames = int(total * FPS)
-        e = ease("on/30", total)
-        zoom = f"1+(2.526-1)*{e}"
-        base = (f"[0:v]zoompan=z='{zoom}':x='2060*{e}':y='260*{e}':d={frames}:s={W}x{H}:fps={FPS},"
-                f"format=yuv420p,trim=duration={total}[b]")
-        inputs = ["-i", str(src)]
+        zoom_base = V / "zoom_base.mp4"
+        zoom_frames(zoom_base, total)
+        base = f"[0:v]format=yuv420p,trim=duration={total},setpts=PTS-STARTPTS[b]"
+        inputs = ["-i", str(zoom_base)]
     elif kind == "pan":
         src = SHOTS / f"{scene['img']}.jpg"
         y0, y1 = scene["pan"]
@@ -186,13 +265,15 @@ def encode(scene):
         for i, (_, start, end) in enumerate(caps):
             chain.append(f"[{label}][{i + cap_offset}:v]overlay=0:0:enable='between(t,{start:.3f},{end:.3f})'[v{i}]")
             label = f"v{i}"
+        chain.append(f"[{label}]{fades(total)}[f]")
         run(["ffmpeg", "-y", "-v", "error", *inputs, *cap_inputs, "-filter_complex",
-             ";".join(filt + chain), "-map", f"[{label}]", "-t", str(total), *ENC, str(tmp)])
+             ";".join(filt + chain), "-map", "[f]", "-t", str(total), *ENC, str(tmp)])
         tmp.rename(final)
         return final, wav, total
     chain, label = overlay_chain(caps, "b")
+    chain.append(f"[{label}]{fades(total)}[f]")
     run(["ffmpeg", "-y", "-v", "error", *inputs, *cap_inputs, "-filter_complex",
-         ";".join([base] + chain), "-map", f"[{label}]", "-t", str(total), *ENC, str(tmp)])
+         ";".join([base] + chain), "-map", "[f]", "-t", str(total), *ENC, str(tmp)])
     tmp.rename(final)
     return final, wav, total
 
@@ -220,7 +301,8 @@ def main(only):
     run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(parts + [mix]),
          "-map", "[a]", "-c:a", "aac", "-b:a", "160k", str(V / "audio.m4a")])
     run(["ffmpeg", "-y", "-v", "error", "-i", str(V / "video_only.mp4"), "-i", str(V / "audio.m4a"),
-         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "copy", "-shortest",
+         "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", "loudnorm=I=-19:TP=-2:LRA=11",
+         "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-shortest",
          str(V / "QuantaMRP_video.mp4")])
     print("total", f"{sum(t for _, _, t in timeline):.1f} s")
     json.dump([[str(f), t] for f, _, t in timeline], open(V / "timeline.json", "w"), indent=1)
