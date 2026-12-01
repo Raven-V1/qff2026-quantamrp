@@ -104,11 +104,20 @@ mission names and the Carbon design (Belvenar logo only). Done as:
 
 **Independent Test**: every headline number opens its source file at `f457919`; the required sentences are present.
 
-- [ ] T020 [P] [US2] Write `site_src/text/index.html`: plain-language summary for a reader without quantum background, containing verbatim "This is a negative result." and "No quantum advantage is claimed.", the scenario and charge-proxy labels, and slots for the headline numbers
-- [ ] T021 [P] [US2] Add tests to `tests/test_site_export.py` for `headline_numbers` on tiny rows: R with an empty value shown as "not defined" (data-model.md Score.R); savings with `matched` 0 shown as "not defined (no matched missions)" (data-model.md Score.savings); each number carries its source path
-- [ ] T022 [US2] Implement `headline_numbers()` in `scripts/build_site.py`: forest_td vs `mean` and `distance` MAE on moving test segments (data-model.md Prediction error row.MAE_mean), R primary per configuration (data-model.md Score.R), headline savings (data-model.md Score.savings), QAOA vs random control with the same total shots on predicted-feasible missions (data-model.md QAOA run.random controls), number of missions with a route within budget under each reference (data-model.md Mission.status per reference)
-- [ ] T023 [US2] Render `site/index.html`; copy `report/build/QuantaMRP_Challenge01_report.pdf` to `site/report/`; video link appears only when `site_src/video_url.txt` exists and is not empty (research.md R8; spec FR-016)
-- [ ] T024 [US2] Extend `scripts/check_site.py`: required landing sentences present; each headline number equals its source; the PDF exists and is under 25 MiB; then walk quickstart.md scenario 3
+- [X] T020 [P] [US2] Write `site_src/text/index.html`: plain-language summary for a reader without quantum background, containing verbatim "This is a negative result." and "No quantum advantage is claimed.", the scenario and charge-proxy labels, and slots for the headline numbers
+- [X] T021 [P] [US2] Add tests to `tests/test_site_export.py` for `headline_numbers` on tiny rows: R with an empty value shown as "not defined" (data-model.md Score.R); savings with `matched` 0 shown as "not defined (no matched missions)" (data-model.md Score.savings); each number carries its source path
+- [X] T022 [US2] Implement `headline_numbers()` in `scripts/build_site.py`: forest_td vs `mean` and `distance` MAE on moving test segments (data-model.md Prediction error row.MAE_mean), R primary per configuration (data-model.md Score.R), headline savings (data-model.md Score.savings), QAOA vs random control with the same total shots on predicted-feasible missions (data-model.md QAOA run.random controls), number of missions with a route within budget under each reference (data-model.md Mission.status per reference)
+- [X] T023 [US2] Render `site/index.html`; copy `report/build/QuantaMRP_Challenge01_report.pdf` to `site/report/`; video link appears only when `site_src/video_url.txt` exists and is not empty (research.md R8; spec FR-016)
+- [X] T024 [US2] Extend `scripts/check_site.py`: required landing sentences present; each headline number equals its source; the PDF exists and is under 25 MiB; then walk quickstart.md scenario 3
+
+---
+
+**Implementation notes (US2, 2026-12-01):** the landing text lives in `site_src/templates/index.html`
+(not `site_src/text/`), with the headline tiles filled by `headline_numbers()`; `check_site.py` recounts
+every headline number from the source files. `scripts/build_pdf.py` now reads the video link from
+`site_src/video_url.txt` and prints "Video: not yet published" on the title page until it exists,
+instead of the literal placeholder `VIDEO_URL` (build script only; no report prose changed). T033 (About
+page) was done early because the footer disclosure points to it and the site is about to go public.
 
 ---
 
@@ -149,7 +158,7 @@ mission names and the Carbon design (Belvenar logo only). Done as:
 
 ## Phase 8: Polish and cross-cutting
 
-- [ ] T033 [P] Write `site_src/text/about.html` and render `site/about.html`: method in short, what is our own design, BorealTC credit and licenses, Qiskit and other libraries, IBM Plex (OFL), AI assistance, MIT license (spec FR-013; constitution VI)
+- [X] T033 [P] Write `site_src/text/about.html` and render `site/about.html`: method in short, what is our own design, BorealTC credit and licenses, Qiskit and other libraries, IBM Plex (OFL), AI assistance, MIT license (spec FR-013; constitution VI)
 - [ ] T034 [P] Add a "Results viewer" section to `README.md`: what the site is, `bash scripts/build_site.sh`, `check_site.py`, where it is hosted (address added after publishing)
 - [ ] T035 Run the full gate: `python -m unittest discover tests`, `bash scripts/build_site.sh`, `python scripts/check_site.py --twice`; commit `site/` and the sources with a message listing the result
 - [ ] T036 Update the action plan doc (Status, Decisions log) and `claude/qff2026-publishing-handoff.md` in the project

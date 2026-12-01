@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results | QuantaMRP</title>
+<meta name="description" content="QuantaMRP: learned terrain costs and a Qiskit QAOA route planner, tested honestly. A negative result.">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<a class="brand" href="/"><img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178"><span class="brand-text"><span class="product">QuantaMRP</span><span class="company">Belvenar Analytics</span></span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/" aria-current="page">Overview</a></li>
+<li><a href="/missions/">Missions</a></li>
+<li><a href="/report/QuantaMRP_Challenge01_report.pdf">Report (PDF)</a></li>
+<li><a href="/about.html">About</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="motif" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="eyebrow">Qiskit Fall Fest 2026, Challenge 1: Rover Energy</p>
+<h1>Can a quantum planner pick a cheaper route for a rover?</h1>
+<p class="subtitle">Not in this experiment. This is a negative result.</p>
+<p>QuantaMRP learns how much charge a wheeled robot uses on each kind of ground, then lets a quantum algorithm (QAOA, run with Qiskit) choose a route that stays within a charge budget. The cost model works. On the missions where its predicted costs allowed a route, the quantum planner found the cheapest one every time, but random guessing with the same effort did just as well, and the budgets left almost no mission with a route. No quantum advantage is claimed.</p>
+<p><span class="tag tag-scenario">Constructed scenario, not a real geographic path</span></p>
+</div>
+<div>
+<p class="eyebrow">How it works</p>
+<ol class="steps">
+<li><strong>Real data.</strong> Motor current recorded by a real Clearpath Husky robot on asphalt, flooring, ice, sandy loam and snow (the public BorealTC dataset).</li>
+<li><strong>Cost model.</strong> A random forest learns from terrain and distance how much charge a stretch of ground costs, and predicts the cost of every edge of a route map.</li>
+<li><strong>Quantum choice.</strong> The route problem becomes a QUBO; QAOA, on a noise-free simulator, measures candidate routes and the cheapest valid one is the answer.</li>
+<li><strong>Honest check.</strong> Every route is costed again afterwards with rates from held-out recordings, and compared with classical planners and random guessing.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M8 18H12V20H8z"/><path d="M14 18H18V20H14z"/><path d="M8 14H12V16H8z"/><path d="M14 22H18V24H14z"/><path d="M20 14H24V16H20z"/><path d="M20 22H24V24H20z"/><path d="M27,3H5A2.0025,2.0025,0,0,0,3,5V27a2.0025,2.0025,0,0,0,2,2H27a2.0025,2.0025,0,0,0,2-2V5A2.0025,2.0025,0,0,0,27,3Zm0,2,0,4H5V5ZM5,27V11H27l0,16Z"/></svg> The result in short</h2>
+<p>Each number below is read from a committed result file; follow its source link to see the file. Costs are in A·s, charge proxy, not energy.</p>
+<div class="tiles headline-tiles">
+<div class="tile headline" data-headline="mae"><p class="headline-value" data-field="headline">16.19 A·s</p><h3>Prediction error of the cost model on real test recordings</h3><p>Mean absolute error per 10 s segment while moving. The two simple baselines: 29.52 (training average) and 30.80 (distance only).</p><p class="helper"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Source: <a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/prediction_errors_summary.csv"><code>results/test/prediction_errors_summary.csv</code></a></p></div><div class="tile headline" data-headline="feasible"><p class="headline-value" data-field="headline">2 of 9</p><h3>Missions with any route within the budget, under predicted costs</h3><p>Under the primary test reference: 1 of 9. The budgets were set before the cost model existed and turned out too tight.</p><p class="helper"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Source: <a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/planner_feasible.csv"><code>results/test/planner_feasible.csv</code></a></p></div><div class="tile headline" data-headline="qaoa"><p class="headline-value" data-field="headline">6 of 6</p><h3>QAOA runs that returned the cheapest route, where one exists</h3><p>Uniform random guessing with the same total number of measurements: 6 of 6. No quantum advantage.</p><p class="helper"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Source: <a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/planner_feasible.csv"><code>results/test/planner_feasible.csv</code></a></p></div><div class="tile headline" data-headline="score"><p class="headline-value" data-field="headline">0.0</p><h3>Challenge score R under the primary reference, for every planner</h3><p>Distance planner, exact classical solver and QAOA alike, over the 1 mission where a best route exists under the reference.</p><p class="helper"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Source: <a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/score_R.csv"><code>results/test/score_R.csv</code></a></p></div><div class="tile headline" data-headline="savings"><p class="headline-value" data-field="headline">not defined</p><h3>Savings against the distance planner</h3><p>No mission has two valid routes to compare (0 matched missions).</p><p class="helper"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Source: <a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/savings_summary.csv"><code>results/test/savings_summary.csv</code></a></p></div>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container two-col">
+<div>
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z"/><path d="M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z"/><path d="M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z"/></svg> What is real, and what is not</h2>
+<ul class="checklist">
+<li><strong>Real:</strong> the sensor recordings. BorealTC was recorded on the main campus of Université Laval and in the Forêt Montmorency research forest, Quebec, Canada (<a href="https://github.com/norlab-ulaval/BorealTC">BorealTC on GitHub</a>). The cost model was tested on recordings it never saw.</li>
+<li><strong>Constructed:</strong> the route maps. The 9 test missions are small graphs we designed (8 generated 3 by 3 grids and one hand-made winter station). They are not real places or paths.</li>
+<li><strong>A stand-in for energy:</strong> costs are motor current times time, in A·s, a charge proxy. No battery saving was measured.</li>
+<li><strong>Simulated quantum:</strong> the circuits (12 to 13 qubits) ran on a noise-free simulator. No quantum hardware was used.</li>
+</ul>
+</div>
+<div>
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M11,11V21H21V11Zm8,8H13V13h6Z"/><path d="M30,13V11H26V8a2,2,0,0,0-2-2H21V2H19V6H13V2H11V6H8A2,2,0,0,0,6,8v3H2v2H6v6H2v2H6v3a2,2,0,0,0,2,2h3v4h2V26h6v4h2V26h3a2,2,0,0,0,2-2V21h4V19H26V13ZM24,24H8V8H24Z"/></svg> Why there is no advantage</h2>
+<p>With 12 to 13 yes/no choices there are at most 8,192 possible answers, and a QAOA run measures far more than that while tuning itself. At that size random guessing is close to trying every answer, and an exact classical solver answers in well under a millisecond. A fair test needs problems too large to search exhaustively.</p>
+<p>The budgets were set from early cost estimates that turned out about four times too low on asphalt. We kept them as given rather than adjust the missions after seeing results, so the test stayed honest but could say little about which planner picks better routes.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M12,4H6A2,2,0,0,0,4,6v6a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V6A2,2,0,0,0,12,4Zm0,8H6V6h6Z"/><path d="M26,4H20a2,2,0,0,0-2,2v6a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V6A2,2,0,0,0,26,4Zm0,8H20V6h6Z"/><path d="M12,18H6a2,2,0,0,0-2,2v6a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V20A2,2,0,0,0,12,18Zm0,8H6V20h6Z"/><path d="M26,18H20a2,2,0,0,0-2,2v6a2,2,0,0,0,2,2h6a2,2,0,0,0,2-2V20A2,2,0,0,0,26,18Zm0,8H20V20h6Z"/></svg> Explore</h2>
+<ul class="plain explore">
+<li><a href="/missions/">The 9 test missions</a>: every planner, seed and route, drawn on its scenario graph.</li>
+<li><a href="/report/QuantaMRP_Challenge01_report.pdf">The full report (PDF)</a>: data, model, QUBO and QAOA set-up, test protocol, results and limits.</li>
+
+</ul>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div>
+<img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178">
+<p class="footer-title">Belvenar Analytics</p>
+<p>QuantaMRP, Qiskit Fall Fest 2026 (QubitHUB), Challenge 1 Rover Energy. Carlos Erick Velazquez Villaseñor.</p>
+</div>
+<div>
+<p class="footer-title">About this site</p>
+<p>Built with AI assistance (Claude, Anthropic); see <a href="/about.html">About</a>.</p>
+<p>Route graphs are constructed scenarios, not real geographic paths. Costs are in A·s, charge proxy, not energy.</p>
+<p>Original code under the MIT license.</p>
+</div>
+<div>
+<p class="footer-title">Sources</p>
+<p>Every value is read from the committed files of the <a href="https://github.com/Raven-V1/qff2026-quantamrp">public repository</a>, pinned to commit <code>f457919</code>.</p>
+<ul>
+<li><a href="/">Overview</a></li>
+<li><a href="/missions/">Missions</a></li>
+<li><a href="/report/QuantaMRP_Challenge01_report.pdf">Report (PDF)</a></li>
+<li><a href="/about.html">About</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>

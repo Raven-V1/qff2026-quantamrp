@@ -186,6 +186,21 @@ python3.12 -m venv .venv-pdf
 - The sandy loam reference rate rests on 1 test segment; most asphalt reference segments come from one recording; the number of missions is small.
 - One laptop, noiseless simulation, 12 to 13 qubits. Details: report section 11.5.
 
+## Results viewer
+
+A static website that shows the frozen test results: a landing page with the headline numbers, each
+linked to its source file, the 9 test missions with every planner's route drawn on its constructed
+scenario graph, an About page, and the report PDF. It is built from the committed result files only
+(spec, plan and tasks in `specs/001-results-viewer/`).
+
+```bash
+bash scripts/build_site.sh                       # report PDF, then the site into site/
+.venv/bin/python scripts/check_site.py --twice   # every shown value vs its source, two identical builds
+python3 -m http.server 8000 --directory site     # look at it on http://localhost:8000
+```
+
+Hosted on Cloudflare Pages from the committed `site/` folder (address added once published).
+
 ## Attribution
 
 - BorealTC dataset: LaRocque et al., "Proprioception Is All You Need: Terrain Classification for Boreal Forests", IROS 2024. Repository MIT license (notice in `THIRD_PARTY_NOTICES.md`); data folder CC0 1.0. No BorealTC code is reused.

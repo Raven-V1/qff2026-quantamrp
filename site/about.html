@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | QuantaMRP</title>
+<meta name="description" content="How QuantaMRP was made: AI assistance, data, libraries and licenses.">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<a class="brand" href="/"><img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178"><span class="brand-text"><span class="product">QuantaMRP</span><span class="company">Belvenar Analytics</span></span></a>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/">Overview</a></li>
+<li><a href="/missions/">Missions</a></li>
+<li><a href="/report/QuantaMRP_Challenge01_report.pdf">Report (PDF)</a></li>
+<li><a href="/about.html" aria-current="page">About</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="motif" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="eyebrow">About</p>
+<h1>How this was made, and who made what</h1>
+<p>QuantaMRP was built for Challenge 1 (Rover Energy) of the Qiskit Fall Fest 2026 hackathon (QubitHUB) and finished after the deadline, without a submission, as a Belvenar Analytics portfolio project by Carlos Erick Velazquez Villaseñor.</p>
+</div>
+<div>
+<p class="eyebrow">In one line</p>
+<p>Real robot recordings, a learned cost model, a QUBO and a QAOA circuit that chooses the route, tested against classical planners and random guessing on constructed scenarios. A negative result, reported as such.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container two-col">
+<div>
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M17 22 17 14 13 14 13 16 15 16 15 22 12 22 12 24 20 24 20 22 17 22z"/><path d="M16,8a1.5,1.5,0,1,0,1.5,1.5A1.5,1.5,0,0,0,16,8Z"/><path d="M16,30A14,14,0,1,1,30,16,14,14,0,0,1,16,30ZM16,4A12,12,0,1,0,28,16,12,12,0,0,0,16,4Z"/></svg> AI assistance</h2>
+<p>Built with AI assistance (Claude, Anthropic). Claude, used through Claude Code and claude.ai, wrote most of the code, scripts, tests, report drafts and this site, and proposed default parameter values. Carlos made the decisions recorded in the project's decisions log, approved the evaluation rules before any test result was scored, and reviewed the results. Details are in section 12.8 of the report.</p>
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16,24l-6.09-8.6A8.14,8.14,0,0,1,16,2a8.08,8.08,0,0,1,8,8.13,8.2,8.2,0,0,1-1.8,5.13ZM16,4a6.07,6.07,0,0,0-6,6.13,6.19,6.19,0,0,0,1.49,4L16,20.52,20.63,14A6.24,6.24,0,0,0,22,10.13,6.07,6.07,0,0,0,16,4Z"/><circle cx="16" cy="9" r="2"/><path d="M28,12H26v2h2V28H4V14H6V12H4a2,2,0,0,0-2,2V28a2,2,0,0,0,2,2H28a2,2,0,0,0,2-2V14A2,2,0,0,0,28,12Z"/></svg> Our own design</h2>
+<p>The organizers confirmed that there is no common benchmark package. The route graphs, missions, budgets, the cost proxy and the evaluation are our own design, documented in the report. Constructed scenario, not a real geographic path. Costs are in A·s, charge proxy, not energy.</p>
+<p>The results were frozen before they were published: the predictor, the planner, the evaluator and the test scores are fixed commits, and this site only reads the committed result files.</p>
+</div>
+<div>
+<h2 class="heading-with-icon"><svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M25.7,9.3l-7-7C18.5,2.1,18.3,2,18,2H8C6.9,2,6,2.9,6,4v24c0,1.1,0.9,2,2,2h16c1.1,0,2-0.9,2-2V10C26,9.7,25.9,9.5,25.7,9.3	z M18,4.4l5.6,5.6H18V4.4z M24,28H8V4h8v6c0,1.1,0.9,2,2,2h6V28z"/><path d="M10 22H22V24H10z"/><path d="M10 16H22V18H10z"/></svg> Data, libraries and licenses</h2>
+<ul class="checklist">
+<li><strong>BorealTC dataset</strong> (<a href="https://github.com/norlab-ulaval/BorealTC">GitHub</a>): D. LaRocque, W. Guimont-Martin, D.-A. Duclos, P. Giguère, F. Pomerleau, "Proprioception Is All You Need: Terrain Classification for Boreal Forests", IROS 2024. Repository under the MIT license; the data folder under CC0 1.0. Recorded on the main campus of Université Laval and in the Forêt Montmorency, Quebec, Canada. No raw data is published here.</li>
+<li><strong>Qiskit</strong>, qiskit-optimization and qiskit-algorithms (Apache 2.0), and the other Python libraries listed with their licenses in section 12.2 of the report.</li>
+<li><strong>IBM Plex</strong> fonts (SIL Open Font License 1.1, <a href="/fonts/OFL.txt">license text</a>) and <strong>Carbon Design System</strong> icons (Apache 2.0), copyright IBM Corp., served from this site.</li>
+<li><strong>Original code</strong> of QuantaMRP: MIT license.</li>
+</ul>
+<p class="helper">This site loads nothing from other websites and uses no cookies, analytics or tracking.</p>
+</div>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="container footer-grid">
+<div>
+<img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178">
+<p class="footer-title">Belvenar Analytics</p>
+<p>QuantaMRP, Qiskit Fall Fest 2026 (QubitHUB), Challenge 1 Rover Energy. Carlos Erick Velazquez Villaseñor.</p>
+</div>
+<div>
+<p class="footer-title">About this site</p>
+<p>Built with AI assistance (Claude, Anthropic); see <a href="/about.html">About</a>.</p>
+<p>Route graphs are constructed scenarios, not real geographic paths. Costs are in A·s, charge proxy, not energy.</p>
+<p>Original code under the MIT license.</p>
+</div>
+<div>
+<p class="footer-title">Sources</p>
+<p>Every value is read from the committed files of the <a href="https://github.com/Raven-V1/qff2026-quantamrp">public repository</a>, pinned to commit <code>f457919</code>.</p>
+<ul>
+<li><a href="/">Overview</a></li>
+<li><a href="/missions/">Missions</a></li>
+<li><a href="/report/QuantaMRP_Challenge01_report.pdf">Report (PDF)</a></li>
+<li><a href="/about.html">About</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body>
+</html>

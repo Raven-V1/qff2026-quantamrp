@@ -67,10 +67,13 @@ RANDOM_CONTROL_NOTE = "Control baseline, uniform random bit strings, not data"
 # Pages that exist in this build. The navigation and the cross-links only point to
 # pages in this list, so the site never links to a page that is not built yet.
 PAGES = {
+    "home": "/",
     "missions": "/missions/",
+    "report": "/report/QuantaMRP_Challenge01_report.pdf",
+    "about": "/about.html",
 }
 STORIES = SITE_SRC / "text/mission_stories.json"
-NAV = [("Missions", "missions")]
+NAV = [("Overview", "home"), ("Missions", "missions"), ("Report (PDF)", "report"), ("About", "about")]
 
 GRAPHML_NS = "{http://graphml.graphdrawing.org/xmlns}"
 
@@ -834,6 +837,107 @@ def missions_index(all_data):
                      content, current="missions")
 
 
+# ---------------------------------------------------------------- landing page
+
+def headline_numbers(results_dir=RESULTS):
+    """The headline numbers of the landing page, each with the file it comes from.
+
+    Only counting and picking rows: no score is recomputed. Each item has a stable
+    `key` (scripts/check_site.py recounts every one from the source files), the
+    printed `value`, a plain-language `label` and `detail`, and its `source` path.
+    """
+    results_dir = Path(results_dir)
+
+    def path(name):
+        return results_dir / f"{name}.csv"
+
+    errors = read_csv_rows(path("prediction_errors_summary"))
+    mae = {}
+    for row in errors:
+        if row["subset"] == "moving" and row["terrain"] == "ALL":
+            mae[row["model"]] = to_number(row["MAE_mean"])
+
+    missions = read_csv_rows(path("missions"))
+    total = len({r["mission"] for r in missions})
+    primary_feasible = sum(1 for r in missions if r["reference"] == "primary"
+                           and r["mission_status"] == "reference_feasible")
+    planner_rows = read_csv_rows(path("planner_feasible"))
+    predicted_feasible = len({r["mission"] for r in planner_rows})
+
+    def optimum_count(configuration):
+        rows = [r for r in planner_rows if r["configuration"] == configuration]
+        return sum(1 for r in rows if r["optimum"] == "True"), len(rows)
+
+    qaoa_hits, qaoa_runs = optimum_count("proposed")
+    random_hits, random_runs = optimum_count("beside_random_total_shots")
+
+    scores = [r for r in read_csv_rows(path("score_R"))
+              if r["reference"] == "primary" and r["rule"] == "primary"
+              and r["configuration"] in ("simple_reference", "classical_control", "proposed")
+              and r["seed"] != "mean over seeds"]
+    r_values = {to_number(r["R"]) for r in scores}
+    m_values = {to_number(r["M"]) for r in scores}
+    if len(r_values) != 1 or len(m_values) != 1:
+        raise ValueError("score R differs between planners: the landing text must be rewritten")
+    r_value, m_value = r_values.pop(), m_values.pop()
+
+    matched = [to_number(r["matched"]) for r in read_csv_rows(path("savings_summary"))
+               if r["reference"] == "primary" and r["matched"] != ""]
+    savings_defined = any(m and m > 0 for m in matched)
+    if savings_defined:
+        raise ValueError("a savings pair exists: the landing text must be rewritten")
+
+    return [
+        {"key": "mae", "value": f"{fmt_number(mae['forest_td'], 2)} A·s",
+         "label": "Prediction error of the cost model on real test recordings",
+         "detail": (f"Mean absolute error per 10 s segment while moving. The two simple baselines: "
+                    f"{fmt_number(mae['mean'], 2)} (training average) and "
+                    f"{fmt_number(mae['distance'], 2)} (distance only)."),
+         "source": repo_path(path("prediction_errors_summary"))},
+        {"key": "feasible", "value": f"{predicted_feasible} of {total}",
+         "label": "Missions with any route within the budget, under predicted costs",
+         "detail": (f"Under the primary test reference: {primary_feasible} of {total}. The budgets "
+                    f"were set before the cost model existed and turned out too tight."),
+         "source": repo_path(path("planner_feasible"))},
+        {"key": "qaoa", "value": f"{qaoa_hits} of {qaoa_runs}",
+         "label": "QAOA runs that returned the cheapest route, where one exists",
+         "detail": (f"Uniform random guessing with the same total number of measurements: "
+                    f"{random_hits} of {random_runs}. No quantum advantage."),
+         "source": repo_path(path("planner_feasible"))},
+        {"key": "score", "value": fmt_number(r_value, 1),
+         "label": "Challenge score R under the primary reference, for every planner",
+         "detail": (f"Distance planner, exact classical solver and QAOA alike, over the "
+                    f"{int(m_value)} mission where a best route exists under the reference."),
+         "source": repo_path(path("score_R"))},
+        {"key": "savings", "value": "not defined",
+         "label": "Savings against the distance planner",
+         "detail": "No mission has two valid routes to compare (0 matched missions).",
+         "source": repo_path(path("savings_summary"))},
+    ]
+
+
+def index_page():
+    tiles = []
+    for item in headline_numbers():
+        tiles.append(
+            f'<div class="tile headline" data-headline="{item["key"]}">'
+            f'<p class="headline-value" data-field="headline">{esc(item["value"])}</p>'
+            f'<h3>{esc(item["label"])}</h3><p>{esc(item["detail"])}</p>'
+            f'<p class="helper">{icon("document")} Source: <a href="{esc(source_link(item["source"]))}">'
+            f'<code>{esc(item["source"])}</code></a></p></div>')
+    video = ""
+    video_file = SITE_SRC / "video_url.txt"
+    if video_file.is_file() and video_file.read_text(encoding="utf-8").strip():
+        url = video_file.read_text(encoding="utf-8").strip()
+        video = f'<li><a href="{esc(url)}">Watch the video (YouTube, unlisted)</a></li>'
+    content = render("index.html", scenario_label=esc(SCENARIO_LABEL), cost_label=esc(COST_LABEL),
+                     headline_tiles="".join(tiles), report_href=PAGES["report"],
+                     missions_href=PAGES["missions"], video_item=video,
+                     borealtc=esc("https://github.com/norlab-ulaval/BorealTC"), **icon_values())
+    return page_html("Results", "QuantaMRP: learned terrain costs and a Qiskit QAOA route planner, "
+                     "tested honestly. A negative result.", content, current="home")
+
+
 # ---------------------------------------------------------------- site files
 
 def copy_assets(out):
@@ -899,6 +1003,17 @@ def build(out):
         write_json(out / "data/missions" / f"{mission}.json", data)
         write_text(out / "missions" / f"{mission}.html", mission_page(data))
     write_text(out / "missions/index.html", missions_index(all_data))
+    write_text(out / "index.html", index_page())
+    about = render("about.html", scenario_label=esc(SCENARIO_LABEL), cost_label=esc(COST_LABEL), **icon_values())
+    write_text(out / "about.html", page_html("About", "How QuantaMRP was made: AI assistance, data, "
+                                             "libraries and licenses.", about, current="about"))
+
+    # The report PDF is built by scripts/build_pdf.py (run first by build_site.sh).
+    pdf = ROOT / "report/build/QuantaMRP_Challenge01_report.pdf"
+    if not pdf.is_file():
+        raise FileNotFoundError(f"{repo_path(pdf)} is missing: run bash scripts/build_site.sh")
+    (out / "report").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(pdf, out / "report" / pdf.name)
 
     write_manifest(out)
 

@@ -1,0 +1,61 @@
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="motif" aria-hidden="true"><i></i><i></i><i></i></span>
+<p class="eyebrow">Qiskit Fall Fest 2026, Challenge 1: Rover Energy</p>
+<h1>Can a quantum planner pick a cheaper route for a rover?</h1>
+<p class="subtitle">Not in this experiment. This is a negative result.</p>
+<p>QuantaMRP learns how much charge a wheeled robot uses on each kind of ground, then lets a quantum algorithm (QAOA, run with Qiskit) choose a route that stays within a charge budget. The cost model works. On the missions where its predicted costs allowed a route, the quantum planner found the cheapest one every time, but random guessing with the same effort did just as well, and the budgets left almost no mission with a route. No quantum advantage is claimed.</p>
+<p><span class="tag tag-scenario">$scenario_label</span></p>
+</div>
+<div>
+<p class="eyebrow">How it works</p>
+<ol class="steps">
+<li><strong>Real data.</strong> Motor current recorded by a real Clearpath Husky robot on asphalt, flooring, ice, sandy loam and snow (the public BorealTC dataset).</li>
+<li><strong>Cost model.</strong> A random forest learns from terrain and distance how much charge a stretch of ground costs, and predicts the cost of every edge of a route map.</li>
+<li><strong>Quantum choice.</strong> The route problem becomes a QUBO; QAOA, on a noise-free simulator, measures candidate routes and the cheapest valid one is the answer.</li>
+<li><strong>Honest check.</strong> Every route is costed again afterwards with rates from held-out recordings, and compared with classical planners and random guessing.</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon">$icon_table The result in short</h2>
+<p>Each number below is read from a committed result file; follow its source link to see the file. Costs are in $cost_label.</p>
+<div class="tiles headline-tiles">
+$headline_tiles
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container two-col">
+<div>
+<h2 class="heading-with-icon">$icon_info What is real, and what is not</h2>
+<ul class="checklist">
+<li><strong>Real:</strong> the sensor recordings. BorealTC was recorded on the main campus of Université Laval and in the Forêt Montmorency research forest, Quebec, Canada (<a href="$borealtc">BorealTC on GitHub</a>). The cost model was tested on recordings it never saw.</li>
+<li><strong>Constructed:</strong> the route maps. The 9 test missions are small graphs we designed (8 generated 3 by 3 grids and one hand-made winter station). They are not real places or paths.</li>
+<li><strong>A stand-in for energy:</strong> costs are motor current times time, in A·s, a charge proxy. No battery saving was measured.</li>
+<li><strong>Simulated quantum:</strong> the circuits (12 to 13 qubits) ran on a noise-free simulator. No quantum hardware was used.</li>
+</ul>
+</div>
+<div>
+<h2 class="heading-with-icon">$icon_chip Why there is no advantage</h2>
+<p>With 12 to 13 yes/no choices there are at most 8,192 possible answers, and a QAOA run measures far more than that while tuning itself. At that size random guessing is close to trying every answer, and an exact classical solver answers in well under a millisecond. A fair test needs problems too large to search exhaustively.</p>
+<p>The budgets were set from early cost estimates that turned out about four times too low on asphalt. We kept them as given rather than adjust the missions after seeing results, so the test stayed honest but could say little about which planner picks better routes.</p>
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon">$icon_grid Explore</h2>
+<ul class="plain explore">
+<li><a href="$missions_href">The 9 test missions</a>: every planner, seed and route, drawn on its scenario graph.</li>
+<li><a href="$report_href">The full report (PDF)</a>: data, model, QUBO and QAOA set-up, test protocol, results and limits.</li>
+$video_item
+</ul>
+</div>
+</section>

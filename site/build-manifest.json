@@ -3,8 +3,9 @@
  "python": "3.12",
  "files": {
   "_headers": "aa4d5ebe66158311168cb422fa26f81059073cef708d38df3279002468bf7303",
+  "about.html": "d75474c9f5d4c6f27badc9e589f75a1b16a1821dd80747bf1916d0c81bbf09e4",
   "assets/seeds.js": "0df1ce52f3c465dd0cf762a942abaceeda41c0c8796270a919c1e8c56d136bf6",
-  "assets/site.css": "fd8720060a808c6561c26d3342ebad777df94eb09a01eabe61e50ca6156d67e0",
+  "assets/site.css": "cb7e33aaae2cabcf52012c165c04714458a9031f2b8cfb2553a480f86760432f",
   "brand/apple-touch-icon.png": "02dd684b2365cae0a1dc815cccd63d09448e6af2cf637351fca1724339160c6a",
   "brand/belvenar-logo-dark.png": "a0330970e076ab3bbae4e09c36c25bc43a6f165337b88d3b289d67b6c2e2538d",
   "brand/belvenar-logo-white.png": "f157f20be893f6743d72bca6169a3ced030b81d5c1756c3005012f093cf9113c",
@@ -24,15 +25,17 @@
   "fonts/IBMPlexSans-Regular-Pi.woff2": "3b52c2fd8715cb8526823a8d425ebc369b716c8232f5092cf38dce305b73676a",
   "fonts/IBMPlexSans-SemiBold-Latin1.woff2": "8251b7fc61b580c2f52550fa69b3c49fb94fc333815ad301ca6b1f6d15420f85",
   "fonts/OFL.txt": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
-  "missions/grid3x3_s23_m0.html": "25e9a9a5cbfe4ea844b754ebed8aad3a01447150940aaa4d5f7546a226ad5e0a",
-  "missions/grid3x3_s23_m1.html": "f540f1087a727edc25a0fd5c45f9f2ed412a5646a8809519e003d9ce48466168",
-  "missions/grid3x3_s23_m2.html": "9f1d68dc8beb600f28ea32ee7cb91bb43d4a2381767e498acf97836da6b3d023",
-  "missions/grid3x3_s23_m3.html": "c15cb45642818aff400cc57a18104fe7ce0a04209e8d34ae9f306628a593f645",
-  "missions/grid3x3_s37_m0.html": "019a9f48f92ca3375e7f07761cdde00563e7fed34a716986ffbda092f650cc4e",
-  "missions/grid3x3_s37_m1.html": "ea6c5c16d12bb117b65ecadb396fc9e499ee39b41cded324a4002161942d78cf",
-  "missions/grid3x3_s37_m2.html": "ae11ad17f0080c3823e993c8f20874052a50b29b86ac5b50fce393bcf926d52d",
-  "missions/grid3x3_s37_m3.html": "479ff9c0da71a01cc07ba10df0df8ad5d51a5b7b6906f0a0fb9993f19f601637",
-  "missions/index.html": "2475ac17d84b9efde43b2da728f07caefcb090bc31f412fae6e394259302c1ff",
-  "missions/showcase.html": "afc13d746366aa61580f972e3fc2588767345c9159dac5efac949da39e59bb10"
+  "index.html": "76c58409c349f7a853ca6ce6fa3583bb06732e12c41610ed41eeabc14efeb3fa",
+  "missions/grid3x3_s23_m0.html": "47334a2503d8d3ee0ff56bb4e472ad8fa976e7968542a748381a643be769f6c2",
+  "missions/grid3x3_s23_m1.html": "c65deda7214426e18d6f3b591e717e9d8ab7b2b6b0690b9bdb58826d5ddc10c6",
+  "missions/grid3x3_s23_m2.html": "92dca9b4edac0d7ca2b3210051c8dd32cdc22956055d0f18c9740fdfb8b34b3b",
+  "missions/grid3x3_s23_m3.html": "c19ca56eb05ff2906ae39e3777dc247dd180772d3be5bf5eb8e5c4e2dcb0ba5f",
+  "missions/grid3x3_s37_m0.html": "f13cf998d544e57b0dcd2051b41cb901e2536f35a1f59fcb01173040b16705ed",
+  "missions/grid3x3_s37_m1.html": "28fe7c5947af563488c400d33863f0e759633b1cf706e6b62d3e5de59690d3ae",
+  "missions/grid3x3_s37_m2.html": "3610c555ef2a4a78e7ce766090c2c433fe0a3d247eea7555819e2f434901328d",
+  "missions/grid3x3_s37_m3.html": "c86dc3765505cc05854794fd565ac271fcb4b6f82c1b94b99005a2120f8484bc",
+  "missions/index.html": "9b549d780b830b39496ad0e6b0b140ec67263bc9e46c573dbba8a1946b57937f",
+  "missions/showcase.html": "f89d4ef3676e5af98762c43706e5e435a332960b12665be6ad0af68eaf1978f9",
+  "report/QuantaMRP_Challenge01_report.pdf": "8d328ab2135682deee8ad03413b760b3cf70361c682e42d839d787f099888b1c"
  }
 }

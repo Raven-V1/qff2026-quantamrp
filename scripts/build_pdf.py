@@ -45,7 +45,11 @@ PDF_FILE = BUILD / "QuantaMRP_Challenge01_report.pdf"
 
 TITLE = "QuantaMRP: Challenge 1, Rover Energy"
 SUBTITLE = "Qiskit Fall Fest 2026 (QubitHUB)"
-TITLE_LINES = ["Team QuantaMRP", "Video: VIDEO_URL",
+# The video link lives in one file, shared with the results viewer (site_src/video_url.txt).
+# Until the video exists the title page says so, instead of showing a placeholder.
+VIDEO_FILE = ROOT / "site_src/video_url.txt"
+VIDEO_URL = VIDEO_FILE.read_text(encoding="utf-8").strip() if VIDEO_FILE.is_file() else ""
+TITLE_LINES = ["Team QuantaMRP", f"Video: {VIDEO_URL or 'not yet published'}",
                "Repository: https://github.com/Raven-V1/qff2026-quantamrp"]
 
 # What pandoc reads: its own Markdown, without LaTeX handling (done here) and

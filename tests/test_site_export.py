@@ -302,3 +302,69 @@ class TestIcons(unittest.TestCase):
         svg = bs.icon("map")
         self.assertTrue(svg.startswith('<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" '))
         self.assertNotIn("style=", svg)
+
+
+class TestHeadlineNumbers(unittest.TestCase):
+    """headline_numbers() on tiny hand-made result files (never used for results)."""
+
+    def write(self, folder, name, text):
+        (folder / f"{name}.csv").write_text(text, encoding="utf-8")
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        folder = Path(self.tmp.name)
+        self.write(folder, "prediction_errors_summary",
+                   "model,subset,terrain,n,seeds,MAE_mean,MAE_std,RMSE_mean,RMSE_std,evaluation_set\n"
+                   "mean,moving,ALL,10,3,30.0,0,40,0,TEST segments\n"
+                   "distance,moving,ALL,10,3,31.004,0,41,0,TEST segments\n"
+                   "forest_td,moving,ALL,10,3,16.196,0.1,23,0.1,TEST segments\n"
+                   "forest_td,all,ALL,12,3,99.0,0,99,0,TEST segments\n")
+        self.write(folder, "missions",
+                   "reference,mission,mission_status\n"
+                   "primary,a,reference_feasible\nprimary,b,reference_infeasible\n"
+                   "median_band,a,reference_feasible\nmedian_band,b,reference_feasible\n")
+        self.write(folder, "planner_feasible",
+                   "mission,configuration,seed,optimum\n"
+                   "a,proposed,11,True\na,proposed,23,False\n"
+                   "a,beside_random_total_shots,11,True\na,beside_random_total_shots,23,True\n")
+        self.write(folder, "score_R",
+                   "reference,rule,configuration,seed,R,M\n"
+                   "primary,primary,simple_reference,deterministic,0.0,1.0\n"
+                   "primary,primary,proposed,11,0.0,1.0\n"
+                   "primary,primary,proposed,mean over seeds,0.0,\n")
+        self.write(folder, "savings_summary",
+                   "reference,kind,first,second,seed,missions,matched\n"
+                   "primary,savings,simple_reference,proposed,11,2.0,0.0\n"
+                   "primary,savings,simple_reference,proposed,mean over seeds,,\n")
+        self.folder = folder
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_values_and_sources(self):
+        items = {i["key"]: i for i in bs.headline_numbers(self.folder)}
+        self.assertEqual(items["mae"]["value"], "16.20 A·s")
+        self.assertIn("30.00 (training average) and 31.00 (distance only)", items["mae"]["detail"])
+        self.assertEqual(items["feasible"]["value"], "1 of 2")
+        self.assertIn("primary test reference: 1 of 2", items["feasible"]["detail"])
+        self.assertEqual(items["qaoa"]["value"], "1 of 2")
+        self.assertIn("2 of 2", items["qaoa"]["detail"])
+        self.assertEqual(items["score"]["value"], "0.0")
+        self.assertEqual(items["savings"]["value"], "not defined")
+        for item in items.values():
+            self.assertTrue(item["source"].endswith(".csv"))
+
+    def test_savings_pair_stops_the_build(self):
+        self.write(self.folder, "savings_summary",
+                   "reference,kind,first,second,seed,missions,matched\n"
+                   "primary,savings,simple_reference,proposed,11,2.0,1.0\n")
+        with self.assertRaises(ValueError):
+            bs.headline_numbers(self.folder)
+
+    def test_different_scores_stop_the_build(self):
+        self.write(self.folder, "score_R",
+                   "reference,rule,configuration,seed,R,M\n"
+                   "primary,primary,simple_reference,deterministic,0.0,1.0\n"
+                   "primary,primary,proposed,11,100.0,1.0\n")
+        with self.assertRaises(ValueError):
+            bs.headline_numbers(self.folder)

@@ -111,7 +111,8 @@ class PageParser(HTMLParser):
         if "data-field" in attrs:
             context = {}
             for _, open_attrs in reversed(self.stack):
-                for key in ("data-reference", "data-configuration", "data-seed", "data-mission"):
+                for key in ("data-reference", "data-configuration", "data-seed", "data-mission",
+                            "data-headline"):
                     if key in open_attrs and key not in context:
                         context[key] = open_attrs[key]
             self.capturing.append([len(self.stack), context, attrs["data-field"], []])
@@ -445,6 +446,57 @@ def check_stories(site, report):
     report.check(f"mission stories match their scenario files ({len(stories)})", problems)
 
 
+def check_landing(site, pages, report):
+    """Landing page: required sentences, every headline number recounted from its source,
+    and the report PDF (spec FR-006, FR-007, FR-008)."""
+    problems = []
+    index = site / "index.html"
+    if index not in pages:
+        report.check("landing page", ["index.html missing"])
+        return
+    text = pages[index].visible_text()
+    for sentence in ("This is a negative result.", "No quantum advantage is claimed.",
+                     SCENARIO_LABEL, COST_LABEL):
+        if sentence not in text:
+            problems.append(f"missing: {sentence!r}")
+
+    # Recount every headline number from the source files, independently of build_site.py.
+    errors = read_rows(RESULTS / "prediction_errors_summary.csv")
+    mae = {r["model"]: float(r["MAE_mean"]) for r in errors
+           if r["subset"] == "moving" and r["terrain"] == "ALL"}
+    feasible_rows = read_rows(RESULTS / "planner_feasible.csv")
+    missions = read_rows(RESULTS / "missions.csv")
+    hits = sum(1 for r in feasible_rows if r["configuration"] == "proposed" and r["optimum"] == "True")
+    runs = sum(1 for r in feasible_rows if r["configuration"] == "proposed")
+    scores = {float(r["R"]) for r in read_rows(RESULTS / "score_R.csv")
+              if r["reference"] == "primary" and r["rule"] == "primary"
+              and r["configuration"] in ("simple_reference", "classical_control", "proposed")
+              and r["seed"] != "mean over seeds"}
+    matched = [float(r["matched"]) for r in read_rows(RESULTS / "savings_summary.csv")
+               if r["reference"] == "primary" and r["matched"]]
+    expected = {
+        "mae": f"{mae['forest_td']:.2f} A·s",
+        "feasible": f"{len({r['mission'] for r in feasible_rows})} of {len({r['mission'] for r in missions})}",
+        "qaoa": f"{hits} of {runs}",
+        "score": f"{scores.pop():.1f}" if len(scores) == 1 else "<differs between planners>",
+        "savings": "not defined" if not any(m > 0 for m in matched) else "<a savings pair exists>",
+    }
+    shown = {ctx.get("data-headline"): value for ctx, field, value in pages[index].fields
+             if field == "headline"}
+    for key, value in expected.items():
+        if shown.get(key) != value:
+            problems.append(f"headline {key}: shown {shown.get(key)!r}, source gives {value!r}")
+    if set(shown) != set(expected):
+        problems.append(f"headline keys {sorted(k for k in shown if k)} differ from {sorted(expected)}")
+
+    pdf = site / "report/QuantaMRP_Challenge01_report.pdf"
+    if not pdf.is_file():
+        problems.append("report PDF missing")
+    elif not pdf.read_bytes().startswith(b"%PDF"):
+        problems.append("report file is not a PDF")
+    report.check("landing page: sentences, headline numbers, report PDF", problems)
+
+
 def check_twice(report):
     """Build twice into temporary folders; the two manifests must be byte-identical (SC-005)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -478,6 +530,7 @@ def main(argv=None):
     missions = check_mission_json(site, report)
     check_mission_pages(site, missions, pages, report)
     check_stories(site, report)
+    check_landing(site, pages, report)
     if args.twice:
         check_twice(report)
     print("RESULT:", "FAIL" if report.failed else "PASS")
