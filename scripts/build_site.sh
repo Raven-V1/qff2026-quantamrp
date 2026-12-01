@@ -17,8 +17,11 @@ cd "$(dirname "$0")/.."
 OUT="${1:-site}"
 
 # WeasyPrint and other tools read SOURCE_DATE_EPOCH instead of "now" when it is set.
-# Using the time of the last commit makes the PDF depend only on the commit.
-SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+# We use the time of the last commit that changed an input of the PDF (not simply the
+# last commit): committing the built site/ then does not change the PDF's timestamp,
+# so a rebuild after that commit still gives byte-identical files.
+SOURCE_DATE_EPOCH="$(git log -1 --format=%ct -- report scripts/build_pdf.py scripts/mathsvg.py \
+  scripts/appendix.py site_src/video_url.txt)"
 export SOURCE_DATE_EPOCH
 
 echo "1/2 report PDF (SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH)"
