@@ -198,12 +198,17 @@ def check_pages(site, files, report):
             footer.append(name)
         if page.inline_scripts or page.inline_styles:
             inline.append(f"{name}: {page.inline_scripts} inline scripts, {page.inline_styles} inline styles")
-        if "<svg" in html and SCENARIO_LABEL not in text:
+        graphs = re.findall(r'<svg class="scenario-graph".*?</svg>', html, flags=re.DOTALL)
+        if graphs and SCENARIO_LABEL not in text:
             graph_label.append(name)
-        # Every <svg> must carry the label itself, not only the page around it.
-        for svg in re.findall(r"<svg.*?</svg>", html, flags=re.DOTALL):
+        # Every graph must carry the label itself, not only the page around it.
+        for svg in graphs:
             if SCENARIO_LABEL not in svg:
-                graph_label.append(f"{name}: an SVG without the label")
+                graph_label.append(f"{name}: a graph without the label")
+        # Icons are decoration next to words: they must be hidden from screen readers.
+        for svg in re.findall(r"<svg[^>]*>", html):
+            if 'class="scenario-graph"' not in svg and 'aria-hidden="true"' not in svg:
+                inline.append(f"{name}: an icon without aria-hidden")
         if "A·s" in text and COST_LABEL not in text:
             cost_label.append(name)
         for tag, attr, value in page.links:
@@ -420,6 +425,26 @@ def check_mission_pages(site, missions, pages, report):
     report.check("missions list links all 9 missions", problems)
 
 
+def check_stories(site, report):
+    """A hand-written mission story must be word for word in its scenario file (at f457919)."""
+    stories = json.loads((ROOT / "site_src/text/mission_stories.json").read_text(encoding="utf-8"))
+    problems = []
+    for mission, story in sorted(stories.items()):
+        done = subprocess.run(["git", "-C", str(ROOT), "show", f"{SOURCE_COMMIT}:{story['source']}"],
+                              capture_output=True, text=True)
+        if done.returncode != 0:
+            problems.append(f"{mission}: {story['source']} not found at {SOURCE_COMMIT}")
+            continue
+        # YAML folds the description over several lines; compare with spaces normalised.
+        source_text = " ".join(done.stdout.split())
+        if " ".join(story["story"].split()) not in source_text:
+            problems.append(f"{mission}: story is not word for word in {story['source']}")
+        page = site / "missions" / f"{mission}.html"
+        if page.is_file() and story["title"] not in page.read_text(encoding="utf-8"):
+            problems.append(f"{mission}: title missing on its page")
+    report.check(f"mission stories match their scenario files ({len(stories)})", problems)
+
+
 def check_twice(report):
     """Build twice into temporary folders; the two manifests must be byte-identical (SC-005)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -452,6 +477,7 @@ def main(argv=None):
     pages = check_pages(site, files, report)
     missions = check_mission_json(site, report)
     check_mission_pages(site, missions, pages, report)
+    check_stories(site, report)
     if args.twice:
         check_twice(report)
     print("RESULT:", "FAIL" if report.failed else "PASS")

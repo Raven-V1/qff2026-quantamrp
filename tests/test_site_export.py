@@ -248,3 +248,57 @@ class TestExportMission(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestMissionIdentity(unittest.TestCase):
+    """Readable names and descriptions, on a hand-made 3 by 3 grid and a labelled graph."""
+
+    def grid(self):
+        nodes = []
+        for i, letter in enumerate("ABCDEFGHI"):
+            role = {"D": "start", "I": "end", "A": "waypoint"}.get(letter, "")
+            nodes.append({"id": letter, "x": 10.0 * (i % 3), "y": 10.0 * (i // 3), "role": role, "label": ""})
+        edges = [{"from": "A", "to": "B", "terrain": "SNOW", "length_m": 10.0, "blocked": False},
+                 {"from": "B", "to": "C", "terrain": "ICE", "length_m": 10.0, "blocked": True}]
+        return {"note": LABEL, "nodes": nodes, "edges": edges}
+
+    def test_position_names(self):
+        graph = self.grid()
+        names = {n["id"]: bs.position_name(n, graph) for n in graph["nodes"]}
+        self.assertEqual(names["A"], "south-west corner")
+        self.assertEqual(names["B"], "south side")
+        self.assertEqual(names["D"], "west side")
+        self.assertEqual(names["E"], "centre")
+        self.assertEqual(names["I"], "north-east corner")
+
+    def test_grid_identity(self):
+        ident = bs.mission_identity("grid3x3_s23_m0", self.grid(), {})
+        self.assertEqual(ident["display_name"], "Grid 23, mission 1")
+        self.assertEqual(ident["route_phrase"], "From the west side (D) to the north-east corner (I), "
+                                                "stopping at the south-west corner (A).")
+        self.assertIn("A 3 by 3 grid of points 10 m apart", ident["description"])
+        self.assertIn("2 one-way edges over ice and snow; 1 of them is blocked.", ident["description"])
+        self.assertEqual(ident["source"], "configs/scenarios/grid/grid3x3_s23_m0.yaml")
+
+    def test_story_identity_uses_labels(self):
+        graph = self.grid()
+        for node in graph["nodes"]:
+            node["label"] = {"D": "Lab", "I": "Hangar", "A": "Mast"}.get(node["id"], "")
+        stories = {"station": {"title": "Test station", "story": "A made-up story.", "source": "x.yaml"}}
+        ident = bs.mission_identity("station", graph, stories)
+        self.assertEqual(ident["display_name"], "Test station")
+        self.assertEqual(ident["route_phrase"], "From the Lab (D) to the Hangar (I), stopping at the Mast (A).")
+        self.assertTrue(ident["description"].startswith("A made-up story. "))
+
+    def test_needs_one_start_and_end(self):
+        graph = self.grid()
+        graph["nodes"][3]["role"] = ""
+        with self.assertRaises(ValueError):
+            bs.mission_identity("grid3x3_s23_m0", graph, {})
+
+
+class TestIcons(unittest.TestCase):
+    def test_icon_is_decorative_and_inherits_colour(self):
+        svg = bs.icon("map")
+        self.assertTrue(svg.startswith('<svg class="icon" aria-hidden="true" focusable="false" fill="currentColor" '))
+        self.assertNotIn("style=", svg)

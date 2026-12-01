@@ -34,9 +34,14 @@ All decisions made 2026-12-01. No open NEEDS CLARIFICATION items.
   (39 pages, 0.8 MB).
 - **Alternatives considered**: leaving the PDF out of the determinism check (weakens SC-005).
 
-## R4. Colors and contrast on the dark background
+## R4. Colors and contrast
 
-- **Decision**: Belvenar dark variant (Gray 100 background, white text). Text links use Blue 40
+- **Superseded 2026-12-01 (after the MVP review)**: the site now follows Carlos's Carbon direction
+  (see R10): Carbon white theme for the page body, Gray 100 for header, hero bands and footer.
+  Text links: Blue 60 `#0F62FE` on white (4.95:1), Blue 40 `#78A9FF` on Gray 100 (7.68:1). Status
+  tags use Carbon's Green / Red / Yellow 10 to 20 backgrounds with 70 to 80 text and always carry
+  an icon and a word. The text below is the earlier decision, kept for the record.
+- **Earlier decision**: Belvenar dark variant (Gray 100 background, white text). Text links use Blue 40
   `#78A9FF` (7.68:1) and text emphasis uses Purple 40 `#A56EFF` (5.41:1). Blue 60 `#0F62FE` and
   Purple 60 `#8A3FFC` are used for graphics only (route lines, chart series), where 3:1 is enough.
   Valid / invalid states use the reserved semantic colors (Green 50, Red 60) and always carry a
@@ -48,9 +53,10 @@ All decisions made 2026-12-01. No open NEEDS CLARIFICATION items.
 
 ## R5. Fonts
 
-- **Decision**: self-host IBM Plex Sans, Sans Condensed and Mono (woff2, Latin subset, weights
-  300, 400, 600 and Mono 400) from the npm packages `@ibm/plex-sans` 2.0.0,
-  `@ibm/plex-sans-condensed` 3.0.0 and `@ibm/plex-mono` 2.5.0 (OFL 1.1), with `OFL.txt` included.
+- **Decision**: self-host IBM Plex Sans (400, 600, 700, plus the arrow block) and Plex Mono 400
+  (woff2, Latin 1 subset) from the npm packages `@ibm/plex-sans` 2.0.0 and `@ibm/plex-mono` 2.5.0
+  (OFL 1.1), with `OFL.txt` included. Headings use Plex Sans Bold, as in Carlos's Carbon decks
+  (updated 2026-12-01; Sans Light and Sans Condensed were dropped with the Belvenar dark style).
 - **Rationale**: constitution V forbids runtime calls to other sites; no Google Fonts request
   means no third party sees visitors.
 - **Alternatives considered**: Google Fonts link from the Belvenar HTML guide (third-party
@@ -93,3 +99,33 @@ All decisions made 2026-12-01. No open NEEDS CLARIFICATION items.
 - **Rationale**: SC-001, SC-005 and SC-006 must be checked automatically, not by eye.
 - **Alternatives considered**: browser end-to-end tests (Playwright; heavy dependency for a
   static site).
+
+## R10. Carbon look and the Belvenar logo (added 2026-12-01, after the MVP review)
+
+- **Decision**: apply the Carbon direction Carlos uses for his other material since Nov 10, 2026:
+  Carbon structure and tokens, white body with Gray 100 (`g100`) header, hero bands and footer,
+  IBM Blue 60 as primary action colour, Sky `#78A9FF` and Turquoise `#47DBD9` only in the
+  three-square motif, Carbon icons from npm `@carbon/icons` 11.92.0 (Apache 2.0, inlined as SVG
+  with `fill="currentColor"` and `aria-hidden`), Plex Sans Bold headings, Plex Mono for eyebrows,
+  labels and numbers. Not allowed: gradients, glows, shadows, stock photos, and a single coloured
+  accent line on one border of a tile. The only logo is the Belvenar Analytics logo (raven on a
+  chess rook, from Carlos's Drive, in `site_src/brand/`); the viewer is not part of the IBM Z UACJ
+  Chapter or the Ambassador program, so no Chapter, YBY, IBM Z, UACJ or IIT logos.
+- **Rationale**: one visual language across Carlos's work; the Belvenar brand marks this as his own
+  portfolio project.
+- **Alternatives considered**: `@carbon/styles` compiled CSS (hundreds of KB for a few
+  components; a hand-written 10 KB stylesheet with Carbon tokens does the job); `@carbon/react`
+  (needs a JS build and breaks the no-JS case of R1).
+
+## R11. Readable mission names (added 2026-12-01)
+
+- **Decision**: `build_site.py` derives a name, a route phrase and a description for each mission
+  from its scenario graph. Grid missions: "Grid 23, mission 1" from the id (layout seed 23,
+  attempt 1 as in the scenario file), the start, stop and goal named by their position on the grid
+  ("west side", "north-east corner"), and the number of edges, terrains and blocked edges. The
+  showcase uses its title and story copied word for word from `configs/scenarios/showcase.yaml`
+  (approved by Carlos on Nov 27, 2026), in `site_src/text/mission_stories.json`; `check_site.py`
+  checks that the story is still in that file at `f457919`. The id stays visible next to the name.
+- **Rationale**: readable without inventing anything; every word traces to a committed file.
+- **Alternatives considered**: hand-written names for the 8 grid missions (would be invented
+  places with nothing behind them in the scenario files).

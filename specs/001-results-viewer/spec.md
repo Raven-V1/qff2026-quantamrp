@@ -16,6 +16,13 @@
 - Q: Should the site carry the Belvenar Analytics brand? → A: Yes, the Belvenar name and visual style (FR-017).
 - Q: The 7 committed run logs show the Linux username in a home path. → A: Keep them as they are; evidence stays untouched. FR-015 applies to the built site, which does not include the logs.
 
+### Session 2026-12-01 (after the MVP review)
+
+- Q: Cost columns: `predicted_cost_As` is the planner's own cost, whose basis depends on the planner. → A: Approved: show "Planner cost" with its basis, plus a separate forest_td prediction (FR-004).
+- Q: No-route rows are marked invalid in the source files. → A: Approved: show them as written ("Valid: No").
+- Q: Mission ids such as `grid3x3_s23_m0` are hard to read. → A: Add readable names and short descriptions, derived from the scenario data (FR-018).
+- Q: Which design? → A: The Carbon direction Carlos uses since Nov 10, 2026 (Carbon white body, Gray 100 header, hero and footer, Carbon icons, three-square motif, Plex Sans Bold headings), branded Belvenar Analytics. The viewer is not part of the IBM Z UACJ Chapter or the IBM Z Student Ambassador program: the Belvenar logo is the only logo; no Chapter, YBY, IBM Z, UACJ or IIT logos (FR-017).
+
 ## User Scenarios & Testing *(mandatory)*
 
 Visitors: (a) a recruiter or reviewer with basic programming knowledge and no quantum background, who has a few minutes; (b) a technical reader who wants to check a specific number against the repository. The video uses the viewer as its live demo.
@@ -125,7 +132,8 @@ A visitor follows mission `grid3x3_s11_m1` step by step, shown apart from the te
 - **FR-014**: The site content MUST be rebuilt from the repository by one command, and two builds of the same commit MUST be identical.
 - **FR-015**: The site MUST contain no personal paths, secrets or raw BorealTC data.
 - **FR-016**: The viewer MUST link to the project video once it exists. The video is hosted on YouTube as unlisted and MUST play for a visitor who is signed out; the video file itself is not part of the site.
-- **FR-017**: The site MUST carry the project name QuantaMRP, the author's name and the Belvenar Analytics name, and MUST follow the Belvenar visual design system (dark default, restrained accent colors, consistent type).
+- **FR-017**: The site MUST carry the project name QuantaMRP, the author's name, the Belvenar Analytics name and the Belvenar logo (the only logo on the site), and MUST follow the Carbon Design System direction recorded in research.md R4 and R10 (Carbon white body with Gray 100 header, hero and footer; Carbon icons; flat fills; IBM Plex).
+- **FR-018**: Every mission MUST show a readable name, a one-line route description and a short description beside its id. Names and descriptions MUST be derived from the scenario data (node roles, positions, labels, edges) or copied word for word from an approved scenario description, never invented.
 
 ### Key Entities
 

@@ -84,6 +84,18 @@ tasks come before the code they cover.
 - No-route rows show "Valid: No", as written in the source files (`valid_planner`, `valid_reference`
   are False when no route was returned).
 
+**After the MVP review (2026-12-01)**: Carlos approved the two points above and asked for readable
+mission names and the Carbon design (Belvenar logo only). Done as:
+
+- [X] T038 [US1] Readable names: `mission_identity()` and `position_name()` in `scripts/build_site.py`
+  (research.md R11; spec FR-018), `site_src/text/mission_stories.json` for the showcase, tests in
+  `tests/test_site_export.py`, story check in `scripts/check_site.py`
+- [X] T039 [US1] Carbon design: `site_src/css/site.css` (replaces `belvenar.css`), new page, mission and
+  missions templates (hero, tiles, status tiles, Carbon tags), Carbon icons in `site_src/icons/`,
+  Belvenar logo and favicons in `site_src/brand/`, Plex Sans Bold added, Light and Condensed removed
+  (research.md R4, R5, R10; spec FR-017)
+- [X] T040 [US1] Rebuild, `check_site.py --twice`, Chrome check at 360, 1056, 1366 and 1920 px
+
 ---
 
 ## Phase 4: User Story 2 - Understand the headline result (Priority: P2)

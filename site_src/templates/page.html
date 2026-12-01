@@ -5,26 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$title | QuantaMRP</title>
 <meta name="description" content="$description">
-<link rel="stylesheet" href="/assets/belvenar.css">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css">
 $scripts</head>
 <body>
 <header class="site-header">
 <div class="container">
-<div class="brand"><a class="name" href="$home_href">QuantaMRP</a><span class="wordmark">Belvenar Analytics</span></div>
+<a class="brand" href="$home_href"><img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178"><span class="brand-text"><span class="product">QuantaMRP</span><span class="company">Belvenar Analytics</span></span></a>
 <nav class="site-nav" aria-label="Main">
 <ul>
 $nav</ul>
 </nav>
 </div>
 </header>
-<main class="container">
+<main>
 $content
 </main>
 <footer class="site-footer">
-<div class="container">
-<p>QuantaMRP, Qiskit Fall Fest 2026 (QubitHUB), Challenge 1 Rover Energy. Carlos Erick Velazquez Villaseñor, Belvenar Analytics.</p>
+<div class="container footer-grid">
+<div>
+<img src="/brand/belvenar-logo-white.png" alt="Belvenar Analytics logo" width="117" height="178">
+<p class="footer-title">Belvenar Analytics</p>
+<p>QuantaMRP, Qiskit Fall Fest 2026 (QubitHUB), Challenge 1 Rover Energy. Carlos Erick Velazquez Villaseñor.</p>
+</div>
+<div>
+<p class="footer-title">About this site</p>
 <p>Built with AI assistance (Claude, Anthropic); see $about_link.</p>
-<p>Original code under the MIT license. Results are read from the committed files of the <a href="$repo_url">public repository</a>, pinned to commit <code>$source_commit</code>.</p>
+<p>Route graphs are constructed scenarios, not real geographic paths. Costs are in A·s, charge proxy, not energy.</p>
+<p>Original code under the MIT license.</p>
+</div>
+<div>
+<p class="footer-title">Sources</p>
+<p>Every value is read from the committed files of the <a href="$repo_url">public repository</a>, pinned to commit <code>$source_commit</code>.</p>
+<ul>
+$footer_links</ul>
+</div>
 </div>
 </footer>
 </body>

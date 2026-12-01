@@ -1,11 +1,34 @@
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<span class="motif" aria-hidden="true"><i></i><i></i><i></i></span>
 <p class="eyebrow">Test results</p>
-<h1 class="display-m">The 9 test missions</h1>
-<p class="scenario-label">$scenario_label</p>
-<p>Each mission is a constructed route scenario with a start, a goal, waypoints and a charge budget in $cost_label. The table shows whether any route fits the budget under each reference, and what three of the planners returned under the primary test reference. Open a mission to see every planner, seed and route.</p>
+<h1>The 9 test missions</h1>
+<p><span class="tag tag-scenario">$scenario_label</span></p>
+<p>Each mission asks a rover to drive from a start to a goal through one required stop, within a charge budget and a time limit. Eight missions sit on small generated grids; one is a hand-designed winter research station. Open a mission to see every planner, seed and route.</p>
+</div>
+<div>
+<p class="eyebrow">How to read the tiles</p>
+<p class="helper">"Route within budget" says whether any route fits the budget under the primary test reference, worked out after the fact. The planner lines show what was returned under that reference: "Route, invalid" means a route was returned but it breaks the budget or another limit. Costs are in $cost_label.</p>
+</div>
+</div>
+</section>
 
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon">$icon_grid Missions</h2>
+<div class="mission-tiles">
+$tiles
+</div>
+</div>
+</section>
+
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon">$icon_table All missions at a glance</h2>
 <div class="table-wrap">
 <table>
-<caption>"Route within budget?" asks whether any route of the scenario fits the budget under that reference, after the fact. The planner columns show results under the primary test reference; "Route, invalid" means a route was returned but it breaks the budget or another limit under that reference.</caption>
+<caption>"Route within budget?" asks whether any route of the scenario fits the budget under that reference, after the fact. The planner columns show results under the primary test reference.</caption>
 <thead>
 <tr><th rowspan="2">Mission</th><th class="num" rowspan="2">Usable budget</th><th colspan="3">Route within budget?</th><th colspan="3">Returned under the primary reference</th></tr>
 <tr><th>Primary</th><th>median_band</th><th>median_all_moving</th><th>Distance-based reference</th><th>Exact classical solver</th><th>QAOA route A, per seed</th></tr>
@@ -15,8 +38,14 @@ $rows
 </tbody>
 </table>
 </div>
+</div>
+</section>
 
-<h2>Sources</h2>
-<ul class="plain">
+<section class="band">
+<div class="container">
+<h2 class="heading-with-icon">$icon_document Sources</h2>
+<ul class="plain sources">
 $sources
 </ul>
+</div>
+</section>

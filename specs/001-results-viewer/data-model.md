@@ -19,6 +19,7 @@ Worked example (validation, shown apart): `grid3x3_s11_m1`.
 | weak / missing terrains | `weak_terrains`, `missing_terrains` | shown as WEAK marks |
 | graph | `results/scenarios/<id>.graphml` | nodes (id, x, y, role, label), edges (from, to, terrain, length_m, blocked) |
 | scenario note | GraphML `g_note` | MUST equal "Constructed scenario, not a real geographic path" |
+| identity (display name, route phrase, description) | derived from the GraphML (roles, x/y, labels, edges); showcase title and story from `site_src/text/mission_stories.json`, copied from `configs/scenarios/showcase.yaml` | see research.md R11 |
 
 Validation: exactly 9 test missions; every mission has a GraphML file and all three references.
 
@@ -43,7 +44,9 @@ One row of `results/test/judged_routes.csv` per (reference, mission, configurati
 |---|---|---|
 | status | `status` | `route` or `no feasible route` (shown as "No feasible route returned") |
 | node sequence | `node_sequence` | arrows between nodes, e.g. D → A → B |
-| predicted cost | `predicted_cost_As` | 1 decimal, unit "A·s (charge proxy)" |
+| planner cost | `predicted_cost_As` | 1 decimal, unit "A·s (charge proxy)"; this is the planner's own cost, with its basis from `cost_label` (approved 2026-12-01) |
+| cost basis | `cost_label` | `distance` shown as "distance-based rate"; `predicted (forest_td@42b8583)` as "forest_td prediction, 42b8583" |
+| forest_td prediction | `cost_forest_td_As` | 1 decimal; exported as `forest_td_cost_As` |
 | reference cost | `reference_cost_As` | 1 decimal; empty means "not defined" |
 | distance, duration | `distance_m`, `duration_s` | 1 decimal |
 | valid under planner costs | `valid_planner` | Yes / No |

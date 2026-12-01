@@ -1,0 +1,7 @@
+{
+ "showcase": {
+  "title": "Winter research station",
+  "story": "Winter research station. The robot leaves the lab, services the weather mast and ends at the hangar. The snow shortcut is short; the plowed road is longer. The direct service road is drifted shut.",
+  "source": "configs/scenarios/showcase.yaml"
+ }
+}

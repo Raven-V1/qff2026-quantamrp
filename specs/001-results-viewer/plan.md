@@ -21,8 +21,9 @@ source file, the scenario labels, file sizes, and the absence of personal paths 
 HTML5, CSS3 and plain JavaScript (ES2017, no modules needed) in the browser.
 
 **Primary Dependencies**: none new in the pipeline environment. Reused: `scripts/build_pdf.py`
-with `.venv-pdf` (pins in `report/requirements-pdf.txt`). Vendored: IBM Plex Sans, Sans
-Condensed and Mono web fonts (SIL OFL 1.1), committed as files in `site/fonts/`.
+with `.venv-pdf` (pins in `report/requirements-pdf.txt`). Vendored: IBM Plex Sans and
+Mono web fonts (SIL OFL 1.1) and Carbon icons (`@carbon/icons` 11.92.0, Apache 2.0), committed as
+files in `site_src/`; the Belvenar logo in `site_src/brand/` (research R10).
 
 **Storage**: files only. Inputs are committed CSV, JSON, GraphML, SVG and QASM files; the output
 is the committed `site/` folder.
@@ -92,9 +93,12 @@ scripts/
 
 site_src/                # NEW: hand-written parts of the site
 ├── templates/           # page.html, mission.html, ... (string.Template)
-├── css/belvenar.css     # design tokens and components
+├── css/site.css         # Carbon tokens and components (research R4, R10)
+├── icons/               # Carbon icon SVGs, inlined by the build
+├── brand/               # Belvenar logo and favicons
+├── fonts/               # IBM Plex woff2 + OFL
 ├── js/seeds.js          # seed switching only
-└── text/                # landing and about texts in Markdown-like plain HTML fragments
+└── text/                # landing and about texts; mission_stories.json (research R11)
 
 site/                    # GENERATED and committed; Cloudflare Pages output directory
 ├── index.html
@@ -108,7 +112,8 @@ site/                    # GENERATED and committed; Cloudflare Pages output dire
 ├── circuits/<mission>_seed<n>.qasm
 ├── figures/*.svg
 ├── fonts/ (woff2 files + OFL.txt)
-├── assets/belvenar.css, assets/seeds.js
+├── assets/site.css, assets/seeds.js
+├── brand/ (logo, favicons)
 ├── _headers
 └── build-manifest.json  # SHA-256 of every file, input commit, tool versions
 
