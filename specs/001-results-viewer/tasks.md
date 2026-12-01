@@ -159,12 +159,23 @@ page) was done early because the footer disclosure points to it and the site is 
 ## Phase 8: Polish and cross-cutting
 
 - [X] T033 [P] Write `site_src/text/about.html` and render `site/about.html`: method in short, what is our own design, BorealTC credit and licenses, Qiskit and other libraries, IBM Plex (OFL), AI assistance, MIT license (spec FR-013; constitution VI)
-- [ ] T034 [P] Add a "Results viewer" section to `README.md`: what the site is, `bash scripts/build_site.sh`, `check_site.py`, where it is hosted (address added after publishing)
+- [X] T034 [P] Add a "Results viewer" section to `README.md`: what the site is, `bash scripts/build_site.sh`, `check_site.py`, where it is hosted (address added after publishing)
 - [ ] T035 Run the full gate: `python -m unittest discover tests`, `bash scripts/build_site.sh`, `python scripts/check_site.py --twice`; commit `site/` and the sources with a message listing the result
 - [ ] T036 Update the action plan doc (Status, Decisions log) and `claude/qff2026-publishing-handoff.md` in the project
-- [ ] T037 Manual gate (Carlos): make the repository public, connect Cloudflare Pages per quickstart.md "Publish", then walk scenarios 1 to 6 on the live `*.pages.dev` address and add the address to `README.md`
+- [X] T037 Manual gate (Carlos): make the repository public, connect Cloudflare Pages per quickstart.md "Publish", then walk scenarios 1 to 6 on the live `*.pages.dev` address and add the address to `README.md`
 
 ---
+
+**Publishing notes (2026-12-01):** repository made public in Carlos's browser after his GitHub
+confirmation; before that, a scan of all files and all commits found no tokens or keys, and every
+commit uses the GitHub no-reply email (the 7 run logs with a home path were kept, by decision).
+Cloudflare Pages project `quantamrp` in the Belvenar Analytics account, Git integration with
+Raven-V1/qff2026-quantamrp, production branch `main`, framework None, no build command, output
+directory `site`; first deploy succeeded. Cloudflare's GitHub sign-in was switched from the Chapter
+account (ibmzuacjchapter-hash) to Raven-V1 with Carlos's approval; both accounts still appear in the
+account list. Live pages checked in Chrome (landing, missions list, a mission page, fonts, logo, CSS),
+and a pinned source link opens the file at f457919. T037 walk of scenarios 1 to 6 partly done: 1, 2,
+3 and the PDF link; 4 to 6 belong to stories not built yet.
 
 ## Dependencies and execution order
 

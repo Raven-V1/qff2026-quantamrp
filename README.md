@@ -4,7 +4,7 @@
 
 Terrain traversal-cost prediction from the BorealTC robot dataset, connected to a Qiskit QAOA route optimizer, compared with classical references on identical missions. The organizers confirmed on Nov 27, 2026 that there is no common benchmark package, so the route scenarios and the cost proxy are our own design, documented. The route graphs are constructed scenarios, not real geographic paths.
 
-> Status (Dec 1, 2026): code, results and report are complete and frozen. The hackathon deadline (Mon Nov 30, 2026, 8:00 AM CST) passed without a submission. Open items: the video, a static results viewer, and making the repository public. Open items are marked TODO.
+> Status (Dec 1, 2026): code, results and report are complete and frozen. The hackathon deadline (Mon Nov 30, 2026, 8:00 AM CST) passed without a submission; the project is finished as a portfolio piece. Results viewer: https://quantamrp.pages.dev. Open item: the video (marked TODO).
 
 ## Team
 
@@ -199,7 +199,7 @@ bash scripts/build_site.sh                       # report PDF, then the site int
 python3 -m http.server 8000 --directory site     # look at it on http://localhost:8000
 ```
 
-Hosted on Cloudflare Pages from the committed `site/` folder (address added once published).
+Live at **https://quantamrp.pages.dev** (Cloudflare Pages, served from the committed `site/` folder; every push to `main` redeploys it).
 
 ## Attribution
 
