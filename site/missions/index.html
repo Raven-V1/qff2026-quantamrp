@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test missions | QuantaMRP</title>
+<meta name="description" content="The 9 QuantaMRP test missions and what each planner returned.">
+<link rel="stylesheet" href="/assets/belvenar.css">
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<div class="brand"><a class="name" href="/missions/">QuantaMRP</a><span class="wordmark">Belvenar Analytics</span></div>
+<nav class="site-nav" aria-label="Main">
+<ul>
+<li><a href="/missions/" aria-current="page">Missions</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<main class="container">
+<p class="eyebrow">Test results</p>
+<h1 class="display-m">The 9 test missions</h1>
+<p class="scenario-label">Constructed scenario, not a real geographic path</p>
+<p>Each mission is a constructed route scenario with a start, a goal, waypoints and a charge budget in A·s, charge proxy, not energy. The table shows whether any route fits the budget under each reference, and what three of the planners returned under the primary test reference. Open a mission to see every planner, seed and route.</p>
+
+<div class="table-wrap">
+<table>
+<caption>"Route within budget?" asks whether any route of the scenario fits the budget under that reference, after the fact. The planner columns show results under the primary test reference; "Route, invalid" means a route was returned but it breaks the budget or another limit under that reference.</caption>
+<thead>
+<tr><th rowspan="2">Mission</th><th class="num" rowspan="2">Usable budget</th><th colspan="3">Route within budget?</th><th colspan="3">Returned under the primary reference</th></tr>
+<tr><th>Primary</th><th>median_band</th><th>median_all_moving</th><th>Distance-based reference</th><th>Exact classical solver</th><th>QAOA route A, per seed</th></tr>
+</thead>
+<tbody>
+<tr data-mission="grid3x3_s23_m0"><td><a href="/missions/grid3x3_s23_m0.html">grid3x3_s23_m0</a></td><td class="num">1440.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">yes</td><td data-reference="median_all_moving">no</td><td>No route</td><td>Route, invalid</td><td>11: Route, invalid<br>23: Route, invalid<br>37: Route, invalid</td></tr><tr data-mission="grid3x3_s23_m1"><td><a href="/missions/grid3x3_s23_m1.html">grid3x3_s23_m1</a></td><td class="num">603.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">no</td><td data-reference="median_all_moving">no</td><td>No route</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="grid3x3_s23_m2"><td><a href="/missions/grid3x3_s23_m2.html">grid3x3_s23_m2</a></td><td class="num">1152.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">no</td><td data-reference="median_all_moving">no</td><td>No route</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="grid3x3_s23_m3"><td><a href="/missions/grid3x3_s23_m3.html">grid3x3_s23_m3</a></td><td class="num">891.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">no</td><td data-reference="median_all_moving">no</td><td>Route, invalid</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="grid3x3_s37_m0"><td><a href="/missions/grid3x3_s37_m0.html">grid3x3_s37_m0</a></td><td class="num">990.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">yes</td><td data-reference="median_all_moving">no</td><td>No route</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="grid3x3_s37_m1"><td><a href="/missions/grid3x3_s37_m1.html">grid3x3_s37_m1</a></td><td class="num">1683.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">yes</td><td data-reference="median_all_moving">yes</td><td>Route, invalid</td><td>Route, invalid</td><td>11: Route, invalid<br>23: Route, invalid<br>37: Route, invalid</td></tr><tr data-mission="grid3x3_s37_m2"><td><a href="/missions/grid3x3_s37_m2.html">grid3x3_s37_m2</a></td><td class="num">1152.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">no</td><td data-reference="median_all_moving">no</td><td>No route</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="grid3x3_s37_m3"><td><a href="/missions/grid3x3_s37_m3.html">grid3x3_s37_m3</a></td><td class="num">990.0 A·s</td><td data-reference="primary">yes</td><td data-reference="median_band">yes</td><td data-reference="median_all_moving">no</td><td>No route</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr><tr data-mission="showcase"><td><a href="/missions/showcase.html">showcase</a></td><td class="num">1450.0 A·s</td><td data-reference="primary">no</td><td data-reference="median_band">no</td><td data-reference="median_all_moving">no</td><td>Route, invalid</td><td>No route</td><td>11: No route<br>23: No route<br>37: No route</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="plain">
+<li><a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/missions.csv"><code>results/test/missions.csv</code></a>: status per reference</li><li><a href="https://github.com/Raven-V1/qff2026-quantamrp/blob/f457919/results/test/judged_routes.csv"><code>results/test/judged_routes.csv</code></a>: results per planner</li>
+</ul>
+
+</main>
+<footer class="site-footer">
+<div class="container">
+<p>QuantaMRP, Qiskit Fall Fest 2026 (QubitHUB), Challenge 1 Rover Energy. Carlos Erick Velazquez Villaseñor, Belvenar Analytics.</p>
+<p>Built with AI assistance (Claude, Anthropic); see About.</p>
+<p>Original code under the MIT license. Results are read from the committed files of the <a href="https://github.com/Raven-V1/qff2026-quantamrp">public repository</a>, pinned to commit <code>f457919</code>.</p>
+</div>
+</footer>
+</body>
+</html>

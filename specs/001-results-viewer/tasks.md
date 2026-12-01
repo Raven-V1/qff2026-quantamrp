@@ -26,11 +26,11 @@ tasks come before the code they cover.
 
 **Purpose**: folders, design assets and the one-command build
 
-- [ ] T001 Create folders `site_src/templates/`, `site_src/css/`, `site_src/js/`, `site_src/text/`, `site_src/fonts/` and a skeleton `scripts/build_site.py` (stdlib only; `main()` with `--out` defaulting to `site`, deletes and recreates the output folder; module docstring explaining that it reads committed results only and never imports `qff`)
-- [ ] T002 [P] Vendor IBM Plex woff2 files (Sans 300/400/600, Sans Condensed 300, Mono 400; Latin) and `OFL.txt` from npm `@ibm/plex-sans` 2.0.0, `@ibm/plex-sans-condensed` 3.0.0, `@ibm/plex-mono` 2.5.0 into `site_src/fonts/`, with `site_src/fonts/README.md` naming package versions and license (research.md R5)
-- [ ] T003 [P] Write `site_src/css/belvenar.css`: Belvenar tokens as CSS variables, dark variant, `@font-face` for the vendored fonts, links Blue 40 `#78A9FF`, emphasis Purple 40 `#A56EFF`, Blue 60 / Purple 60 for graphics only, Green 50 / Red 60 for valid / invalid always with text, tables, phone layout without horizontal scrolling (research.md R4; spec SC-007)
-- [ ] T004 [P] Write `site_src/templates/page.html` base layout (header: QuantaMRP, Belvenar Analytics, navigation; footer: author, the exact line `Built with AI assistance (Claude, Anthropic); see About.`, MIT line, repository link) per contracts/site-structure.md
-- [ ] T005 Write `scripts/build_site.sh`: set `SOURCE_DATE_EPOCH` from `git log -1 --format=%ct`, run `.venv-pdf/bin/python scripts/build_pdf.py`, then `.venv/bin/python scripts/build_site.py`; stop on the first error; print file count and total size (research.md R2, R3)
+- [X] T001 Create folders `site_src/templates/`, `site_src/css/`, `site_src/js/`, `site_src/text/`, `site_src/fonts/` and a skeleton `scripts/build_site.py` (stdlib only; `main()` with `--out` defaulting to `site`, deletes and recreates the output folder; module docstring explaining that it reads committed results only and never imports `qff`)
+- [X] T002 [P] Vendor IBM Plex woff2 files (Sans 300/400/600, Sans Condensed 300, Mono 400; Latin) and `OFL.txt` from npm `@ibm/plex-sans` 2.0.0, `@ibm/plex-sans-condensed` 3.0.0, `@ibm/plex-mono` 2.5.0 into `site_src/fonts/`, with `site_src/fonts/README.md` naming package versions and license (research.md R5)
+- [X] T003 [P] Write `site_src/css/belvenar.css`: Belvenar tokens as CSS variables, dark variant, `@font-face` for the vendored fonts, links Blue 40 `#78A9FF`, emphasis Purple 40 `#A56EFF`, Blue 60 / Purple 60 for graphics only, Green 50 / Red 60 for valid / invalid always with text, tables, phone layout without horizontal scrolling (research.md R4; spec SC-007)
+- [X] T004 [P] Write `site_src/templates/page.html` base layout (header: QuantaMRP, Belvenar Analytics, navigation; footer: author, the exact line `Built with AI assistance (Claude, Anthropic); see About.`, MIT line, repository link) per contracts/site-structure.md
+- [X] T005 Write `scripts/build_site.sh`: set `SOURCE_DATE_EPOCH` from `git log -1 --format=%ct`, run `.venv-pdf/bin/python scripts/build_pdf.py`, then `.venv/bin/python scripts/build_site.py`; stop on the first error; print file count and total size (research.md R2, R3)
 
 ---
 
@@ -38,13 +38,13 @@ tasks come before the code they cover.
 
 **Purpose**: readers, formatting, graph drawing, page writing, manifest and the check script
 
-- [ ] T006 [P] Write `tests/test_site_export.py` with tiny hand-made inputs: CSV reading where an empty numeric field becomes `None` and is displayed as "not defined", never 0 (data-model.md Route result.reference_cost_As, Route result.predicted_cost_As); booleans from `True`/`False`; `node_sequence` split into a list (data-model.md Route result.node_sequence); violations split into a list (data-model.md Route result.violations); configuration display names (data-model.md Configuration)
-- [ ] T007 [P] Write `tests/test_site_svg.py` on a hand-made 3-node graph: the SVG contains the label `Constructed scenario, not a real geographic path`, one line per edge, a terrain legend in text, start and goal labelled, the selected route drawn as a separate highlighted path, and no route drawn when the route is `None` (research.md R6)
-- [ ] T008 Implement readers in `scripts/build_site.py`: `read_csv_rows`, `to_number`, `to_bool`, `split_sequence`, `read_graphml` returning nodes and edges and rejecting a graph whose note differs from the scenario label (data-model.md Mission.graph, Mission.scenario note), and `source_link(path)` pinned to `f457919` (research.md R7)
-- [ ] T009 Implement display helpers in `scripts/build_site.py`: `fmt_number(value, decimals)` returning "not defined" for `None`, `fmt_cost` adding `A·s, charge proxy, not energy` where costs are labelled, `CONFIGURATIONS` table with display names and seeds (data-model.md Configuration)
-- [ ] T010 Implement `draw_graph_svg(graph, route=None)` in `scripts/build_site.py`: node positions from GraphML x/y scaled to a fixed viewBox, terrain shown by line pattern plus legend, blocked edges dashed and labelled, route in Blue 60 with arrowheads (research.md R6)
-- [ ] T011 Implement page output in `scripts/build_site.py`: `render(template_name, **values)` with `string.Template` and `html.escape`, `write_page`, copying `site_src/css`, `site_src/js`, `site_src/fonts` into `site/assets/` and `site/fonts/`, a `site/_headers` file (cache and basic security headers, no third-party origins), and `site/build-manifest.json` with sorted SHA-256 of every other file and `source_commit: f457919` (contracts/site-structure.md)
-- [ ] T012 Write `scripts/check_site.py` base checks: every file under 25 MiB; no `/home/`, `C:\Users` or em dash in any site text file; every HTML page has the footer AI line; every repository link points to a path that exists at `f457919` (`git cat-file -e f457919:<path>`); `--twice` builds into two temporary folders and compares manifests (research.md R9; spec FR-015, SC-004, SC-005)
+- [X] T006 [P] Write `tests/test_site_export.py` with tiny hand-made inputs: CSV reading where an empty numeric field becomes `None` and is displayed as "not defined", never 0 (data-model.md Route result.reference_cost_As, Route result.predicted_cost_As); booleans from `True`/`False`; `node_sequence` split into a list (data-model.md Route result.node_sequence); violations split into a list (data-model.md Route result.violations); configuration display names (data-model.md Configuration)
+- [X] T007 [P] Write `tests/test_site_svg.py` on a hand-made 3-node graph: the SVG contains the label `Constructed scenario, not a real geographic path`, one line per edge, a terrain legend in text, start and goal labelled, the selected route drawn as a separate highlighted path, and no route drawn when the route is `None` (research.md R6)
+- [X] T008 Implement readers in `scripts/build_site.py`: `read_csv_rows`, `to_number`, `to_bool`, `split_sequence`, `read_graphml` returning nodes and edges and rejecting a graph whose note differs from the scenario label (data-model.md Mission.graph, Mission.scenario note), and `source_link(path)` pinned to `f457919` (research.md R7)
+- [X] T009 Implement display helpers in `scripts/build_site.py`: `fmt_number(value, decimals)` returning "not defined" for `None`, `fmt_cost` adding `A·s, charge proxy, not energy` where costs are labelled, `CONFIGURATIONS` table with display names and seeds (data-model.md Configuration)
+- [X] T010 Implement `draw_graph_svg(graph, route=None)` in `scripts/build_site.py`: node positions from GraphML x/y scaled to a fixed viewBox, terrain shown by line pattern plus legend, blocked edges dashed and labelled, route in Blue 60 with arrowheads (research.md R6)
+- [X] T011 Implement page output in `scripts/build_site.py`: `render(template_name, **values)` with `string.Template` and `html.escape`, `write_page`, copying `site_src/css`, `site_src/js`, `site_src/fonts` into `site/assets/` and `site/fonts/`, a `site/_headers` file (cache and basic security headers, no third-party origins), and `site/build-manifest.json` with sorted SHA-256 of every other file and `source_commit: f457919` (contracts/site-structure.md)
+- [X] T012 Write `scripts/check_site.py` base checks: every file under 25 MiB; no `/home/`, `C:\Users` or em dash in any site text file; every HTML page has the footer AI line; every repository link points to a path that exists at `f457919` (`git cat-file -e f457919:<path>`); `--twice` builds into two temporary folders and compares manifests (research.md R9; spec FR-015, SC-004, SC-005)
 
 **Checkpoint**: `python -m unittest discover tests` passes (old 132 tests plus the new ones); an empty site with base layout builds and passes `check_site.py`.
 
@@ -56,15 +56,33 @@ tasks come before the code they cover.
 
 **Independent Test**: open any mission page and compare every value with `results/test/routes.csv`, `judged_routes.csv` and `missions.csv`; `check_site.py` does this for all 9.
 
-- [ ] T013 [P] [US1] Add tests to `tests/test_site_export.py` for `export_mission` on tiny rows: output matches `contracts/mission-data.schema.json` (required keys, `note`, `source_commit`); a mission with status `reference_infeasible` and empty optimum gets `optimum_route: null` (data-model.md Mission.status per reference, Mission.optimum route and cost per reference); a `no feasible route` row keeps `node_sequence: null` (data-model.md Route result.status)
-- [ ] T014 [US1] Implement `export_mission(mission_id, mission_set)` in `scripts/build_site.py`, writing `site/data/missions/<id>.json` with full source precision and a `source` path on every block (data-model.md Mission.id, Mission.set, Mission.usable_budget_As, Mission.time_limit_s, Mission.weak / missing terrains, Route result.*)
-- [ ] T015 [P] [US1] Write `site_src/templates/mission.html`: scenario label above the graph, budget and time limit, primary-reference results table (one row per configuration, columns per data-model.md Route result), one section per seed 11 / 23 / 37 for the QAOA and control rows, sensitivity table for median_band and median_all_moving, links to the three runs on `/qaoa.html#<mission>_seed<n>`
-- [ ] T016 [P] [US1] Write `site_src/js/seeds.js` (about 60 lines, commented): shows one seed section at a time with three buttons; without JavaScript every seed section stays visible, stacked
-- [ ] T017 [US1] Render `site/missions/index.html` (9 missions, status under each reference, one-line result per planner) and `site/missions/<id>.html` for the 9 test missions in `scripts/build_site.py`
-- [ ] T018 [US1] Extend `scripts/check_site.py`: every value in `site/data/missions/*.json` equals its source row; every number printed on a mission page equals the JSON value after the documented rounding; every page with an SVG graph carries the scenario label; no empty numeric cell is printed as 0 (spec SC-001, SC-006)
-- [ ] T019 [US1] Build with `bash scripts/build_site.sh`, run `check_site.py`, and walk quickstart.md scenarios 1 and 2 in a local server, including a phone-width window and JavaScript turned off
+- [X] T013 [P] [US1] Add tests to `tests/test_site_export.py` for `export_mission` on tiny rows: output matches `contracts/mission-data.schema.json` (required keys, `note`, `source_commit`); a mission with status `reference_infeasible` and empty optimum gets `optimum_route: null` (data-model.md Mission.status per reference, Mission.optimum route and cost per reference); a `no feasible route` row keeps `node_sequence: null` (data-model.md Route result.status)
+- [X] T014 [US1] Implement `export_mission(mission_id, mission_set)` in `scripts/build_site.py`, writing `site/data/missions/<id>.json` with full source precision and a `source` path on every block (data-model.md Mission.id, Mission.set, Mission.usable_budget_As, Mission.time_limit_s, Mission.weak / missing terrains, Route result.*)
+- [X] T015 [P] [US1] Write `site_src/templates/mission.html`: scenario label above the graph, budget and time limit, primary-reference results table (one row per configuration, columns per data-model.md Route result), one section per seed 11 / 23 / 37 for the QAOA and control rows, sensitivity table for median_band and median_all_moving, links to the three runs on `/qaoa.html#<mission>_seed<n>`
+- [X] T016 [P] [US1] Write `site_src/js/seeds.js` (about 60 lines, commented): shows one seed section at a time with three buttons; without JavaScript every seed section stays visible, stacked
+- [X] T017 [US1] Render `site/missions/index.html` (9 missions, status under each reference, one-line result per planner) and `site/missions/<id>.html` for the 9 test missions in `scripts/build_site.py`
+- [X] T018 [US1] Extend `scripts/check_site.py`: every value in `site/data/missions/*.json` equals its source row; every number printed on a mission page equals the JSON value after the documented rounding; every page with an SVG graph carries the scenario label; no empty numeric cell is printed as 0 (spec SC-001, SC-006)
+- [X] T019 [US1] Build with `bash scripts/build_site.sh`, run `check_site.py`, and walk quickstart.md scenarios 1 and 2 in a local server, including a phone-width window and JavaScript turned off
 
 **Checkpoint**: MVP. The 9 mission pages work and pass the checks.
+
+**Implementation notes (MVP, 2026-12-01), for Carlos's review:**
+
+- From /speckit-analyze H1: in `judged_routes.csv`, `predicted_cost_As` is the planner's own cost and
+  its basis is `cost_label` (`distance` for the distance-based reference, the forest_td prediction for
+  the others). The mission cards therefore show "Planner cost" with its basis, plus a separate
+  "forest_td prediction" row from `cost_forest_td_As`. The JSON keeps `cost_label` and
+  `forest_td_cost_As` beside the schema fields. data-model.md is not yet updated (needs approval).
+- `export_mission(mission_id, results_dir, scenarios_dir, mission_set)` takes the source folders, so
+  the worked example (T031) can read `results/test/worked_example/` (analyze U1).
+- `check_site.py` also checks HTML pages under 300 KB and the site under 15 MB (analyze G1), internal
+  links, inline scripts/styles and third-party resources, and fails with a clear message when commit
+  `f457919` is missing from a shallow clone (analyze U2).
+- `.gitignore` had `/site` (mkdocs default); removed so the built site can be committed (research R2).
+- Navigation and cross-links list only pages that exist in the build (`PAGES` in `build_site.py`);
+  links to `/qaoa.html`, the landing page and About appear when those phases are built.
+- No-route rows show "Valid: No", as written in the source files (`valid_planner`, `valid_reference`
+  are False when no route was returned).
 
 ---
 

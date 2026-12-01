@@ -1,0 +1,41 @@
+<p class="eyebrow">Test mission</p>
+<h1 class="display-m">$mission</h1>
+<p class="scenario-label">$scenario_label</p>
+<p>Every value below is copied from the committed test results; nothing is recomputed. Costs are in $cost_label.</p>
+
+<dl class="facts">
+<dt>Usable budget</dt><dd data-field="usable_budget_As">$budget</dd>
+<dt>Time limit</dt><dd data-field="time_limit_s">$time_limit</dd>
+</dl>
+
+<h2>Is there a route within the budget?</h2>
+$status_table
+
+<figure class="graph">
+$graph_svg
+<figcaption>The scenario graph. $scenario_label. Arrowheads show the allowed direction of each edge; the line pattern shows the terrain.</figcaption>
+</figure>
+
+<h2>What each planner returned</h2>
+<div class="notice">
+<p>Results are judged under the primary test reference. <strong>Planner cost</strong> is the cost the planner used to choose its route: a distance-based rate for the distance-based reference, the forest_td prediction for all others. <strong>Reference cost</strong> is the cost of the same route under the reference, worked out after the fact. All costs in $cost_label.</p>
+</div>
+
+<h3>Deterministic planners</h3>
+<div class="cards">
+$deterministic_cards
+</div>
+
+<h3>QAOA planner and random controls, per seed</h3>
+<p>The QAOA planner ran once per seed (11, 23, 37). Route A is its answer; route B is reported beside it. The random controls are labelled "$random_note".</p>
+<div class="seed-switch" role="group" aria-label="Choose a seed"></div>
+$seed_sections
+
+<h2>Sensitivity to the reference</h2>
+$sensitivity_table
+
+<h2>Sources</h2>
+<ul class="plain">
+$sources
+</ul>
+<p class="caption">Data of this page as JSON: <a href="$json_href">$json_href</a>.</p>

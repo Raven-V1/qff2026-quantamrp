@@ -172,7 +172,7 @@ conda-meta/
 .ropeproject
 
 # mkdocs/Zensical documentation
-/site
+# /site (mkdocs default) removed: site/ is the committed results viewer, see specs/001-results-viewer
 
 # mypy
 .mypy_cache/

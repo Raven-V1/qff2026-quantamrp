@@ -1,0 +1,22 @@
+<p class="eyebrow">Test results</p>
+<h1 class="display-m">The 9 test missions</h1>
+<p class="scenario-label">$scenario_label</p>
+<p>Each mission is a constructed route scenario with a start, a goal, waypoints and a charge budget in $cost_label. The table shows whether any route fits the budget under each reference, and what three of the planners returned under the primary test reference. Open a mission to see every planner, seed and route.</p>
+
+<div class="table-wrap">
+<table>
+<caption>"Route within budget?" asks whether any route of the scenario fits the budget under that reference, after the fact. The planner columns show results under the primary test reference; "Route, invalid" means a route was returned but it breaks the budget or another limit under that reference.</caption>
+<thead>
+<tr><th rowspan="2">Mission</th><th class="num" rowspan="2">Usable budget</th><th colspan="3">Route within budget?</th><th colspan="3">Returned under the primary reference</th></tr>
+<tr><th>Primary</th><th>median_band</th><th>median_all_moving</th><th>Distance-based reference</th><th>Exact classical solver</th><th>QAOA route A, per seed</th></tr>
+</thead>
+<tbody>
+$rows
+</tbody>
+</table>
+</div>
+
+<h2>Sources</h2>
+<ul class="plain">
+$sources
+</ul>
